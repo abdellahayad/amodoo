@@ -26,7 +26,7 @@ class ItineraryItems extends Model
         return $this->belongsTo(Trip::class, "trip_id");
     }
 
-    public function creator(): BelongsTo 
+    public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, "created_by");
     }
