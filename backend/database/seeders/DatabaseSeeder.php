@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             TripSeeder::class,
+            TripMemberSeeder::class,
             ItineraryItemsSeeder::class,
         ]);
 

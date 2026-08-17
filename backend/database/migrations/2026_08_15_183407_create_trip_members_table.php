@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId("trip_id")->constrained("trips")->onDelete('cascade');
             $table->foreignId("user_id")->constrained("users")->onDelete('cascade');
             $table->enum('role', ['owner', 'viewer', 'editor']);
-            $table->enum('status', ['pending', 'accepted']);
+            $table->enum('status', ['pending', 'accepted', 'rejected']);
             $table->timestamps();
         });
     }
