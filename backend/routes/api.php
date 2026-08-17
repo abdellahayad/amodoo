@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\ItineraryItemController;
 use App\Http\Controllers\Api\TripController;
 use App\Http\Controllers\Api\TripMemberController;
@@ -31,3 +32,11 @@ Route::apiResource('trips.members', TripMemberController::class)->shallow()
 Route::get('users/{user}', [UserController::class, 'show']);
 Route::post('users/{user}/avatar', [UserController::class, 'uploadAvatar']);
 Route::delete('users/{user}/avatar', [UserController::class, 'deleteAvatar']);
+
+// ==== Files Api ====
+Route::get('/{type}/{id}/files', [FileController::class, 'index'])
+    ->where('type', 'trips|itinerary-items|users');
+Route::post('/{type}/{id}/files', [FileController::class, 'store'])
+    ->where('type', 'trips|itinerary-items|users');
+Route::get('/files/{file}/download', [FileController::class, 'download']);
+Route::delete('/files/{file}', [FileController::class, 'destroy']);

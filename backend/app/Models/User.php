@@ -39,6 +39,6 @@ class User extends Authenticatable
 
     public function files(): MorphMany
     {
-        return $this->morphMany(File::class, 'fileable');
+        return $this->morphMany(Files::class, 'fileable');
     }
 }

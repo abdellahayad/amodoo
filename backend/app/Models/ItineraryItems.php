@@ -6,6 +6,7 @@ use Database\Factories\ItineraryItemsFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class ItineraryItems extends Model
 {
@@ -29,6 +30,11 @@ class ItineraryItems extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, "created_by");
+    }
+
+    public function files(): MorphMany
+    {
+        return $this->morphMany(Files::class, 'fileable');
     }
 
 }
