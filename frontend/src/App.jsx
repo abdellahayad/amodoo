@@ -1,20 +1,27 @@
 import { useEffect, useState } from 'react';
+import TripsPage from './features/trips/TripList';
+import TripsItinerary from './features/trips/TripsItinerary';
+import TripsMember from './features/trips/TripsMembers';
+import {Link,Routes,Route} from 'react-router-dom'
 
 function App() {
-  const [message, setMessage] = useState('');
-
-  useEffect(() => {
-    fetch('http://localhost:8000/api/ping')
-      .then(res => res.json())
-      .then(data => setMessage(data.message))
-      .catch(err => console.error(err));
-  }, []);
-
   return (
     <div>
-      <h1>WanderMatch</h1>
-      <p>{message || 'Loading...'}</p>
+        
+      <header>
+            <ul>
+              <li><Link to="/trips">Trips</Link></li>
+              <li><Link to="/trips-itinerary">Trip-itinerary</Link></li>
+              <li><Link to="/trips-member">Trip-member</Link></li>
+            </ul>
+      </header>
+         <Routes>
+          <Route path="/trips" element={<TripsPage />} />
+          <Route path="/trips-itinerary" element={<TripsItinerary />} />
+          <Route path="/trips-member" element={<TripsMember />} />
+      </Routes>
     </div>
+
   );
 }
 

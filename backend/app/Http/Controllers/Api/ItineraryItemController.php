@@ -31,7 +31,7 @@ class ItineraryItemController extends Controller
             'category' => 'required|in:place,food,lodging,activity,transport',
             'location_name' => 'required|string|max:255',
             'position' => 'required|integer|min:1',
-            'note' => 'nullable|string|max:255',
+            'note' => 'required|string|max:255',
             'created_by' => 'required|exists:users,id'
         ]);
 
@@ -50,9 +50,7 @@ class ItineraryItemController extends Controller
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+
     public function update(Request $request, string $id)
     {
         $itinerary = ItineraryItems::findOrFail($id);
@@ -63,7 +61,7 @@ class ItineraryItemController extends Controller
             'category' => 'required|in:place,food,lodging,activity,transport',
             'location_name' => 'required|string|max:255',
             'position' => 'required|integer|min:1',
-            'note' => 'nullable|string|max:255',
+            'note' => 'required|string|max:255',
             'created_by' => 'required|exists:users,id'
         ]);
 
