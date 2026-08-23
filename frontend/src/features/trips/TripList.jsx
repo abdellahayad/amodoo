@@ -104,8 +104,8 @@ export default function TripList() {
               <div className={statCard}>
                 <span className={statLabel}>TRIPS YOU HAVE</span>
                 <span className="flex items-baseline gap-2">
-                  <span className={`${statValue} text-accent-light`}>{stats.total}</span>
-                  <span className={statUnit}>{stats.hosted} hosted · {stats.joined} joined</span>
+                  <span className={`${statValue} text-accent-light`}>{stats?.total}</span>
+                  <span className={statUnit}>{stats?.hosted} hosted · {stats?.joined} joined</span>
                 </span>
               </div>
             </div>
