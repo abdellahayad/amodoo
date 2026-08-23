@@ -19,14 +19,14 @@ Route::get('/ping', function () {
 
 // ==== Trips Api ====
 Route::apiResource('trips', TripController::class);
+Route::get('users/{user}/trips/stats', [TripController::class, 'tripStats']);
 
 // ==== itinerary Api ====
-Route::apiResource('trips.itinerary', ItineraryItemController::class)->shallow()
-        ->only(['index', 'store', 'update', 'destroy']);
+Route::apiResource('trips.itinerary', ItineraryItemController::class);
+Route::get('itinerary', [ItineraryItemController::class, 'all']);
 
 // ==== Trip member Api ====
-Route::apiResource('trips.members', TripMemberController::class)->shallow()
-        ->only(['index', 'store', 'update', 'destroy']);
+Route::apiResource('trips.members', TripMemberController::class);
 
 // ==== User avatar Api ====
 Route::get('users/{user}', [UserController::class, 'show']);

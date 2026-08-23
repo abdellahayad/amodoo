@@ -4,22 +4,20 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Trip;
+use App\Models\TripMember;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class TripController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index()
     {
         $trips = Trip::select('id', 'title', 'destination', 'start_date', 'end_date', 'owner_id')->get();
         return response()->json($trips);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -82,6 +80,22 @@ class TripController extends Controller
         $trip->delete();
         return response()->json([
             'message' => "trip deleted successfully.",
+        ]);
+    }
+
+    public function tripStats(string $id)
+    {
+        $hostedIds = Trip::where('owner_id', $id)->pluck('id');
+        $hosted = $hostedIds->count();
+
+        $joined = TripMember::where('user_id', $id)
+            ->whereNotIn('trip_id', $hostedIds)
+            ->count();
+
+        return response()->json([
+            'total' => $hosted + $joined,
+            'hosted' => $hosted,
+            'joined' => $joined,
         ]);
     }
 }

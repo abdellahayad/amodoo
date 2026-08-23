@@ -1,0 +1,204 @@
+@import './tokens.css';
+@import 'tailwindcss';
+
+@theme inline {
+  --color-primary: var(--clay-500);
+  --color-primary-hover: var(--clay-400);
+  --color-primary-active: var(--clay-600);
+  --color-primary-light: var(--clay-300);
+  --color-accent: var(--teal-500);
+  --color-accent-light: var(--teal-300);
+
+  --color-ink: var(--ink-900);
+  --color-surface: var(--ink-800);
+  --color-sunken: var(--ink-700);
+  --color-cream: var(--cream-500);
+
+  --color-muted: rgba(var(--cream-rgb), .60);
+  --color-subtle: rgba(var(--cream-rgb), .45);
+  --color-faint: rgba(var(--cream-rgb), .30);
+  --color-line: rgba(var(--cream-rgb), .11);
+  --color-line-strong: rgba(var(--cream-rgb), .18);
+
+  --color-danger: #E05252;
+
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', monospace;
+
+  --text-2xs: 0.5938rem;
+  --text-xs: 0.6563rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.875rem;
+  --text-2xl: 2.1875rem;
+  --text-3xl: 3.625rem;
+
+  --tracking-tighter: -0.028em;
+  --tracking-tight: -0.01em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.14em;
+  --tracking-widest: 0.20em;
+
+  --radius-xs: 0.1875rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.9375rem;
+  --radius-xl: 1.5rem;
+
+  --shadow-glow: 0 10px 22px -14px rgba(var(--clay-rgb), .95);
+}
+
+/* Base/reset styles live in @layer base so Tailwind utilities (which sit in
+   @layer utilities) can override them. Unlayered CSS beats every layer, so
+   leaving these out of a layer would make element rules like `h1 { font-size }`
+   or `button { border: none }` silently win over `text-3xl` / `border-primary`. */
+@layer base {
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html { -moz-text-size-adjust: none; -webkit-text-size-adjust: none; text-size-adjust: none; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-normal);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-wrap: pretty;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--weight-semi);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-normal);
+  font-size: var(--text-2xl);
+  letter-spacing: var(--tracking-tighter);
+}
+
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+h4 { font-size: var(--text-md); }
+h5, h6 { font-size: var(--text-base); }
+
+p { text-wrap: pretty; }
+
+small { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+strong, b { font-weight: var(--weight-semi); }
+
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+a:hover { color: var(--color-text); }
+
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+img, svg, video, canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button, input, select, textarea, optgroup {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: none;
+}
+
+button { cursor: pointer; }
+
+button:disabled { cursor: not-allowed; }
+
+textarea { resize: vertical; }
+
+::placeholder { color: var(--color-text-faint); opacity: 1; }
+
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-surface) inset;
+  caret-color: var(--color-text);
+}
+
+ul, ol {
+  list-style: none;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  text-align: left;
+  font-weight: var(--weight-semi);
+  color: var(--color-text-muted);
+}
+
+:focus { outline: none; }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* { scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--color-text-faint); background-clip: content-box; }
+
+#root { min-height: 100vh; isolation: isolate; }
+
+}
