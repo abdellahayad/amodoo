@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Trip;
 use App\Models\TripMember;
-use App\Models\User;
 use Illuminate\Http\Request;
 
 class TripController extends Controller
@@ -16,7 +15,6 @@ class TripController extends Controller
         $trips = Trip::select('id', 'title', 'destination', 'start_date', 'end_date', 'owner_id')->get();
         return response()->json($trips);
     }
-
 
     public function store(Request $request)
     {
@@ -36,9 +34,6 @@ class TripController extends Controller
         ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
         $trip = Trip::findOrFail($id);
@@ -48,9 +43,6 @@ class TripController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
         $trip = Trip::findOrFail($id);
@@ -71,9 +63,6 @@ class TripController extends Controller
         ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         $trip = Trip::findOrFail($id);

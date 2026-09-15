@@ -10,18 +10,12 @@ use Illuminate\Http\Request;
 
 class ItineraryItemController extends Controller
 {
-    public function all()
+    public function index()
     {
         $showByUser = ItineraryItems::all();
         return response()->json($showByUser);
     }
-
-    public function index(Trip $trip)
-    {
-        $itineraryies = ItineraryItems::where('trip_id', $trip->id)->get();
-        return response()->json($itineraryies);
-    }
-    
+   
     public function store(Request $request, Trip $trip)
     {
         $validated = $request->validate([
@@ -42,6 +36,12 @@ class ItineraryItemController extends Controller
         ], 201);
     }
 
+    public function show(Trip $trip)
+    {
+        $itineraryies = ItineraryItems::where('trip_id', $trip->id)->get();
+        return response()->json($itineraryies);
+    }
+    
     public function update(Request $request, string $id)
     {
         $itinerary = ItineraryItems::findOrFail($id);
@@ -63,9 +63,6 @@ class ItineraryItemController extends Controller
         ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         $itinerary = ItineraryItems::findOrFail($id);

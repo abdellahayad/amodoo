@@ -23,15 +23,9 @@ Route::get('users/{user}/trips/stats', [TripController::class, 'tripStats']);
 
 // ==== itinerary Api ====
 Route::apiResource('trips.itinerary', ItineraryItemController::class);
-Route::get('itinerary', [ItineraryItemController::class, 'all']);
 
 // ==== Trip member Api ====
-Route::apiResource('trips.members', TripMemberController::class);
-
-// ==== User avatar Api ====
-Route::get('users/{user}', [UserController::class, 'show']);
-Route::post('users/{user}/avatar', [UserController::class, 'uploadAvatar']);
-Route::delete('users/{user}/avatar', [UserController::class, 'deleteAvatar']);
+Route::apiResource('trips.members', TripMemberController::class)->except(['index']);
 
 // ==== Files Api ====
 Route::get('/{type}/{id}/files', [FileController::class, 'index'])

@@ -9,18 +9,7 @@ use Illuminate\Http\Request;
 
 class TripMemberController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index(Trip $trip)
-    {
-        $members = TripMember::where('trip_id', $trip->id)->get();
-        return response()->json($members);
-    }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -36,17 +25,12 @@ class TripMemberController extends Controller
         ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+     public function show(Trip $trip)
     {
-        //
+        $members = TripMember::where('trip_id', $trip->id)->get();
+        return response()->json($members);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
         $member = TripMember::findOrFail($id);
@@ -63,9 +47,6 @@ class TripMemberController extends Controller
         ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         $member = TripMember::findOrFail($id);
