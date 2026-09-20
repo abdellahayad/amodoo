@@ -1,0 +1,14 @@
+make artisan cmd="vendor:publish --provider=\"Spatie\Permission\PermissionServiceProvider\""
+
+docker compose exec backend composer require spatie/laravel-permission
+
+make artisan cmd="migrate"
+
+make artisan cmd="db:seed --class=RolesAndPermissionsSeeder"
+
+make artisan cmd="make:request StoreUserRequest"
+make artisan cmd="make:request UpdateUserRequest"
+
+make artisan cmd="make:controller UserController --resource"
+
+make artisan cmd="make:policy UserPolicy --model=User"
