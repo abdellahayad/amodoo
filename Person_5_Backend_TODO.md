@@ -20,25 +20,25 @@ This TODO covers ONLY the backend requirements from the project brief.
 - [x] Define roles: admin, user, guest, moderator, etc.
 - [x] Decide where roles are stored
 - [x] Assign roles
-- [ ] Update roles
-- [ ] Validate roles
-- [ ] Prevent unauthorized role changes
+- [x] Update roles
+- [x] Validate roles
+- [x] Prevent unauthorized role changes
 
 ## Authorization
 - [x] Define what each role can do
 - [x] Implement middleware and/or Laravel Policies
 - [x] Protect user CRUD actions
-- [ ] Protect role management
+- [x] Protect role management
 - [x] Return 403 for unauthorized actions
 - [ ] Test every protected action with different roles
 
 ## Different actions by role
-- [ ] Define permissions for admin
-- [ ] Define permissions for moderator
-- [ ] Define permissions for user
-- [ ] Define permissions for guest
-- [ ] Restrict backend actions according to role
-- [ ] Return only data the user is authorized to see
+- [x] Define permissions for admin
+- [x] Define permissions for moderator
+- [x] Define permissions for user
+- [x] Define permissions for guest
+- [x] Restrict backend actions according to role
+- [x] Return only data the user is authorized to see
 
 > Exact permissions for each role should be agreed on by the team.
 
