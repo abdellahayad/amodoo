@@ -47,6 +47,6 @@ class SocialAuthController extends Controller
         }
         Auth::login($user);
 
-        return redirect('http://localhost:5173/oauth/callback');
+        return redirect('http://localhost:8080/oauth/callback');
     }
 }

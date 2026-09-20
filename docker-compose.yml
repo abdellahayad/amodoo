@@ -71,6 +71,21 @@ services:
     networks:
       - app_network
 
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: wandermatch_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - app_network
+
 volumes:
   mysql_data:
   backend_vendor:
