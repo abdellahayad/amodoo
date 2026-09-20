@@ -18,14 +18,14 @@ export default function RegisterForm({ onRegisterSuccess }) {
         setError('');
 
         try {
-            await axios.get('http://localhost:8000/sanctum/csrf-cookie', {
+            await axios.get('/sanctum/csrf-cookie', {
                 withCredentials: true,
             });
 
             const token = getCsrfToken();
 
             const res = await axios.post(
-                'http://localhost:8000/api/register',
+                '/api/register',
                 {
                     name,
                     email,

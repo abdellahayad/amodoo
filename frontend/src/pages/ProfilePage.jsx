@@ -15,23 +15,24 @@ export default function ProfilePage() {
     const [bio, setBio] = useState(user?.bio || '');
     const [error, setError] = useState('');
     const [uploading, setUploading] = useState(false);
-
+    
     if (!user)
         return <Navigate to="/login" replace />;
 
     async function handleSave(e) {
         e.preventDefault();
         setError('');
+    
 
         try {
-            await axios.get('http://localhost:8000/sanctum/csrf-cookie', {
+            await axios.get('/sanctum/csrf-cookie', {
                 withCredentials: true,
             });
 
             const token = getCsrfToken();
 
             const res = await axios.put(
-                'http://localhost:8000/api/profile',
+                '/api/profile',
                 { name, bio },
                 {
                     withCredentials: true,
@@ -55,7 +56,7 @@ export default function ProfilePage() {
         setUploading(true);
 
         try {
-            await axios.get('http://localhost:8000/sanctum/csrf-cookie', {
+            await axios.get('/sanctum/csrf-cookie', {
                 withCredentials: true,
             });
 
@@ -65,7 +66,7 @@ export default function ProfilePage() {
             formData.append('avatar', file);
 
             const res = await axios.post(
-                'http://localhost:8000/api/profile/avatar',
+                '/api/profile/avatar',
                 formData,
                 {
                     withCredentials: true,
@@ -87,13 +88,12 @@ export default function ProfilePage() {
     }
     function getAvatarUrl(avatar) {
         if (!avatar) {
-            return 'http://localhost:8000/storage/avatars/default.jpg';
+            return 'http://localhost:8080/storage/avatars/default.jpg';
         }
-
         if (avatar.startsWith('https://')) {
             return avatar;
         }
-        return `http://localhost:8000/storage/${avatar}`;
+        return `http://localhost:8080/storage/${avatar}`;
     }
     return (
         <div>
@@ -135,7 +135,7 @@ export default function ProfilePage() {
                 </>
             )}
 
-           {!user.provider && <ChangePasswordForm />}
+            {!user.provider && <ChangePasswordForm />}
             <button onClick={logout}>Log out</button>
         </div>
     );

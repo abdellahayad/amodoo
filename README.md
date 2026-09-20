@@ -47,7 +47,7 @@ composer install
 php artisan serve
 ```
 
-Visit `http://127.0.0.1:8000` → should show the Laravel welcome page.
+Visit `http://127.0.0.1:8080` → should show the Laravel welcome page.
 
 ---
 
@@ -88,7 +88,7 @@ Visit `http://localhost:5173` → should show the default Vite + React starter p
 
 ## 3. Enable CORS on the Laravel backend
 
-CORS (Cross-Origin Resource Sharing) allows the browser to let React (`localhost:5173`) make requests to Laravel (`localhost:8000`) — different ports count as different "origins," and browsers block cross-origin requests by default unless the server explicitly allows them.
+CORS (Cross-Origin Resource Sharing) allows the browser to let React (`localhost:5173`) make requests to Laravel (`localhost:8080`) — different ports count as different "origins," and browsers block cross-origin requests by default unless the server explicitly allows them.
 
 If `backend/config/cors.php` doesn't exist yet:
 
@@ -144,10 +144,10 @@ Route::get('/ping', function () {
 **Note:** Laravel automatically prefixes every route in `api.php` with `/api`. So this route is reachable at:
 
 ```
-http://localhost:8000/api/ping
+http://localhost:8080/api/ping
 ```
 
-not `http://localhost:8000/ping`.
+not `http://localhost:8080/ping`.
 
 ### Verify the route registered
 
@@ -164,7 +164,7 @@ GET|HEAD   api/ping ................ Closure
 ### Test it directly (before touching React)
 
 ```bash
-curl http://localhost:8000/api/ping
+curl http://localhost:8080/api/ping
 ```
 
 Expected output:
@@ -186,7 +186,7 @@ function App() {
   const [message, setMessage] = useState('');
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/ping')
+    fetch('http://localhost:8080/api/ping')
       .then(res => res.json())
       .then(data => setMessage(data.message))
       .catch(err => console.error(err));
@@ -257,7 +257,7 @@ composer -v               # check Composer version
 node -v                   # check Node version
 npm -v                    # check npm version
 php artisan route:list    # list all registered Laravel routes
-php artisan serve         # run Laravel dev server (localhost:8000)
+php artisan serve         # run Laravel dev server (localhost:8080)
 npm run dev                # run Vite dev server (localhost:5173)
-curl http://localhost:8000/api/ping   # test an API route directly
+curl http://localhost:8080/api/ping   # test an API route directly
 ```

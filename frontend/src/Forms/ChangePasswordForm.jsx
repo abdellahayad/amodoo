@@ -23,11 +23,11 @@ export default function ChangePasswordForm() {
 
         try {
 
-            await axios.get('http://localhost:8000/sanctum/csrf-cookie', { withCredentials: true, });
+            await axios.get('/sanctum/csrf-cookie', { withCredentials: true, });
 
             const token = getCsrfToken();
 
-            await axios.put('http://localhost:8000/api/profile/password',
+            await axios.put('/api/profile/password',
                 {
                     current_password: currentPassword,
                     password: newPassword,
