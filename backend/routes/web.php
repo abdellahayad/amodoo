@@ -9,3 +9,5 @@ Route::get('/', function () {
 
 
 
+Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect']);
+Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback']);

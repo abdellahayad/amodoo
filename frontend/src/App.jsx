@@ -1,21 +1,28 @@
-import { useEffect, useState } from 'react';
+import {Routes, Route,  Navigate} from 'react-router-dom';
+import { useAuth } from "./features/auth/AuthContext";
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import ProfilePage from './pages/ProfilePage';
 
-function App() {
-  const [message, setMessage] = useState('');
 
-  useEffect(() => {
-    fetch('http://localhost:8000/api/ping')
-      .then(res => res.json())
-      .then(data => setMessage(data.message))
-      .catch(err => console.error(err));
-  }, []);
+
+
+function App(){
+  const {loading, user}  = useAuth();
+
+  if (loading)
+      return <p>Loading ...</p>
 
   return (
     <div>
-      <h1>WanderMatch</h1>
-      <p>{message || 'Loading...'}</p>
+      <Routes>
+        <Route path='/login' element={< LoginPage/>}/>
+        <Route path='/register' element={< RegisterPage />}/>
+        <Route path='/profile' element={< ProfilePage/>}/>
+        <Route path='*' element={ <Navigate to={user ? '/profile' : '/login' } replace />}/>
+      </Routes>
     </div>
-  );
+  )   
 }
 
 export default App;

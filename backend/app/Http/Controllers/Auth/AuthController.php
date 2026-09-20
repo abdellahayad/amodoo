@@ -14,8 +14,8 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'name' => ['required', 'string', 'max:255', 'min:2', 'regex:/^[\pL\s\-.\']+$/u',  'unique:users,name'],
+            'email' => ['required','email:rfc', 'string', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
@@ -68,6 +68,7 @@ class AuthController extends Controller
     {
         return response()->json([
             'user' => $request->user(),
+            
         ]);
     }
 }

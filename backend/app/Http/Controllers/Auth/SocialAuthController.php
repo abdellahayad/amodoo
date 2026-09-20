@@ -14,6 +14,7 @@ class SocialAuthController extends Controller
     public function redirect(string $provider)
     {
         return Socialite::driver($provider)
+            ->with(['prompt' => 'select_account'])
             ->redirect();
     }
 
@@ -26,16 +27,15 @@ class SocialAuthController extends Controller
             ->where('provider_id', $socialUser->getId())
             ->first();
 
-        if (! $user){
+        if (! $user) {
             $user = User::where('email', $socialUser->getEmail())->first();
 
-            if ($user){
+            if ($user) {
                 $user->update([
                     'provider' => $provider,
                     'provider_id' => $socialUser->getId(),
                 ]);
-            }
-            else{
+            } else {
                 $user = User::create([
                     'name' => $socialUser->getName(),
                     'email' => $socialUser->getEmail(),
