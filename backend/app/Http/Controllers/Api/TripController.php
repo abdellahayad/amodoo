@@ -12,7 +12,7 @@ class TripController extends Controller
 
     public function index()
     {
-        $trips = Trip::select('id', 'title', 'destination', 'start_date', 'end_date', 'owner_id')->get();
+        $trips = Trip::select('id' , 'title', 'destination', 'start_date', 'end_date', 'owner_id')->get();
         return response()->json($trips);
     }
 
@@ -21,6 +21,7 @@ class TripController extends Controller
         $validated = $request->validate([
                 'title' => 'required | string | max:255',
                 'destination' => 'required | string | max:255',
+                'crew' => 'required | integer',
                 'start_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
                 'end_date' => ['required', 'date_format:Y-m-d', 'after:start_date'],
                 'owner_id' => ['required', 'exists:users,id'],
@@ -50,6 +51,7 @@ class TripController extends Controller
         $validated = $request->validate([
                 'title' => 'required | string | max:255',
                 'destination' => 'required | string | max:255',
+                'crew' => 'required | integer',
                 'start_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
                 'end_date' => ['required', 'date_format:Y-m-d', 'after:start_date'],
                 'owner_id' => ['required', 'exists:users,id'],

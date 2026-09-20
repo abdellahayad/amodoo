@@ -5,7 +5,7 @@ namespace Database\Factories;
 use App\Models\Trip;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-
+use Illuminate\Support\Str;
 /**
  * @extends Factory<Trip>
  */
@@ -18,11 +18,13 @@ class TripFactory extends Factory
      */
     public function definition(): array
     {   
-        $startDate = fake()->dateTimeBetween('now', '+6 months');
+        $title = fake()->sentence(2);
+        $startDate = fake()->dateTimeBetween('now', '+4 months');
 
         return [
-            'title' => fake()->sentence(3),
+            'title' => $title,
             'destination' => fake()->city() . ', ' . fake()->country(),
+            'crew' => fake()->numberBetween(2, 6),
             'start_date' => $startDate,
             'end_date' => fake()->dateTimeInInterval($startDate, '+3 weeks'),
             'owner_id' => User::factory(),

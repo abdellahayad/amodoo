@@ -1,12 +1,25 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getTrips, getTripStats } from '@/api/Trips';
+import { getTrips, getTripStats, createTrip, uploadTripCover } from '@/api/Trips';
 import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import TripCard from '@/components/TripCard';
 
-const daysUntil = (date) => Math.ceil((new Date(date) - Date.now()) / (1000 * 60 * 60 * 24));
+
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Field, FieldGroup } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 
 export default function TripList() {
   const { userId } = useParams();
@@ -16,6 +29,33 @@ export default function TripList() {
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState('hosting');
 
+
+  const [formValues, setFormValues] = useState({});
+  const [coverFile, setCoverFile] = useState(null);
+
+  const handleChange = (e) => {
+
+    setFormValues({...formValues,
+      [e.target.name] : e.target.value
+    });
+  }
+
+  const handleSubmitForm = async (e) => {
+    e.preventDefault();
+    const payLoad = {...formValues, owner_id: Number(userId)};
+    console.log("sending: ", payLoad);
+    try{
+      const response = await createTrip(payLoad);
+      if (coverFile) {
+        await uploadTripCover(response.data.id, coverFile);
+      }
+      getTrips().then(setTrips);
+      console.log("created: ", response);
+    } catch(err) {
+      console.log("failed: ", err.message);
+    }
+  }
+  
   useEffect(() => {
     Promise.all([getTrips(), getTripStats(userId)])
       .then(([trips, stats]) => {
@@ -30,10 +70,6 @@ export default function TripList() {
   if (error) return <p className="text-destructive">Error: {error}</p>;
 
   const hosted = trips.filter((trip) => String(trip.owner_id) === userId);
-  const next = hosted
-    .filter((trip) => daysUntil(trip.start_date) >= 0)
-    .sort((a, b) => a.start_date.localeCompare(b.start_date))[0];
-
   return (
     <main>
       <div className="mb-[38px] flex items-start justify-between gap-10">
@@ -63,32 +99,98 @@ export default function TripList() {
             </TabsList>
           </Tabs>
 
-          <div className="grid grid-cols-2 gap-3">
-            <Card className="gap-2 p-4">
-              <span className="font-mono text-xs tracking-wide text-foreground/40">NEXT DEPARTURE</span>
-              <span className="flex items-baseline gap-2">
-                <span className="font-display text-xl leading-none">{next ? daysUntil(next.start_date) : '—'}</span>
-                <span className="text-xs text-foreground/45">{next ? `days · ${next.destination}` : 'no upcoming trip'}</span>
-              </span>
-            </Card>
-          </div>
+          
         </div>
       </div>
-
+      {JSON.stringify(coverFile)}
       <div>
-        <h2>Trips you are hosting</h2>
-        <span></span>
-        <span></span>
         <div>
-          <button>
-            <span></span>
-            <span></span>
-          </button>
-          <button>
-            <span></span>
-            <span></span>
-          </button>
+        <h2>Trips you are hosting</h2>
+    <Dialog>
+      
+        <DialogTrigger asChild>
+          <Button>Start a trip</Button>
+
+        </DialogTrigger>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>start a trip</DialogTitle>
+            <DialogDescription>
+              publish the shape of it - dates and stops can shift once your crew joins.
+            </DialogDescription>
+          </DialogHeader>
+
+          <form onSubmit={handleSubmitForm}>
+          
+          <FieldGroup>
+            <Field>
+              <Label htmlFor="cover">COVER IMAGE</Label>
+              <Input id="cover" name="cover"
+              type={"file"}
+              onChange={(e) => {setCoverFile(e.target.files?.[0] ?? null)}}/>
+            </Field>
+
+            <Field>
+              <Label htmlFor="name-1">WHERE TO</Label>
+              <Input id="where-to" name="destination" onChange={handleChange}/>
+            </Field>
+            <Field>
+              <Label htmlFor="trip-name">TRIP NAME</Label>
+              <Input id="trip-name" name="title" onChange={handleChange}/>
+            </Field>
+
+            <Field>
+              <Label htmlFor="crew">CREW NUMBER</Label>
+              <Input id="crew" name="crew" onChange={handleChange} type={"number"}/>
+            </Field>
+
+            <Field>
+              <Label htmlFor="start-date">Start Date</Label>
+              <Input
+                id="start_date"
+                name="start_date"
+                type="date"
+                onChange={handleChange}
+              />
+            </Field>
+
+
+            <Field>
+              <Label htmlFor="start-date">End Date</Label>
+              <Input
+                id="end_date"
+                name="end_date"
+                type="date"
+                onChange={handleChange}
+              />
+            </Field>
+
+            {/* <Field>
+              <Label htmlFor="start-date">CREW SIZE</Label>
+              <Input
+                id="crew-size"
+                name="crew-size"
+                type="number"
+                onChange={handleChange}
+              />
+            </Field> */}
+          </FieldGroup>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline" type="button">Cancel</Button>
+            </DialogClose>
+            <Button type="submit">Publish trip</Button>
+          </DialogFooter>
+          </form>
+        </DialogContent>
+
+    </Dialog>
         </div>
+        
+
+
+
+
         <div className="grid grid-cols-3 gap-3">
           {hosted.map((trip) => (
             <TripCard key={trip.id} trip={trip} />

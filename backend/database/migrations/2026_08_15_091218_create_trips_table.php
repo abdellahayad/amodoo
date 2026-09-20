@@ -6,15 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('trips', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('destination')->nullable();
+            $table->string('destination');
+            $table->integer('crew');
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
             $table->foreignId('owner_id')->constrained('users')->onDelete('cascade');
@@ -22,9 +20,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('trips');
