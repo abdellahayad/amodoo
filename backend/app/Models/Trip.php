@@ -17,7 +17,7 @@ class Trip extends Model
     use HasFactory;
 
     protected $fillable = [
-        'title', 'destination', 'crew', 'start_date', 'end_date', 'owner_id'
+        'title', 'destination', 'crew', 'stat' ,'start_date', 'end_date', 'owner_id'
     ];
 
     protected $casts = [
