@@ -1,27 +1,19 @@
-import { useEffect, useState } from 'react';
+import { Route, Routes } from 'react-router-dom';
 import TripsPage from './features/trips/TripList';
-import TripsItinerary from './features/trips/TripsItinerary';
-import TripsMember from './features/trips/TripsMembers';
-import {Link,Routes,Route} from 'react-router-dom'
+import Sidebare from './components/Sidebare';
 
 function App() {
   return (
-    <div>
+    <div className="flex min-h-screen">
+      <Sidebare />
 
-      <header>
-            <ul>
-              {/* <li><Link to="/trips">Trips</Link></li> */}
-              {/* <li><Link to="/trips-itinerary">Trip-itinerary</Link></li>
-              <li><Link to="/trips-member">Trip-member</Link></li> */}
-            </ul>
-      </header>
-         <Routes>
-          <Route path="/trips/:userId" element={<TripsPage />} />
-          {/* <Route path="/trips-itinerary" element={<TripsItinerary />} />
-          <Route path="/trips-member" element={<TripsMember />} /> */}
-      </Routes>
+      <div className="min-w-0 flex-1">
+        <Routes>
+          <Route path="/trips/:userId" element={<TripsPage />} /> 
+          <Route path="*" element={<p className="p-8 text-muted-foreground">Coming soon</p>} />
+        </Routes>
+      </div>
     </div>
-
   );
 }
 

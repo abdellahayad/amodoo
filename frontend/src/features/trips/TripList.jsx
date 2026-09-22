@@ -3,8 +3,6 @@ import { useParams } from 'react-router-dom';
 import { getTrips, createTrip,getTripStats, uploadTripCover } from '@/api/Trips';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import TripCard from '@/components/TripCard';
-
-
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -19,6 +17,7 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import {MapPinCheck} from "lucide-react";
 
 export default function TripList() {
   const { userId } = useParams();
@@ -28,29 +27,26 @@ export default function TripList() {
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState('hosting');
   const [filter, setFilter] = useState('all');
-
-
+  const [open, setOpen] = useState(false);
   const [formValues, setFormValues] = useState({});
   const [coverFile, setCoverFile] = useState(null);
 
   const handleChange = (e) => {
-
     setFormValues({...formValues,
       [e.target.name] : e.target.value
     });
   }
 
   const handleSubmitForm = async (e) => {
-    e.preventDefault();
+      e.preventDefault();
     const payLoad = {...formValues, owner_id: Number(userId)};
-    console.log("sending: ", payLoad);
     try{
       const response = await createTrip(payLoad);
       if (coverFile) {
         await uploadTripCover(response.data.id, coverFile);
       }
       getTrips().then(setTrips);
-      console.log("created: ", response);
+      setOpen(false);
     } catch(err) {
       console.log("failed: ", err.message);
     }
@@ -80,8 +76,8 @@ export default function TripList() {
   const visible = filter === 'all' ? scoped : scoped.filter((trip) => trip.stat === filter);
 
   return (
-    <main>
-      <div className="mb-[38px] flex items-start justify-between gap-10">
+    <main className="px-4 py-6 lg:px-8">
+      <div className="mb-[38px] flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
         <div className="pt-1">
           <div className="mb-3.5 flex items-center gap-[9px]">
             <span className="h-px w-[22px] bg-primary" />
@@ -114,12 +110,12 @@ export default function TripList() {
         </div>
       </div>
       <div>
-        <div className="mb-4 flex items-center justify-between gap-4">
+        <div className="mb-4 flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
           <h2 className="flex items-center gap-2.5 font-display">
             You're Trips
           </h2>
 
-          <div className="flex flex-none items-center gap-3">
+          <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto lg:flex-none lg:gap-3">
             <Tabs value={filter} onValueChange={setFilter}>
             <TabsList>
               <TabsTrigger value="all">
@@ -137,11 +133,7 @@ export default function TripList() {
             </TabsList>
           </Tabs>
 
-
-
-
-
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       
         <DialogTrigger asChild>
           <Button>Start a trip</Button>
@@ -214,15 +206,20 @@ export default function TripList() {
     </Dialog>
           </div>
         </div>
-        
+      
 
 
-
-
-        <div className="grid grid-cols-3 gap-3">
-          {visible.map((trip) => (
+        <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            {visible.length === 0 ? (
+              <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border text-center">
+                <MapPinCheck />
+                <h2>No trips here yet</h2>
+                <p>Start one and it shows up here the moment you publish</p>
+                <Button onClick={() => setOpen(true)}>Start a trip</Button>
+              </div>
+            ) : (visible.map((trip) => (
             <TripCard key={trip.id} trip={trip} />
-          ))}
+          ))) }
         </div>
       </div>
     </main>

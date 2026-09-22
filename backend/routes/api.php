@@ -4,7 +4,6 @@ use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\ItineraryItemController;
 use App\Http\Controllers\Api\TripController;
 use App\Http\Controllers\Api\TripMemberController;
-use App\Http\Controllers\Api\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
