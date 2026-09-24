@@ -12,7 +12,7 @@ class TripController extends Controller
 
     public function index()
     {
-        $trips = Trip::select('id' , 'title', 'destination','stat' ,'start_date', 'end_date', 'owner_id')->get();
+        $trips = Trip::select('id' , 'title', 'destination', 'crew', 'visibility', 'stat' ,'start_date', 'end_date', 'owner_id')->get();
         return response()->json($trips);
     }
 
@@ -22,6 +22,7 @@ class TripController extends Controller
                 'title' => 'required | string | max:255',
                 'destination' => 'required | string | max:255',
                 'crew' => 'required | integer',
+                'visibility' => 'required | in:public,private',
                 'stat' => 'in:all,planning,confirmed,past',
                 'start_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
                 'end_date' => ['required', 'date_format:Y-m-d', 'after:start_date'],
@@ -53,6 +54,7 @@ class TripController extends Controller
                 'title' => 'required | string | max:255',
                 'destination' => 'required | string | max:255',
                 'crew' => 'required | integer',
+                'visibility' => 'require | in:public,private',
                 'stat' => 'in:all,planning,confirmed,past',
                 'start_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
                 'end_date' => ['required', 'date_format:Y-m-d', 'after:start_date'],

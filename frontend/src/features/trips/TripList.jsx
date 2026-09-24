@@ -40,6 +40,7 @@ export default function TripList() {
   const handleSubmitForm = async (e) => {
       e.preventDefault();
     const payLoad = {...formValues, owner_id: Number(userId)};
+	console.log(payLoad);
     try{
       const response = await createTrip(payLoad);
       if (coverFile) {
@@ -51,7 +52,7 @@ export default function TripList() {
       console.log("failed: ", err.message);
     }
   }
-  
+
   useEffect(() => {
     Promise.all([getTrips(), getTripStats(userId)])
     .then(([trips, stats]) => {
@@ -68,13 +69,18 @@ export default function TripList() {
 
   const hosted = trips.filter((trip) => String(trip.owner_id) === userId);
 
+  
   const scoped =
     tab === 'all' ? trips :
     tab === 'hosting' ? hosted :
     []; 
 
-  const visible = filter === 'all' ? scoped : scoped.filter((trip) => trip.stat === filter);
 
+  const visible = filter === 'all' ? scoped : scoped.filter((trip) => trip.stat === filter);
+  
+  const sortedTrips = [...visible].sort(
+    (a, b) => new Date(a.start_date) - new Date(b.start_date)
+  );
   return (
     <main className="px-4 py-6 lg:px-8">
       <div className="mb-[38px] flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
@@ -171,7 +177,13 @@ export default function TripList() {
               <Input id="crew" name="crew" onChange={handleChange} type={"number"}/>
             </Field>
 
-            <Field>
+			<Field>
+				<label htmlFor='visibility'>VISIBILITY</label>
+				<Input id='visibility' name='visibility' onChange={handleChange} />
+
+			</Field>
+            
+			<Field>
               <Label htmlFor="start-date">Start Date</Label>
               <Input
                 id="start_date"
@@ -210,14 +222,14 @@ export default function TripList() {
 
 
         <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {visible.length === 0 ? (
+            {sortedTrips.length === 0 ? (
               <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border text-center">
                 <MapPinCheck />
                 <h2>No trips here yet</h2>
                 <p>Start one and it shows up here the moment you publish</p>
                 <Button onClick={() => setOpen(true)}>Start a trip</Button>
               </div>
-            ) : (visible.map((trip) => (
+            ) : (sortedTrips.map((trip) => (
             <TripCard key={trip.id} trip={trip} />
           ))) }
         </div>

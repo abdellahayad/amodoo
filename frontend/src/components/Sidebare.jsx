@@ -1,14 +1,7 @@
 import { NavLink } from 'react-router-dom'
-import { Bell, Compass, Heart, Map, MessageCircle, User } from 'lucide-react';
+import { Compass, Icon } from 'lucide-react';
+import { items, profileItem } from '@/lib/navItems';
 import { cn } from 'cn';
-
-const items = [
-    {to: '/discover', label: 'Discover', icon:Compass},
-    {to: '/matches', label: 'Matches', icon:Heart},
-    {to: '/trips', label: 'Trips', icon:Map},
-    {to: '/chats', label: 'Chats', icon:MessageCircle},
-    {to: '/alerts', label: 'Alerts', icon:Bell}
-];
 
 export default function Sidebare() {
     return(
@@ -34,9 +27,10 @@ export default function Sidebare() {
                     </NavLink>
                 ))}
             </nav>
-            <NavLink to="/profile" className="mt-auto flex flex-col items-center gap-1 rounded-lg px-2 py-2.5 text-2xs text-muted-foreground hover:bg-accent hover:text-foreground">
-                <User className="size-5" />
-                Profile
+            <NavLink to={profileItem.to} key={profileItem.to} 
+            className="mt-auto flex flex-col items-center gap-1 rounded-lg px-2 py-2.5 text-2xs text-muted-foreground hover:bg-accent hover:text-foreground">
+                <profileItem.icon />
+                {profileItem.label}
             </NavLink>
         </aside>
     )

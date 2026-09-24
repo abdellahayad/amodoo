@@ -1,6 +1,20 @@
-import { daysUntil, formatDate } from '@/lib/dates';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import {EarthLock, Earth} from "lucide-react";
+import {NavLink} from "react-router-dom";
+
+const DAY_MS = 1000 * 60 * 60 * 24;
+
+const daysUntil = (date) => {
+  const now = new Date();
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const target = new Date(date);
+  const day = Date.UTC(target.getUTCFullYear(), target.getUTCMonth(), target.getUTCDate());
+  return Math.round((day - today) / DAY_MS);
+};
+
+const formatDate = (date) =>
+  new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const startsLabel = (trip) => {
   const days = daysUntil(trip.start_date);
@@ -19,12 +33,17 @@ export default function TripCard({ trip }) {
           ? <img src={trip.cover_url} alt={trip.title} className="h-[206px] w-full object-cover" />
           : <div className="h-[206px] w-full bg-secondary" />}
 
-        <Badge
-          variant="outline"
-          className="absolute top-3 right-3 bg-background/80 px-2.5 font-mono text-2xs tracking-widest uppercase backdrop-blur"
-        >
-          {startsLabel(trip)}
-        </Badge>
+        <div className="absolute top-3 right-3 flex items-center gap-2">
+          <Badge
+            variant="outline"
+            className="bg-background/80 px-2.5 font-mono text-2xs tracking-widest uppercase backdrop-blur"
+          >
+            {startsLabel(trip)}
+          </Badge>
+          <span className="flex size-7 items-center justify-center rounded-full bg-background/80 backdrop-blur">
+            {trip.visibility === 'public' ? <Earth className="size-4" /> : <EarthLock className="size-4" />}
+          </span>
+        </div>
 
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-background/95 via-background/60 to-transparent px-4 pt-12 pb-3">
           <div className="min-w-0">
@@ -48,7 +67,7 @@ export default function TripCard({ trip }) {
           <div className="flex items-center gap-2">
             <div className="flex -space-x-2">{/* avatars, Step 5 */}</div>
             <div className="text-sm leading-tight">
-              <p>3 travellers</p>
+              <p>{trip.crew} travellers</p>
               <p className="text-xs text-muted-foreground">You are hosting</p>
             </div>
           </div>
@@ -71,7 +90,9 @@ export default function TripCard({ trip }) {
         </div>
 
         <div className="flex items-center gap-2 pt-1">
-          <Button className="flex-1">Open workspace</Button>
+          <Button asChild className="flex-1">
+            <NavLink to={`/trips/${trip.owner_id}/workspace`}>Open workspace</NavLink>
+          </Button>
           <Button variant="outline">Group chat</Button>
           <Button variant="outline" size="icon" aria-label="More options">⋮</Button>
         </div>

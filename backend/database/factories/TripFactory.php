@@ -25,6 +25,7 @@ class TripFactory extends Factory
             'title' => $title,
             'destination' => fake()->city() . ', ' . fake()->country(),
             'crew' => fake()->numberBetween(2, 6),
+            'visibility' => fake()->randomElement(['public', 'private']),
             'stat' => fake()->randomElement(['all', 'planning', 'confirmed', 'past']),
             'start_date' => $startDate,
             'end_date' => fake()->dateTimeInInterval($startDate, '+3 weeks'),

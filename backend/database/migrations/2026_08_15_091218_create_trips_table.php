@@ -13,6 +13,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('destination');
             $table->integer('crew');
+            $table->string('visibility');
             $table->string('stat')->default('planning');
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
