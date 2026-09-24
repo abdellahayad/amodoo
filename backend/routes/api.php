@@ -51,6 +51,3 @@ Route::middleware('auth:sanctum')->group(function() {
 
 Route::get('/users/{user}', [ProfileController::class, 'publicProfile']);
 
-
-
-
