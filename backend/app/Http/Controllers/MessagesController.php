@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\ChannelMembers;
+use App\Models\Channels;
+use App\Models\Messages;
+// use Illuminate\Broadcasting\Channel;
+use App\Models\User;
+use Illuminate\Http\Request;
+
+class MessagesController extends Controller
+{
+    // public function __construct(){
+    //     $this->middleware('auth');
+    // }
+    // middleware is not work for now
+
+    public function index($type, $id){
+        $current_user_id = auth()->id();
+        if ($type == 'channel'){
+            $channelFound = Channels::where('id', $id)->exists();
+            if (!$channelFound){
+                return response()->json([
+                    'message' => 'Resource not found'
+                ], 404);
+            }
+            $isMember = ChannelMembers::where('channel_id', $id)
+            ->where('user_id', $current_user_id)->exists();
+            if (!$isMember){
+                return response()->json([
+                    'message' => 'Resource not found'
+                ], 404);
+            }
+            $message = Messages::where('type_of_chat', 'channel')
+            ->where('receiver_channel_id', $id)->get();
+            return response()->json($message);
+        }
+        else if ($type == 'user') {
+            $isFound = User::where('id', $id)->exists();
+            if (!$isFound) {
+                return response()->json([
+                    'message' => 'Resource not found'
+                ], 404);
+            }
+            $message = Messages::where('type_of_chat', 'user')
+            ->where(function ($query) use ($current_user_id, $id){
+                $query->where('sender_id', $current_user_id)->where('receiver_user_id', $id)
+                ->orWhere('sender_id', $id)->where('receiver_user_id', $current_user_id);
+            })->get();
+            return response()->json($message);
+        }
+        return response()->json([
+            'message' => 'Resource not found'
+        ], 404);
+    }
+
+    public function store(Request $request){
+
+        $current_user_id = auth()->id();
+        $validated = $request->validate([
+            'body' => 'required|string',
+            'type_of_chat' => 'required|in:user,channel',
+
+            'receiver_user_id' => [
+                'nullable',
+                'required_if:type_of_chat,user',
+                'prohibited_if:type_of_chat,channel',
+                'exists:users,id',
+            ],
+
+            'receiver_channel_id' => [
+                'nullable',
+                'required_if:type_of_chat,channel',
+                'prohibited_if:type_of_chat,user',
+                'exists:channels,id',
+            ],
+        ]);
+        $validated['sender_id'] = $current_user_id;
+        if ($validated['type_of_chat'] === 'channel'){
+            $target = $validated['receiver_channel_id'];
+            $isMember = ChannelMembers::where('channel_id', $target)
+                ->where('user_id', $current_user_id)
+                ->exists();
+            if (!$isMember){
+                return response()->json([
+                    'message' => 'Resource not found'
+                ], 404);
+            }
+        }
+        else if ($validated['receiver_user_id'] === $current_user_id){
+           return response()->json([
+                'message' => 'Resource not found'
+            ], 404); 
+        }
+
+
+        $message = Messages::create($validated);
+        return response()->json($message, 201);
+    }
+}
