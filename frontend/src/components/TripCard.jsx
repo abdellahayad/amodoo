@@ -1,30 +1,17 @@
+import { NavLink } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {EarthLock, Earth} from "lucide-react";
-import {NavLink} from "react-router-dom";
+import { EarthLock, Earth } from 'lucide-react';
+import { formatDate, startsLabel } from '@/lib/dates';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
-const DAY_MS = 1000 * 60 * 60 * 24;
-
-const daysUntil = (date) => {
-  const now = new Date();
-  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-  const target = new Date(date);
-  const day = Date.UTC(target.getUTCFullYear(), target.getUTCMonth(), target.getUTCDate());
-  return Math.round((day - today) / DAY_MS);
-};
-
-const formatDate = (date) =>
-  new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-
-const startsLabel = (trip) => {
-  const days = daysUntil(trip.start_date);
-  if (days > 1) return `IN ${days} DAYS`;
-  if (days === 1) return 'TOMORROW';
-  if (days === 0) return 'TODAY';
-  return daysUntil(trip.end_date) >= 0 ? 'ONGOING' : 'ENDED';
-};
-
-export default function TripCard({ trip }) {
+export default function TripCard({ trip, onStatChange, onDelete }) {
   return (
     <article className="overflow-hidden rounded-lg border border-border bg-card text-card-foreground">
       
@@ -65,7 +52,7 @@ export default function TripCard({ trip }) {
         {/* TRAVELLERS */}
         <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
           <div className="flex items-center gap-2">
-            <div className="flex -space-x-2">{/* avatars, Step 5 */}</div>
+            <div className="flex -space-x-2">{/* avatars */}</div>
             <div className="text-sm leading-tight">
               <p>{trip.crew} travellers</p>
               <p className="text-xs text-muted-foreground">You are hosting</p>
@@ -91,10 +78,25 @@ export default function TripCard({ trip }) {
 
         <div className="flex items-center gap-2 pt-1">
           <Button asChild className="flex-1">
-            <NavLink to={`/trips/${trip.owner_id}/workspace`}>Open workspace</NavLink>
+            <NavLink to={`/trips/${trip.owner_id}/workspace/${trip.id}`}>Open workspace</NavLink>
           </Button>
           <Button variant="outline">Group chat</Button>
-          <Button variant="outline" size="icon" aria-label="More options">⋮</Button>
+          <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="icon" aria-label="More options">⋮</Button>
+          </DropdownMenuTrigger>
+
+          <DropdownMenuContent align="end" className="w-44">
+            <DropdownMenuItem onSelect={() => onStatChange(trip.id, 'planning')}>Mark as planning</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => onStatChange(trip.id, 'confirmed')}>Mark as confirmed</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => onStatChange(trip.id, 'past')}>Mark as finished</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => console.log('share')}>Copy link</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="destructive" onSelect={() => onDelete(trip.id)}>
+              Delete trip
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
         </div>
       </div>
     </article>

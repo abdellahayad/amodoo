@@ -12,7 +12,7 @@ function App() {
       <div className="min-w-0 flex-1">
         <Routes>
           <Route path="/trips/:userId" element={<TripsPage />} /> 
-          <Route path="/trips/:userId/workspace" element={<WorkSpace />}/>
+          <Route path="/trips/:userId/workspace/:tripId" element={<WorkSpace />}/>
           <Route path="*" element={<p className="p-8 text-muted-foreground">Coming soon</p>} />
         </Routes>
       </div>

@@ -49,16 +49,16 @@ class TripController extends Controller
     public function update(Request $request, string $id)
     {
         $trip = Trip::findOrFail($id);
-        
+
         $validated = $request->validate([
-                'title' => 'required | string | max:255',
-                'destination' => 'required | string | max:255',
-                'crew' => 'required | integer',
-                'visibility' => 'require | in:public,private',
-                'stat' => 'in:all,planning,confirmed,past',
-                'start_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
-                'end_date' => ['required', 'date_format:Y-m-d', 'after:start_date'],
-                'owner_id' => ['required', 'exists:users,id'],
+                'title' => 'sometimes | string | max:255',
+                'destination' => 'sometimes | string | max:255',
+                'crew' => 'sometimes | integer',
+                'visibility' => 'sometimes | in:public,private',
+                'stat' => 'sometimes | in:all,planning,confirmed,past',
+                'start_date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:today'],
+                'end_date' => ['sometimes', 'date_format:Y-m-d', 'after:start_date'],
+                'owner_id' => ['sometimes', 'exists:users,id'],
             ]);
 
         $trip->update($validated);

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getTrips, createTrip,getTripStats, uploadTripCover } from '@/api/Trips';
+import { getTrips, createTrip, getTripStats, uploadTripCover, updateTrip, deleteTrip } from '@/api/Trips';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import TripCard from '@/components/TripCard';
 import { Button } from "@/components/ui/button"
@@ -40,7 +40,6 @@ export default function TripList() {
   const handleSubmitForm = async (e) => {
       e.preventDefault();
     const payLoad = {...formValues, owner_id: Number(userId)};
-	console.log(payLoad);
     try{
       const response = await createTrip(payLoad);
       if (coverFile) {
@@ -63,6 +62,24 @@ export default function TripList() {
     .finally(() => setLoading(false));
   }, [userId]);
 
+  const handleStatChange = async (tripId, stat) => {
+    try {
+      await updateTrip(tripId, { stat });
+      getTrips().then(setTrips);
+    } catch (err) {
+      console.error('stat update failed:', err.response?.data ?? err.message);
+    }
+  };
+
+  const handleDelete = async (tripId) => {
+    if (!window.confirm('Delete this trip?')) return;
+    try {
+      await deleteTrip(tripId);
+      getTrips().then(setTrips);
+    } catch (err) {
+      console.error('delete failed:', err.response?.data ?? err.message);
+    }
+  };
 
   if (loading) return <p>Loading trips…</p>;
   if (error) return <p className="text-destructive">Error: {error}</p>;
@@ -230,7 +247,7 @@ export default function TripList() {
                 <Button onClick={() => setOpen(true)}>Start a trip</Button>
               </div>
             ) : (sortedTrips.map((trip) => (
-            <TripCard key={trip.id} trip={trip} />
+            <TripCard key={trip.id} trip={trip} onStatChange={handleStatChange} onDelete={handleDelete} />
           ))) }
         </div>
       </div>
