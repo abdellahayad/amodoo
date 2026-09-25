@@ -53,24 +53,28 @@ export default function RegisterForm({ onRegisterSuccess }) {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Name"
             />
+            <br />
             <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email"
             />
+            <br />
             <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password"
             />
+            <br />
             <input
                 type="password"
                 value={passwordConfirmation}
                 onChange={(e) => setPasswordConfirmation(e.target.value)}
                 placeholder="Confirm password"
             />
+            <br />
             {error && <p style={{ color: 'red' }}>{error}</p>}
             <button type="submit">Sign up</button>
         </form>
