@@ -31,7 +31,7 @@ Route::middleware('auth:sanctum')->group(function() {
     // ****************** channels
     Route::get('/channels', [ChannelsController::class, 'index'])->middleware('auth');
     Route::post('/channels', [ChannelsController::class, 'store'])->middleware('auth');
-    Route::delete('/channels/{id}', [ChannelsController::class, 'destroy'])->middleware('auth');
+    Route::delete('/channels/{id}', [ChannelsController::class, 'destroy'])->middleware('auth');       
     
     // ****************** channels
     Route::get('/members/{channel_id}', [ChannelMembersController::class, 'index'])->middleware('auth');
