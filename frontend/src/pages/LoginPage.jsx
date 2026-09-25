@@ -14,9 +14,9 @@ export default function LoginPage() {
         <div>
             <LoginForm onLoginSuccess={setUser} />
 
-            <button onClick={() => window.location.href = 'http://localhost:8080/auth/google/redirect'}>
+            {/* <button onClick={() => window.location.href = 'http://localhost:8080/auth/google/redirect'}>
                 Continue with Google
-            </button>
+            </button> */}
         </div>
     );
 }

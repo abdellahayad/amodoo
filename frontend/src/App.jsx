@@ -3,6 +3,7 @@ import { useAuth } from "./features/auth/AuthContext";
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
 
 
 
@@ -20,6 +21,7 @@ function App(){
         <Route path='/register' element={< RegisterPage />}/>
         <Route path='/profile' element={< ProfilePage/>}/>
         <Route path='*' element={ <Navigate to={user ? '/profile' : '/login' } replace />}/>
+        <Route path='/forgot-password' element={<ForgotPasswordPage />} />
       </Routes>
     </div>
   )   

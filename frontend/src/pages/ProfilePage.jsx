@@ -15,14 +15,14 @@ export default function ProfilePage() {
     const [bio, setBio] = useState(user?.bio || '');
     const [error, setError] = useState('');
     const [uploading, setUploading] = useState(false);
-    
+
     if (!user)
         return <Navigate to="/login" replace />;
 
     async function handleSave(e) {
         e.preventDefault();
         setError('');
-    
+
 
         try {
             await axios.get('/sanctum/csrf-cookie', {
@@ -86,19 +86,10 @@ export default function ProfilePage() {
             setUploading(false);
         }
     }
-    function getAvatarUrl(avatar) {
-        if (!avatar) {
-            return 'http://localhost:8080/storage/avatars/default.jpg';
-        }
-        if (avatar.startsWith('https://')) {
-            return avatar;
-        }
-        return `http://localhost:8080/storage/${avatar}`;
-    }
     return (
         <div>
             <img
-                src={getAvatarUrl(user.avatar)}
+                src={user.avatar_url}
                 alt="avatar"
                 width={100}
                 height={100}

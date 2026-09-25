@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\InvalidStateException;
+use Exception;
 
 
 class SocialAuthController extends Controller
@@ -20,8 +22,13 @@ class SocialAuthController extends Controller
 
     public function callback(string $provider)
     {
-        $socialUser = Socialite::driver($provider)
-            ->user();
+        try {
+            $socialUser = Socialite::driver($provider)->user();
+        } catch (InvalidStateException $e) {
+            return redirect('http://localhost:8080/login?error=invalid_state');
+        } catch (Exception $e) {
+            return redirect('http://localhost:8080/login?error=auth_failed');
+        }
 
         $user = User::where('provider', $provider)
             ->where('provider_id', $socialUser->getId())
@@ -44,6 +51,7 @@ class SocialAuthController extends Controller
                     'avatar' => $socialUser->getAvatar(),
                 ]);
             }
+                
         }
         Auth::login($user);
 
