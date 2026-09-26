@@ -22,7 +22,7 @@ function App() {
             <Route path='/login' element={< LoginPage/>}/>
         <Route path='/register' element={< RegisterPage />}/>
         <Route path='/profile' element={< ProfilePage/>}/>
-        <Route path='*' element={ <Navigate to={user ? '/profile' : '/login' } replace />}/>
+        {/* <Route path='*' element={ <Navigate to={user ? '/profile' : '/login' } replace />}/> */}
         <Route path='/forgot-password' element={<ForgotPasswordPage />} />
           <Route path="*" element={<p className="p-8 text-muted-foreground">Coming soon</p>} />
         </Routes>
