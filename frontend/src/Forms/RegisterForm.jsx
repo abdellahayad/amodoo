@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import axios from 'axios';
+import { Link } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
 
 function getCsrfToken() {
     const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
@@ -12,6 +14,7 @@ export default function RegisterForm({ onRegisterSuccess }) {
     const [password, setPassword] = useState('');
     const [passwordConfirmation, setPasswordConfirmation] = useState('');
     const [error, setError] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -40,43 +43,132 @@ export default function RegisterForm({ onRegisterSuccess }) {
 
             onRegisterSuccess(res.data.user);
         } catch (err) {
-            console.log('Error:', err);
-            setError('Registration failed. Check your details.');
+
+            if (err.response && err.response.status === 422) {
+                const validationErrors = err.response.data.errors;
+
+                const firstErrorKey = Object.keys(validationErrors)[0];
+                const firstErrorMessage = validationErrors[firstErrorKey][0];
+
+                setError(firstErrorMessage);
+            } else {
+                setError('Registration failed. Check your details.');
+            }
         }
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Name"
-            />
-            <br />
-            <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email"
-            />
-            <br />
-            <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password"
-            />
-            <br />
-            <input
-                type="password"
-                value={passwordConfirmation}
-                onChange={(e) => setPasswordConfirmation(e.target.value)}
-                placeholder="Confirm password"
-            />
-            <br />
-            {error && <p style={{ color: 'red' }}>{error}</p>}
-            <button type="submit">Sign up</button>
-        </form>
+        <div className="min-h-screen bg-gradient-to-br from-sky-50 to-sky-100 relative">
+
+            <div className="flex items-center justify-center min-h-screen px-4">
+
+                <div className='w-full max-w-md bg-white shadow-xl p-10 rounded-lg'>
+
+                    <div className="flex items-center justify-between  mb-6">
+                        <h1 className='text-2xl font-bold text-slate-800'>Sign up</h1>
+                        <Link to="/login" className='text-[#19B69F] hover:underline 
+                            text-sm font-medium transition-colors'>
+                            I have an account
+                        </Link>
+                    </div>
+
+                    <button type='button' onClick={() => window.location.href = '/auth/google/redirect'}
+                        className='w-full flex items-center gap-3 border border-slate-200
+                        rounded-lg px-4 py-3 mb-3 text-slate-600
+                        hover:bg-slate-50 transition-colors font-medium'
+                    >
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""
+                            className='w-5 h-5' />
+                        Sign up with google
+                    </button>
+
+                    <div className='flex items-center gap-3 my-6'>
+                        <div className='flex-1 h-px bg-slate-200' />
+                        <span className='text-slate-400 text-sm'>or</span>
+                        <div className='flex-1 h-px bg-slate-200' />
+                    </div>
+
+                    <form onSubmit={handleSubmit} className='flex flex-col gap-3 my-6'>
+                        <input type="text" value={name} onChange={(e) => setName(e.target.value)}
+                            placeholder="Name"
+                            required
+                            className='w-full border border-slate-200 rounded-lg px-4 py-3
+                            text-slate-700 placeholder-slate-400 focus:outline-none
+                            focus:border-[#19B69F]'
+                        />
+                        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
+                            placeholder="Email"
+                            required
+                            className='w-full border border-slate-200 rounded-lg px-4 py-3
+                            text-slate-700 placeholder-slate-400 focus:outline-none
+                            focus:border-[#19B69F]'
+                        />
+
+                        <div className='relative'>
+                            <input
+                                type={showPassword ? 'text' : 'password'}
+                                value={password}
+                                required
+                                onChange={(e) => setPassword(e.target.value)}
+                                placeholder="Password"
+                                className='w-full border border-slate-200 rounded-lg ps-4 pe-11 py-3
+                                text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] 
+                                transition-all'
+                            />
+
+                            <button
+                                type='button'
+                                onClick={() => setShowPassword(!showPassword)}
+                                className='absolute end-3 top-1/2 -translate-y-1/2 text-slate-400
+                                hover:text-slate-600'
+                            >
+                                {showPassword ? (
+                                    <EyeOff className="w-5 h-5" />
+                                ) : (
+                                    <Eye className="w-5 h-5" />
+                                )}
+                            </button>
+                        </div>
+
+                        <input
+                            type={showPassword ? 'text' : 'password'}
+                            value={passwordConfirmation}
+                            onChange={(e) => setPasswordConfirmation(e.target.value)}
+                            placeholder="Confirm password"
+                            required
+                            className='w-full border border-slate-200 rounded-lg ps-4 pe-11 py-3
+                                text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F]
+                                transition-all'
+                        />
+
+                        <label className="flex items-center gap-2 cursor-pointer mt-1">
+                            <input
+                                type="checkbox"
+                                // checked={}
+                                // onChange={}
+                                required
+                                className="rounded border-slate-300 text-[#19B69F] h-4 w-4"
+                            />
+                            <span className="text-xs text-slate-500">
+                                I agree to the <a href="#" className="text-[#19B69F] hover:underline">
+                                    Terms of Service</a> & <a href="#" className="text-[#19B69F] hover:underline">
+                                    Privacy Policy</a>
+                            </span>
+                        </label>
+
+                        <div className='min-h-5 my-1'>
+                            {error ? (<p
+                                className='text-red-600 text-sm'
+                                style={{ color: 'red' }}>{error}
+                            </p>) : null}
+                        </div>
+
+
+                        <button type="submit" className='bg-[#19B69F] hover:bg-[#149582] text-white font-semibold px-4 
+                          py-3 rounded-lg transition-colors'>Sign up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     );
 }
