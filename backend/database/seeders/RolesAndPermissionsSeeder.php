@@ -18,37 +18,35 @@ class RolesAndPermissionsSeeder extends Seeder
             'edit users',
             'delete users',
             'manage roles',
-            'view organizations',
-            'create organizations',
-            'edit organizations',
-            'delete organizations',
-            'manage organization members',
+            'view trips',
+            'create trips',
+            'edit trips',
+            'delete trips',
+            'manage trip members',
         ];
 
         foreach ($permissions as $permission) {
             Permission::firstOrCreate(['name' => $permission]);
         }
 
-
         $admin = Role::firstOrCreate(['name' => 'admin']);
         $moderator = Role::firstOrCreate(['name' => 'moderator']);
         $user = Role::firstOrCreate(['name' => 'user']);
         $guest = Role::firstOrCreate(['name' => 'guest']);
 
-        $admin->givePermissionTo(Permission::all()); 
+        $admin->givePermissionTo(Permission::all());
 
         $moderator->givePermissionTo([
             'view users',
             'edit users',
-            'view organizations',
-            'edit organizations',
-            'manage organization members',
+            'view trips',
+            'edit trips',
+            'manage trip members',
         ]);
 
         $user->givePermissionTo([
-            'view organizations',
+            'view trips',
         ]);
 
-        // guest nothing to give permission (manhtajch lih code)
     }
 }

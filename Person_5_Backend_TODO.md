@@ -1,5 +1,5 @@
 # Person 5 — Backend TODO
-## Scope: Advanced Permissions System + Organization System
+## Scope: Advanced Permissions System + trips System
 
 This TODO covers ONLY the backend requirements from the project brief.
 
@@ -44,24 +44,24 @@ This TODO covers ONLY the backend requirements from the project brief.
 
 ---
 
-# 2. ORGANIZATION SYSTEM
+# 2. trips SYSTEM
 
 ## Database
-- [ ] Create `organizations` table
-- [ ] Create organization membership/pivot table
-- [ ] Create `Organization` model
-- [ ] Define User ↔ Organization relationships
+- [ ] Create `trips` table
+- [ ] Create trips membership/pivot table
+- [ ] Create `trips` model
+- [ ] Define User ↔ trips relationships
 - [ ] Add foreign keys
 - [ ] Add unique constraints to prevent duplicate memberships
 - [ ] Decide cascade/restrict behavior
 
-## Organization CRUD
-- [ ] Create organization
-- [ ] Read/view organization
-- [ ] Update organization
-- [ ] Delete organization
-- [ ] Validate organization data
-- [ ] Protect organization actions with authorization
+## trips CRUD
+- [ ] Create trips
+- [ ] Read/view trips
+- [ ] Update trips
+- [ ] Delete trips
+- [ ] Validate trips data
+- [ ] Protect trips actions with authorization
 
 Required minimum:
 - [ ] Create
@@ -70,22 +70,22 @@ Required minimum:
 
 The brief also explicitly requires delete.
 
-## Organization membership
-- [ ] Add users to organizations
-- [ ] Remove users from organizations
+## trips membership
+- [ ] Add users to trips
+- [ ] Remove users from trips
 - [ ] Check that user exists
-- [ ] Check that organization exists
+- [ ] Check that trips exists
 - [ ] Prevent duplicate membership
 - [ ] Protect add/remove actions
 
-## Actions inside an organization
-- [ ] Define organization-level roles
-- [ ] Define organization-level permissions
-- [ ] Define who can create organization resources/actions
-- [ ] Define who can read organization data
-- [ ] Define who can update organization data
-- [ ] Implement organization-level authorization
-- [ ] Prevent unauthorized users from accessing organization data
+## Actions inside an trips
+- [ ] Define trips-level roles
+- [ ] Define trips-level permissions
+- [ ] Define who can create trips resources/actions
+- [ ] Define who can read trips data
+- [ ] Define who can update trips data
+- [ ] Implement trips-level authorization
+- [ ] Prevent unauthorized users from accessing trips data
 - [ ] Return 403 for unauthorized actions
 
 ---
@@ -94,12 +94,12 @@ The brief also explicitly requires delete.
 
 ## Models
 - [ ] Update `User`
-- [ ] Create `Organization`
+- [ ] Create `trips`
 - [ ] Create membership model/pivot if needed
 
 ## Migrations
-- [ ] `organizations`
-- [ ] organization membership/pivot
+- [ ] `trips`
+- [ ] trips membership/pivot
 - [ ] Any required `users` changes
 - [ ] Foreign keys
 - [ ] Unique constraints
@@ -107,15 +107,15 @@ The brief also explicitly requires delete.
 ## Controllers
 - [ ] UserController
 - [ ] Role management endpoints/controller if needed
-- [ ] OrganizationController
-- [ ] Organization membership endpoints
+- [ ] tripsController
+- [ ] trips membership endpoints
 
 ## Validation
 - [ ] User creation validation
 - [ ] User update validation
 - [ ] Role validation
-- [ ] Organization creation validation
-- [ ] Organization update validation
+- [ ] trips creation validation
+- [ ] trips update validation
 - [ ] Add-member validation
 - [ ] Remove-member validation
 
@@ -123,37 +123,37 @@ The brief also explicitly requires delete.
 - [ ] Role middleware and/or Policies
 - [ ] User CRUD authorization
 - [ ] Role-management authorization
-- [ ] Organization CRUD authorization
+- [ ] trips CRUD authorization
 - [ ] Membership authorization
-- [ ] Organization-specific authorization
+- [ ] trips-specific authorization
 
 ## API routes
 - [ ] User CRUD routes
 - [ ] Role routes
-- [ ] Organization CRUD routes
+- [ ] trips CRUD routes
 - [ ] Membership routes
-- [ ] Organization-specific action routes
+- [ ] trips-specific action routes
 
 ---
 
 # 4. TESTING
 
 ## Users and roles
-- [ ] Authorized admin can manage users
-- [ ] Unauthorized roles cannot perform admin actions
-- [ ] Unauthorized users cannot change roles
-- [ ] Invalid roles are rejected
-- [ ] Unauthorized deletion is rejected
+- [x] Authorized admin can manage users
+- [x] Unauthorized roles cannot perform admin actions
+- [x] Unauthorized users cannot change roles
+- [x] Invalid roles are rejected
+- [x] Unauthorized deletion is rejected
 
-## Organizations
-- [ ] Authorized user can create organization
-- [ ] Authorized user can read organization
-- [ ] Authorized user can update organization
-- [ ] Authorized user can delete organization
+## trips
+- [ ] Authorized user can create trips
+- [ ] Authorized user can read trips
+- [ ] Authorized user can update trips
+- [ ] Authorized user can delete trips
 - [ ] Authorized user can add members
 - [ ] Authorized user can remove members
 - [ ] Unauthorized users cannot manage membership
-- [ ] Unauthorized organization actions are rejected
+- [ ] Unauthorized trips actions are rejected
 - [ ] Duplicate membership is rejected
 
 ---
@@ -166,20 +166,20 @@ The brief also explicitly requires delete.
 - [x] Do not rebuild authentication if another teammate owns it
 
 ## Phase 2 — Advanced permissions
-- [ ] User CRUD
-- [ ] Roles
-- [ ] Middleware / Policies
-- [ ] Role-based actions
-- [ ] Tests
+- [x] User CRUD
+- [x] Roles
+- [x] Middleware / Policies
+- [x] Role-based actions
+- [x] Tests
 
-## Phase 3 — Organizations
-- [ ] Organizations migration
-- [ ] Organization model
-- [ ] Organization CRUD
+## Phase 3 — trips
+- [ ] trips migration
+- [ ] trips model
+- [ ] trips CRUD
 - [ ] Membership relationship
 - [ ] Add/remove members
-- [ ] Organization-level roles/permissions
-- [ ] Organization-specific authorization
+- [ ] trips-level roles/permissions
+- [ ] trips-specific authorization
 - [ ] Tests
 
 ## Phase 4 — Integration
@@ -199,11 +199,11 @@ The brief also explicitly requires delete.
 - [ ] Different roles have different allowed actions/data
 - [ ] Unauthorized actions are rejected
 
-## Organization System
-- [ ] Organizations can be created, read, updated, and deleted
-- [ ] Users can be added to organizations
-- [ ] Users can be removed from organizations
+## trips System
+- [ ] trips can be created, read, updated, and deleted
+- [ ] Users can be added to trips
+- [ ] Users can be removed from trips
 - [ ] Membership is validated and protected
-- [ ] Organization-specific permissions/actions work
+- [ ] trips-specific permissions/actions work
 - [ ] Minimum Create/Read/Update functionality is implemented
 - [ ] Authorization and membership are tested
