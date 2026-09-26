@@ -38,6 +38,17 @@ composer require laravel/boost --dev
 
 php artisan boost:install
 ```
+## install mysql command
+    sudo apt install mysql-server
+## Check it's running:
+    sudo systemctl status mysql
+    sudo systemctl enable mysql 
+## login 
+    sudo mysql -u root -p
+## to install PDO MySQL driver
+    sudo apt-get install -y php8.5-mysql
+## to createa a user
+    sudo mysql -e "CREATE DATABASE IF NOT EXISTS wanderMatch; DROP USER IF EXISTS 'wandermatch'@'localhost'; CREATE USER 'wandermatch'@'localhost' IDENTIFIED BY ''; GRANT ALL PRIVILEGES ON wanderMatch.* TO 'wandermatch'@'localhost'; FLUSH PRIVILEGES;"
 
 Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
