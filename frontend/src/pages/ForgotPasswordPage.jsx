@@ -130,9 +130,7 @@ export default function ForgotPasswordPage() {
 
                 {step === 'email' && (
                     <div>
-                        
                         <div>
-
                             <div>
                                 <mail className='w-6 h-6'/>
                             </div>
