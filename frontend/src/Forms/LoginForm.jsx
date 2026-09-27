@@ -18,7 +18,7 @@ export default function LoginForm({ onLoginSuccess }) {
     e.preventDefault();
     setError('');
 
-   
+
     try {
       await axios.get('/sanctum/csrf-cookie', {
         withCredentials: true,
@@ -154,9 +154,9 @@ export default function LoginForm({ onLoginSuccess }) {
           <div className='border-t border-slate-200 mt-6 pt-6'>
             <p className='text-xs text-slate-400'>
               By signing in you agree to WanderMatch's
-              <a href="" className="underline hover:text-[#19B69F] transition-colors">
-                Terms of Service</a> and
-              <a href="" className="underline hover:text-[#19B69F] transition-colors">
+              <a href="#" className="underline hover:text-[#19B69F] transition-colors">
+                Terms of Service</a> and {' '}
+              <a href="#" className="underline hover:text-[#19B69F] transition-colors">
                 Privacy Policy</a>
             </p>
           </div>

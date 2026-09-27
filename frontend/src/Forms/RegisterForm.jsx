@@ -147,7 +147,7 @@ export default function RegisterForm({ onRegisterSuccess }) {
                                 // checked={}
                                 // onChange={}
                                 required
-                                className="rounded border-slate-300 text-[#19B69F] h-4 w-4"
+                                className="rounded border-slate-300 text-[#19B69F] h-4 w-4 accent-[#19B69F]"
                             />
                             <span className="text-xs text-slate-500">
                                 I agree to the <a href="#" className="text-[#19B69F] hover:underline">

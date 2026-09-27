@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
-
+import { Mail, KeyRound, Lock, ArrowLeft, CheckCircle2 } from 'lucide-react';
 
 export default function ForgotPasswordPage() {
 
@@ -75,34 +75,54 @@ export default function ForgotPasswordPage() {
 
 
     return (
-        <div className='min-h-screen bg-gradient-to-br from-sky50 
-        to-sky-100 flex justify-center items-center px-4'>
+        <div className='min-h-screen bg-gradient-to-br from-sky-50 
+        to-sky-100 flex items-center justify-center  px-4'>
 
-            <div className='w-full max-w-md bg-white shadow-xl rounded-2xl'>
+            <div className='w-full max-w-md bg-white shadow-xl rounded-2xl p-8'>
 
                 {step === 'done' && (
-                    <p>Password reset! Redirecting to login...</p>
+                    <div className="text-center py-6">
+                        <CheckCircle2 className="w-16 h-16 text-[#19B69F] mx-auto mb-4 animate-bounce" />
+                        <h2 className="text-2xl font-bold text-slate-800 mb-2">Password Reset!</h2>
+                        <p className="text-slate-500 text-sm">Redirecting you to login page...</p>
+                    </div>
                 )}
 
                 {step === 'verify' &&
                     (
                         <div>
-                            <h2>set a new password</h2>
-                            <form onSubmit={handleResetPassword}>
+                            <div className='mb-6 text-center'>
+                                <div className='w-12 h-12 bg-sky-100 text-[#19B69F] rounded-full flex items-center justify-center mx-auto mb-3'>
+                                    <Lock className='w-6 h-6' />
+                                </div>
+                                <h2 className='text-2xl font-bold text-slate-800'>Set new password</h2>
+                                <p className="text-slate-500 text-sm mt-1">Your new password must be at least 8 characters.</p>
+                            </div>
+                            <form onSubmit={handleResetPassword} className='flex flex-col gap-3'>
                                 <input
                                     type="password"
                                     value={password}
+                                    required
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder='***********'
+                                    className='w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] transition-all'
+
                                 />
                                 <input
                                     type="password"
                                     value={passwordConfirmation}
+                                    required
                                     onChange={(e) => setPasswordConfirmation(e.target.value)}
                                     placeholder='***********'
+                                    className='w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] transition-all '
+
                                 />
-                                {error && <p style={{ color: 'red' }}>{error}</p>}
-                                <button type='submit' disabled={loading}>
+                                <div className="min-h-5 my-1">
+                                    {error ? <p className="text-red-600 text-sm text-center">{error}</p> : null}
+                                </div>
+                                <button type='submit' disabled={loading}
+                                    className='w-full bg-[#19B69F]  hover:bg-[#149582] text-white font-semiblod py-3 rounded-lg transition-colors disabled:opacity-50 mt-2'>
+
                                     {loading ? 'Saving...' : 'reset password.'}
                                 </button>
                             </form>
@@ -111,18 +131,34 @@ export default function ForgotPasswordPage() {
 
                 {step === 'code' && (
                     <div>
-                        <h2>Enter the code</h2>
-                        <p>we sent a 6-digit code to {email}</p>
-                        <form onSubmit={handleVerifyCode}>
+
+                        <div className='mb-6 text-center'>
+                            <div className='w-12 h-12 bg-sky-100 text-[#19B69F] rounded-full flex items-center justify-center mx-auto mb-3'>
+                                <KeyRound className='w-6 h-6' />
+                            </div>
+                            <h2 className='text-2xl font-bold text-slate-800'>Enter the code</h2>
+                            <p className="text-slate-500 text-sm mt-1">we sent a 6-digit code to {email}</p>
+                        </div>
+
+                        <form onSubmit={handleVerifyCode} className='flex flex-col'>
                             <input
                                 value={code}
                                 onChange={(e) => setCode(e.target.value)}
                                 maxLength={6}
                                 placeholder='123456'
+                                required
+                                className='w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] transition-all font-mono tracking-[0.5em]'
+
                             />
-                            {error && <p style={{ color: 'red' }}>{error}</p>}
-                            <button type='submit' disabled={loading}>
+                            <div className="min-h-5 my-1">
+                                {error ? <p className="text-red-600 text-sm text-center">{error}</p> : null}
+                            </div>
+
+                            <button type='submit' disabled={loading}
+                                className='w-full bg-[#19B69F]  hover:bg-[#149582] text-white font-semiblod py-3 rounded-lg transition-colors disabled:opacity-50 mt-2'>
+
                                 {loading ? 'verifying...' : 'verify code.'}
+
                             </button>
                         </form>
                     </div>
@@ -130,26 +166,48 @@ export default function ForgotPasswordPage() {
 
                 {step === 'email' && (
                     <div>
-                        <div>
-                            <div>
-                                <mail className='w-6 h-6'/>
+                        <div className='mb-6 text-center'>
+                            <div className='w-12 h-12 bg-sky-100 text-[#19B69F] rounded-full flex items-center justify-center mx-auto mb-3'>
+                                <Mail className='w-6 h-6' />
                             </div>
-                            <h2>Forgot password?</h2>
+                            <h2 className='text-2xl font-bold text-slate-800'>Forgot password?</h2>
+                            <p className="text-slate-500 text-sm mt-1">No worries, we'll send you reset instructions.</p>
                         </div>
 
-                        <form onSubmit={handleSendCode}>
-                            <input
-                                type="email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                placeholder='Email'
-                            />
-                            {error && <p style={{ color: 'red' }}>{error}</p>}
-                            <button type='submit' disabled={loading}>
-                                {loading ? 'Sending...' : 'Send code.'}
+                        <form onSubmit={handleSendCode} className='flex flex-col'>
+                            <div className='relative mb-2'>
+                                <input
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    placeholder='Email'
+                                    required
+                                    className='w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] transition-all'
+                                />
+                            </div>
+
+                            <div className='min-h-5 my-1'>
+                                {error && <p className='text-red-600 text-sm text-center' style={{ color: 'red' }}>{error}</p>}
+                            </div>
+
+                            <button type='submit' disabled={loading}
+                                className='w-full bg-[#19B69F]  hover:bg-[#149582] text-white font-semiblod py-3 rounded-lg transition-colors disabled:opacity-50 mt-2'>
+                                {loading ? 'Sending...' : 'Send code'}
                             </button>
                         </form>
 
+                    </div>
+                )}
+
+                {step !== 'done' && (
+                    <div className='mt-6 text-center'>
+                        <Link
+                            to='/login'
+                            className='inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#19B69F] transition-colors'
+                        >
+                            <ArrowLeft className='w-4 h-4' />
+                            Back to login
+                        </Link>
                     </div>
                 )}
 
