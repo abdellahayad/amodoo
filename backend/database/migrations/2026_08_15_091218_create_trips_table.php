@@ -15,6 +15,7 @@ return new class extends Migration
             $table->integer('crew');
             $table->string('visibility');
             $table->string('stat')->default('planning');
+            $table->string('cover');
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
             $table->foreignId('owner_id')->constrained('users')->onDelete('cascade');

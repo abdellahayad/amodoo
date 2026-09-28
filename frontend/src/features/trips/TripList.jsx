@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getTrips, createTrip, getTripStats, uploadTripCover, updateTrip, deleteTrip } from '@/api/Trips';
+import { getTrips, createTrip, getTripStats, updateTrip, deleteTrip } from '@/api/Trips';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import TripCard from '@/components/TripCard';
 import { Button } from "@/components/ui/button"
@@ -29,7 +29,7 @@ export default function TripList() {
   const [filter, setFilter] = useState('all');
   const [open, setOpen] = useState(false);
   const [formValues, setFormValues] = useState({});
-  const [coverFile, setCoverFile] = useState(null);
+  // const [coverFile, setCoverFile] = useState(null);
 
   const handleChange = (e) => {
     setFormValues({...formValues,
@@ -41,10 +41,7 @@ export default function TripList() {
       e.preventDefault();
     const payLoad = {...formValues, owner_id: Number(userId)};
     try{
-      const response = await createTrip(payLoad);
-      if (coverFile) {
-        await uploadTripCover(response.data.id, coverFile);
-      }
+      await createTrip(payLoad);
       getTrips().then(setTrips);
       setOpen(false);
     } catch(err) {
@@ -177,7 +174,7 @@ export default function TripList() {
               <Label htmlFor="cover">COVER IMAGE</Label>
               <Input id="cover" name="cover"
               type={"file"}
-              onChange={(e) => {setCoverFile(e.target.files?.[0] ?? null)}}/>
+              onChange={handleChange}/>
             </Field>
 
             <Field>

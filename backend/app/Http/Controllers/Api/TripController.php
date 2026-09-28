@@ -9,40 +9,45 @@ use Illuminate\Http\Request;
 
 class TripController extends Controller
 {
-
     public function index()
     {
-        $trips = Trip::select('id' , 'title', 'destination', 'crew', 'visibility', 'stat' ,'start_date', 'end_date', 'owner_id')->get();
+        $trips = Trip::select('id', 'title', 'destination', 'crew', 'visibility', 'stat', 'cover', 'start_date', 'end_date', 'owner_id')->get();
+
         return response()->json($trips);
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-                'title' => 'required | string | max:255',
-                'destination' => 'required | string | max:255',
-                'crew' => 'required | integer',
-                'visibility' => 'required | in:public,private',
-                'stat' => 'in:all,planning,confirmed,past',
-                'start_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
-                'end_date' => ['required', 'date_format:Y-m-d', 'after:start_date'],
-                'owner_id' => ['required', 'exists:users,id'],
-            ]);
+            'title' => 'required | string | max:255',
+            'destination' => 'required | string | max:255',
+            'crew' => 'required | integer',
+            'visibility' => 'required | in:public,private',
+            'stat' => 'in:all,planning,confirmed,past',
+            'cover' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'start_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'end_date' => ['required', 'date_format:Y-m-d', 'after:start_date'],
+            'owner_id' => ['required', 'exists:users,id'],
+        ]);
 
+        if ($request->hasFile('cover')) {
+            $validated['cover'] = $request->file('cover')->store('photos', 'public');
+        }
         $trips = Trip::create($validated);
 
         return response()->json([
             'message' => 'Trip created successfully.',
-            'data' => $trips
+            'data' => $trips,
         ], 201);
     }
 
     public function show(string $id)
     {
         $trip = Trip::findOrFail($id);
+
         return response()->json([
-            'message' => "trip retrieved successfully.",
-            'data' => $trip
+            'message' => 'trip retrieved successfully.',
+            'data' => $trip,
         ]);
     }
 
@@ -51,20 +56,21 @@ class TripController extends Controller
         $trip = Trip::findOrFail($id);
 
         $validated = $request->validate([
-                'title' => 'sometimes | string | max:255',
-                'destination' => 'sometimes | string | max:255',
-                'crew' => 'sometimes | integer',
-                'visibility' => 'sometimes | in:public,private',
-                'stat' => 'sometimes | in:all,planning,confirmed,past',
-                'start_date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:today'],
-                'end_date' => ['sometimes', 'date_format:Y-m-d', 'after:start_date'],
-                'owner_id' => ['sometimes', 'exists:users,id'],
-            ]);
+            'title' => 'sometimes | string | max:255',
+            'destination' => 'sometimes | string | max:255',
+            'crew' => 'sometimes | integer',
+            'visibility' => 'sometimes | in:public,private',
+            'stat' => 'sometimes | in:all,planning,confirmed,past',
+            'cover' => 'sometimes|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'start_date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'end_date' => ['sometimes', 'date_format:Y-m-d', 'after:start_date'],
+            'owner_id' => ['sometimes', 'exists:users,id'],
+        ]);
 
         $trip->update($validated);
 
         return response()->json([
-            'message' => "trip updated successfully.",
+            'message' => 'trip updated successfully.',
             'data' => $trip,
         ]);
     }
@@ -73,8 +79,9 @@ class TripController extends Controller
     {
         $trip = Trip::findOrFail($id);
         $trip->delete();
+
         return response()->json([
-            'message' => "trip deleted successfully.",
+            'message' => 'trip deleted successfully.',
         ]);
     }
 

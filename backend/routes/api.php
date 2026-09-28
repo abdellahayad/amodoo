@@ -19,10 +19,6 @@ use App\Http\Controllers\PasswordResetController;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-Route::get('/ping', function () {
-    return response()->json(['message' => 'Laravel is connected!']);
-});
-
 // ==== Trips Api ====
 Route::apiResource('trips', TripController::class);
 Route::get('users/{user}/trips/stats', [TripController::class, 'tripStats']);
@@ -32,14 +28,6 @@ Route::apiResource('trips.itinerary', ItineraryItemController::class);
 
 // ==== Trip member Api ====
 Route::apiResource('trips.members', TripMemberController::class)->except(['index']);
-
-// ==== Files Api ====
-Route::get('/{type}/{id}/files', [FileController::class, 'index'])
-    ->where('type', 'trips|itinerary-items|users');
-Route::post('/{type}/{id}/files', [FileController::class, 'store'])
-    ->where('type', 'trips|itinerary-items|users');
-Route::get('/files/{file}/download', [FileController::class, 'download']);
-Route::delete('/files/{file}', [FileController::class, 'destroy']);
 
 Route::middleware('auth:sanctum')->group(function() {
     Route::post('/logout', [AuthController::class, 'logout']);

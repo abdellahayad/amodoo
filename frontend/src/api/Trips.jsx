@@ -17,12 +17,6 @@ export const createTrip = (userId) => {
     return client.post('/trips', userId).then((res) => res.data);
 }
 
-export const uploadTripCover = (tripId, file) => {
-    const formData = new FormData();
-    formData.append("file", file)
-    return client.post(`/trips/${tripId}/files`, formData).then((res) => res.data);
-}
-
 export const updateTrip = (tripId, payload) => {
     return client.put(`/trips/${tripId}`, payload).then((res) => res.data);
 }
