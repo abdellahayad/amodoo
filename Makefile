@@ -8,11 +8,11 @@ build:
 up:
 	$(DC) up -d
 
-setup: build up
-	docker compose exec backend chmod -R 777 storage bootstrap/cache /tmp
-	$(MAKE) artisan cmd="storage:link"
-	$(MAKE) artisan cmd="migrate"
 
+setup: build up
+	$(DC) exec backend chmod -R 775 storage bootstrap/cache
+	$(MAKE) artisan cmd="storage:link --force"
+	$(MAKE) artisan cmd="migrate --force"
 down:
 	$(DC) down
 

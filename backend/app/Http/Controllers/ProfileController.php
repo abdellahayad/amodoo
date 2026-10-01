@@ -9,20 +9,6 @@ use Illuminate\Support\Facades\Hash;
 
 class ProfileController extends Controller
 {
-
-    // public function show(Request $request)
-    // {
-    //     $user = $request->user();
-
-    //     return response()->json([
-    //         'user' => array_merge($user->toArray(), [
-    //             'avatar_url' => $user->avatar 
-    //                 ? Storage::url($user->avatar) 
-    //                 : Storage::url('avatars/default.png'),
-    //         ]),
-    //     ]);
-    // }
-    
     public function show(Request $request)
     {
         return response()->json([
@@ -56,14 +42,12 @@ class ProfileController extends Controller
         if ($user->avatar && Storage::disk('public')->exists($user->avatar))
             Storage::disk('public')->delete($user->avatar);
 
-
         $path = $request->file('avatar')->store('avatars', 'public');
 
         $user->update(['avatar' => $path]);
 
         return response()->json([
-            'user' => $request->user(),
-            'avatar_url' => Storage::url($path),
+            'user' => $user->fresh(),
         ]);
     }
 
@@ -74,9 +58,7 @@ class ProfileController extends Controller
                 'id' => $user->id,
                 'name' => $user->name,
                 'bio' => $user->bio,
-                'avatar_url' => $user->avatar
-                    ? Storage::url($user->avatar)
-                    : Storage::url('avatars/default.jpg'),
+                'avatar_url' => $user->avatar_url,
                 'created_at' => $user->created_at,
             ]
         ]);
@@ -84,28 +66,26 @@ class ProfileController extends Controller
 
     public function changePassword(Request $request)
     {
-
         $user = $request->user();
 
-        if ($user->provider){
+        if ($user->provider) {
             return response()->json([
-                            'message' => 'Password changes are not available for accounts signed in with '.$user->provider.'.',
-
+                'message' => 'Password changes are not available for accounts signed in with '.$user->provider.'.',
             ], 403);
         }
+
         $request->validate([
             'current_password' => ['required', 'string'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        if (! Hash::check($request->current_password, $request->user()->password))
-        {
+        if (! Hash::check($request->current_password, $user->password)) {
             return response()->json([
                 'message' => 'Current password is incorrect',
             ], 422);
         }
 
-        $request->user()->update([
+        $user->update([
             'password' => $request->password,
         ]);
 

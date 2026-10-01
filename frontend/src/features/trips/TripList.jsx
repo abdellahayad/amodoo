@@ -1,0 +1,256 @@
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { getTrips, createTrip, getTripStats, uploadTripCover, updateTrip, deleteTrip } from '@/api/Trips';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import TripCard from '@/components/TripCard';
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Field, FieldGroup } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import {MapPinCheck} from "lucide-react";
+
+export default function TripList() {
+  const { userId } = useParams();
+  const [trips, setTrips] = useState([]);
+  const [stats, setStats] = useState(null);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [tab, setTab] = useState('hosting');
+  const [filter, setFilter] = useState('all');
+  const [open, setOpen] = useState(false);
+  const [formValues, setFormValues] = useState({});
+  const [coverFile, setCoverFile] = useState(null);
+
+  const handleChange = (e) => {
+    setFormValues({...formValues,
+      [e.target.name] : e.target.value
+    });
+  }
+
+  const handleSubmitForm = async (e) => {
+      e.preventDefault();
+    const payLoad = {...formValues, owner_id: Number(userId)};
+    try{
+      const response = await createTrip(payLoad);
+      if (coverFile) {
+        await uploadTripCover(response.data.id, coverFile);
+      }
+      getTrips().then(setTrips);
+      setOpen(false);
+    } catch(err) {
+      console.log("failed: ", err.message);
+    }
+  }
+
+  useEffect(() => {
+    Promise.all([getTrips(), getTripStats(userId)])
+    .then(([trips, stats]) => {
+      setTrips(trips);
+      setStats(stats);
+    })
+    .catch((err) => setError(err.message))
+    .finally(() => setLoading(false));
+  }, [userId]);
+
+  const handleStatChange = async (tripId, stat) => {
+    try {
+      await updateTrip(tripId, { stat });
+      getTrips().then(setTrips);
+    } catch (err) {
+      console.error('stat update failed:', err.response?.data ?? err.message);
+    }
+  };
+
+  const handleDelete = async (tripId) => {
+    if (!window.confirm('Delete this trip?')) return;
+    try {
+      await deleteTrip(tripId);
+      getTrips().then(setTrips);
+    } catch (err) {
+      console.error('delete failed:', err.response?.data ?? err.message);
+    }
+  };
+
+  if (loading) return <p>Loading trips…</p>;
+  if (error) return <p className="text-destructive">Error: {error}</p>;
+
+  const hosted = trips.filter((trip) => String(trip.owner_id) === userId);
+
+  
+  const scoped =
+    tab === 'all' ? trips :
+    tab === 'hosting' ? hosted :
+    []; 
+
+
+  const visible = filter === 'all' ? scoped : scoped.filter((trip) => trip.stat === filter);
+  
+  const sortedTrips = [...visible].sort(
+    (a, b) => new Date(a.start_date) - new Date(b.start_date)
+  );
+  return (
+    <main className="px-4 py-6 lg:px-8">
+      <div className="mb-[38px] flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+        <div className="pt-1">
+          <div className="mb-3.5 flex items-center gap-[9px]">
+            <span className="h-px w-[22px] bg-primary" />
+            <span className="font-mono text-2xs tracking-widest text-primary">YOUR TRAVEL WORKSPACE</span>
+          </div>
+          <h1 className="mb-2.5 text-3xl leading-none">Trips</h1>
+          <p className="text-md leading-normal font-light text-muted-foreground">
+            Trips you started — manage who joins, plan together, keep everyone moving.
+          </p>
+        </div>
+
+        <div className="flex flex-none flex-col gap-3">
+          <Tabs value={tab} onValueChange={setTab}>
+            <TabsList>
+              
+              <TabsTrigger
+                value="hosting"
+                className="data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              >
+                Trips I host <span className="font-mono text-sm font-normal opacity-60">{stats.hosted}</span>
+              </TabsTrigger>
+              <TabsTrigger
+                value="joined"
+                className="data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              >
+                Trips I joined <span className="font-mono text-sm font-normal opacity-60">{stats.joined}</span>
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
+      </div>
+      <div>
+        <div className="mb-4 flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
+          <h2 className="flex items-center gap-2.5 font-display">
+            You're Trips
+          </h2>
+
+          <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto lg:flex-none lg:gap-3">
+            <Tabs value={filter} onValueChange={setFilter}>
+            <TabsList>
+              <TabsTrigger value="all">
+                All <span className="font-mono text-sm font-normal opacity-60">{scoped.length}</span>
+              </TabsTrigger>
+              <TabsTrigger value="planning">
+                Planning <span className="font-mono text-sm font-normal opacity-60">{scoped.filter((trip) => trip.stat === 'planning').length}</span>
+              </TabsTrigger>
+              <TabsTrigger value="confirmed">
+                Confirmed <span className="font-mono text-sm font-normal opacity-60">{scoped.filter((trip) => trip.stat === 'confirmed').length}</span>
+              </TabsTrigger>
+              <TabsTrigger value="past">
+                Past <span className="font-mono text-sm font-normal opacity-60">{scoped.filter((trip) => trip.stat === 'past').length}</span>
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+
+    <Dialog open={open} onOpenChange={setOpen}>
+      
+        <DialogTrigger asChild>
+          <Button>Start a trip</Button>
+
+        </DialogTrigger>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>start a trip</DialogTitle>
+            <DialogDescription>
+              publish the shape of it - dates and stops can shift once your crew joins.
+            </DialogDescription>
+          </DialogHeader>
+
+          <form onSubmit={handleSubmitForm}>
+          
+          <FieldGroup>
+            <Field>
+              <Label htmlFor="cover">COVER IMAGE</Label>
+              <Input id="cover" name="cover"
+              type={"file"}
+              onChange={(e) => {setCoverFile(e.target.files?.[0] ?? null)}}/>
+            </Field>
+
+            <Field>
+              <Label htmlFor="name-1">WHERE TO</Label>
+              <Input id="where-to" name="destination" onChange={handleChange}/>
+            </Field>
+            <Field>
+              <Label htmlFor="trip-name">TRIP NAME</Label>
+              <Input id="trip-name" name="title" onChange={handleChange}/>
+            </Field>
+
+            <Field>
+              <Label htmlFor="crew">CREW NUMBER</Label>
+              <Input id="crew" name="crew" onChange={handleChange} type={"number"}/>
+            </Field>
+
+			<Field>
+				<label htmlFor='visibility'>VISIBILITY</label>
+				<Input id='visibility' name='visibility' onChange={handleChange} />
+
+			</Field>
+            
+			<Field>
+              <Label htmlFor="start-date">Start Date</Label>
+              <Input
+                id="start_date"
+                name="start_date"
+                type="date"
+                onChange={handleChange}
+              />
+            </Field>
+
+
+            <Field>
+              <Label htmlFor="start-date">End Date</Label>
+              <Input
+                id="end_date"
+                name="end_date"
+                type="date"
+                onChange={handleChange}
+              />
+            </Field>
+
+      
+          </FieldGroup>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline" type="button">Cancel</Button>
+            </DialogClose>
+            <Button type="submit">Publish trip</Button>
+          </DialogFooter>
+          </form>
+        </DialogContent>
+
+    </Dialog>
+          </div>
+        </div>
+      
+
+
+        <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            {sortedTrips.length === 0 ? (
+              <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border text-center">
+                <MapPinCheck />
+                <h2>No trips here yet</h2>
+                <p>Start one and it shows up here the moment you publish</p>
+                <Button onClick={() => setOpen(true)}>Start a trip</Button>
+              </div>
+            ) : (sortedTrips.map((trip) => (
+            <TripCard key={trip.id} trip={trip} onStatChange={handleStatChange} onDelete={handleDelete} />
+          ))) }
+        </div>
+      </div>
+    </main>
+  );
+}

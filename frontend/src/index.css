@@ -1,114 +1,103 @@
+@import "tailwindcss";
 
-/* @import "tailwindcss"; */
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --background: #0B1C1A;
+  --foreground: #F7F4ED;
+  --card: rgb(247 244 237 / 0.05);
+  --card-foreground: #F7F4ED;
+  --popover: #0F2422;
+  --popover-foreground: #F7F4ED;
+  --primary: #C96A3C;
+  --primary-foreground: #F7F4ED;
+  --secondary: rgb(247 244 237 / 0.07);
+  --secondary-foreground: #F7F4ED;
+  --muted: rgb(247 244 237 / 0.05);
+  --muted-foreground: rgb(247 244 237 / 0.6);
+  --accent: rgb(247 244 237 / 0.05);
+  --accent-foreground: #F7F4ED;
+  --destructive: #E05252;
+  --border: rgb(247 244 237 / 0.11);
+  --input: rgb(247 244 237 / 0.11);
+  --ring: #C96A3C;
+}
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-teal: #12A594;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', monospace;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  --text-2xs: 0.5938rem;
+  --text-xs: 0.6563rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.875rem;
+  --text-2xl: 2.1875rem;
+  --text-3xl: 3.625rem;
+
+  --tracking-tighter: -0.028em;
+  --tracking-tight: -0.01em;
+  --tracking-wider: 0.14em;
+  --tracking-widest: 0.2em;
+
+  --radius-xs: 0.1875rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.9375rem;
+  --radius-xl: 1.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(247 244 237 / 0.18) transparent;
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  body {
+    @apply min-h-screen bg-background font-sans text-base text-foreground antialiased text-pretty;
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  h1, h2, h3, h4, h5, h6 {
+    @apply leading-[1.2] font-semibold tracking-tight text-balance;
   }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  h1 {
+    @apply font-display text-2xl font-normal tracking-tighter;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  h2 {
+    @apply text-xl;
   }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  h3 {
+    @apply text-lg;
+  }
+  a {
+    @apply text-primary hover:text-foreground;
+  }
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  ::selection {
+    @apply bg-primary text-white;
+  }
 }
