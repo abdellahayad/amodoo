@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\ItineraryItemController;
 use App\Http\Controllers\Api\TripController;
+use App\Http\Controllers\Api\TripMemberController;
 use App\Http\Controllers\ChannelMembersController;
 use App\Http\Controllers\ChannelsController;
 use App\Http\Controllers\freindsController;
@@ -16,14 +17,16 @@ use App\Http\Controllers\PasswordResetController;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-// ==== Trips Api ====
+// ****************** trips
 Route::apiResource('trips', TripController::class);
 Route::get('users/{user}/trips/stats', [TripController::class, 'tripStats']);
 
-// ==== itinerary Api ====
+// ****************** trips itinerary
 Route::get('trips/{trip}/itinerary', [ItineraryItemController::class, 'show']);
 Route::post('trips/{trip}/itinerary', [ItineraryItemController::class, 'store']);
 Route::put('trips/{trip}/itinerary/{itinerary}', [ItineraryItemController::class, 'update']);
+// ****************** trips members
+Route::get('users/{user}/trips/joined', [TripMemberController::class, 'joinedTrips']);
 
 Route::middleware('auth:sanctum')->group(function() {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -57,6 +60,10 @@ Route::middleware('auth:sanctum')->group(function() {
     Route::get('/notifications', [NotificationsController::class, 'index'])->middleware('auth');
     Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
     Route::delete('/notifications', [NotificationsController::class, 'destroy'])->middleware('auth');
+
+    
+
+    
 });
 
 Route::get('/users/{user}', [ProfileController::class, 'publicProfile']);

@@ -55,4 +55,18 @@ class TripMemberController extends Controller
             'message' => 'Trip member deleted successfully.'
         ]);
     }
+    public function joinedTrips(string $id)
+    {
+        $hostedIds = Trip::where('owner_id', $id)->pluck('id');
+
+        $tripIds = TripMember::where('user_id', $id)
+            ->whereNotIn('trip_id', $hostedIds)
+            ->pluck('trip_id');
+
+        $trips = Trip::whereIn('id', $tripIds)
+            ->select('id', 'title', 'destination', 'crew', 'visibility', 'stat', 'cover', 'day_number', 'start_date', 'end_date', 'owner_id')
+            ->get();
+
+        return response()->json($trips);
+    }
 }

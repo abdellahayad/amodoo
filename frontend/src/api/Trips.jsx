@@ -1,6 +1,6 @@
 import client from './client'
 
-
+// ********* trips
 export const getTrips = () => {
     return client.get('/trips').then((res) => res.data);
 }
@@ -24,7 +24,12 @@ export const updateTrip = (tripId, payload) => {
 export const deleteTrip = (tripId) => {
     return client.delete(`/trips/${tripId}`).then((res) => res.data);
 }
-
+//********* itinerary 
 export const getItinerary = (tripId) => {
     return client.get(`trips/${tripId}/itinerary`).then((res) => res.data);
+}
+//**********members
+
+export const getJoinedTrips = (userId) => {
+  return client.get(`/users/${userId}/trips/joined`).then((res) => res.data);
 }

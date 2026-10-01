@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getTrips, createTrip, getTripStats, updateTrip, deleteTrip } from '@/api/Trips';
+import { getTrips, createTrip, getTripStats, updateTrip, deleteTrip, getJoinedTrips } from '@/api/Trips';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import TripCard from '@/components/TripCard';
 import { Button } from "@/components/ui/button"
@@ -17,7 +17,7 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import {MapPinCheck} from "lucide-react";
+import {AlignJustifyIcon, MapPinCheck} from "lucide-react";
 
 export default function TripList() {
   const { userId } = useParams();
@@ -30,6 +30,8 @@ export default function TripList() {
   const [open, setOpen] = useState(false);
   const [formValues, setFormValues] = useState({});
   const [cover, setCoverFile] = useState(null);
+  const [join, setJoin] = useState([]);
+
 
   const handleChange = (e) => {
     setFormValues({...formValues,
@@ -60,10 +62,11 @@ export default function TripList() {
   }
 
   useEffect(() => {
-    Promise.all([getTrips(), getTripStats(userId)])
-    .then(([trips, stats]) => {
+    Promise.all([getTrips(), getTripStats(userId), getJoinedTrips(userId)])
+    .then(([trips, stats, members]) => {
       setTrips(trips);
       setStats(stats);
+      setJoin(members);
     })
     .catch((err) => setError(err.message))
     .finally(() => setLoading(false));
@@ -92,19 +95,20 @@ export default function TripList() {
   if (error) return <p className="text-destructive">Error: {error}</p>;
 
   const hosted = trips.filter((trip) => String(trip.owner_id) === userId);
-
   
   const scoped =
-    tab === 'all' ? trips :
-    tab === 'hosting' ? hosted :
-    []; 
-
-
+  tab === 'all' ? trips :
+  tab === 'hosting' ? hosted :
+  tab === 'joined' ? join :
+  []; 
+  
+  
   const visible = filter === 'all' ? scoped : scoped.filter((trip) => trip.stat === filter);
   
   const sortedTrips = [...visible].sort(
     (a, b) => new Date(a.start_date) - new Date(b.start_date)
   );
+  
   return (
     <main className="px-4 py-6 lg:px-8">
       <div className="mb-[38px] flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
@@ -163,7 +167,7 @@ export default function TripList() {
             </TabsList>
           </Tabs>
 
-    <Dialog open={open} onOpenChange={setOpen}>
+    { tab !== 'joined' && <Dialog open={open} onOpenChange={setOpen}>
       
         <DialogTrigger asChild>
           <Button>Start a trip</Button>
@@ -244,6 +248,7 @@ export default function TripList() {
         </DialogContent>
 
     </Dialog>
+}
           </div>
         </div>
       
@@ -255,10 +260,11 @@ export default function TripList() {
                 <MapPinCheck />
                 <h2>No trips here yet</h2>
                 <p>Start one and it shows up here the moment you publish</p>
-                <Button onClick={() => setOpen(true)}>Start a trip</Button>
+                {tab !== 'joined' && <Button onClick={() => setOpen(true)}>Start a trip</Button>}
               </div>
-            ) : (sortedTrips.map((trip) => (
-            <TripCard key={trip.id} trip={trip} onStatChange={handleStatChange} onDelete={handleDelete} />
+            ) 
+            : (sortedTrips.map((trip) => (
+            <TripCard key={trip.id} trip={trip} onStatChange={handleStatChange} onDelete={handleDelete} canManage={tab !== 'joined'}/>
           ))) }
         </div>
       </div>

@@ -11,7 +11,10 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-export default function TripCard({ trip, onStatChange, onDelete }) {
+
+
+
+export default function TripCard({ trip, onStatChange, onDelete, canManage = true }) {
   return (
     <article className="overflow-hidden rounded-lg border border-border bg-card text-card-foreground">
       
@@ -81,6 +84,7 @@ export default function TripCard({ trip, onStatChange, onDelete }) {
             <NavLink to={`/trips/${trip.owner_id}/workspace/${trip.id}`}>Open workspace</NavLink>
           </Button>
           <Button variant="outline">Group chat</Button>
+          {canManage && 
           <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="icon" aria-label="More options">⋮</Button>
@@ -97,6 +101,7 @@ export default function TripCard({ trip, onStatChange, onDelete }) {
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        }
         </div>
       </div>
     </article>
