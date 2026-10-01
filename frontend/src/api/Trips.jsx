@@ -24,3 +24,7 @@ export const updateTrip = (tripId, payload) => {
 export const deleteTrip = (tripId) => {
     return client.delete(`/trips/${tripId}`).then((res) => res.data);
 }
+
+export const getItinerary = (tripId) => {
+    return client.get(`trips/${tripId}/itinerary`).then((res) => res.data);
+}

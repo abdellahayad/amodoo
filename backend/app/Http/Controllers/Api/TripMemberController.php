@@ -52,7 +52,7 @@ class TripMemberController extends Controller
         $member = TripMember::findOrFail($id);
         $member->delete();
         return response()->json([
-            'message' => 'Itinerary Item deleted successfully.'
+            'message' => 'Trip member deleted successfully.'
         ]);
     }
 }

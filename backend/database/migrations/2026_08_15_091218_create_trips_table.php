@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('visibility');
             $table->string('stat')->default('planning');
             $table->string('cover');
+            $table->unsignedInteger("day_number");
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
             $table->foreignId('owner_id')->constrained('users')->onDelete('cascade');

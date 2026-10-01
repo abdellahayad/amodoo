@@ -28,6 +28,7 @@ class TripFactory extends Factory
             'visibility' => fake()->randomElement(['public', 'private']),
             'stat' => fake()->randomElement(['all', 'planning', 'confirmed', 'past']),
             'cover' => fake()->imageUrl(640, 480, 'animals', true),
+            'day_number' => fake()->numberBetween(3,15),
             'start_date' => $startDate,
             'end_date' => fake()->dateTimeInInterval($startDate, '+3 weeks'),
             'owner_id' => User::factory(),

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getTrip } from '@/api/Trips';
+import { getItinerary, getTrip } from '@/api/Trips';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { startsLabel } from '@/lib/dates';
@@ -8,14 +8,21 @@ import { startsLabel } from '@/lib/dates';
 export default function WorkSpace() {
   const { userId, tripId } = useParams();
   const [trip, setTrip] = useState(null);
+  const [itinerary, setItinerary] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getTrip(tripId)
-      .then((res) => setTrip(res.data))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+    Promise.all([
+      getTrip(tripId),
+      getItinerary(tripId)
+    ])
+    .then(([tripRes, itineraryRes]) => {
+      setTrip(tripRes.data);
+      setItinerary(itineraryRes);
+    })
+    .catch((err) => setError(err.message))
+    .finally(() => setLoading(false));
   }, [tripId]);
 
   if (loading) return <p className="p-8">Loading workspace…</p>;
@@ -63,6 +70,28 @@ export default function WorkSpace() {
           </div>
         </div>
       </header>
+
+      {itinerary?.length === 0 && (
+        <p className="mt-6 text-sm text-muted-foreground">No plans yet.</p>
+      )}
+
+      {itinerary?.map((group, i) => {
+        const day = group[0]?.day_number ?? i + 1;
+        return (
+          <section key={day} className="mt-6 rounded-xl border border-border p-4">
+            <h2 className="mb-3 font-display">Day {day}</h2>
+            {group.map((item) => (
+              <div key={item.id} className="flex items-baseline gap-3 border-t border-border py-2 text-sm">
+                <span className="w-14 font-mono text-muted-foreground">
+                  {item.start_time ? item.start_time.slice(0, 5) : '--:--'}
+                </span>
+                <span className="font-medium">{item.location_name}</span>
+                <span className="text-muted-foreground">{item.detail}</span>
+              </div>
+            ))}
+          </section>
+        );
+      })}
     </main>
   );
 }

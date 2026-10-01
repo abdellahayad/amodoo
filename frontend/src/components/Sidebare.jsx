@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { Compass, Icon } from 'lucide-react';
+import { Compass } from 'lucide-react';
 import { items, profileItem } from '@/lib/navItems';
 import { cn } from 'cn';
 

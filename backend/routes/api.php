@@ -1,15 +1,12 @@
 <?php
 
-use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\ItineraryItemController;
 use App\Http\Controllers\Api\TripController;
-use App\Http\Controllers\Api\TripMemberController;
 use App\Http\Controllers\ChannelMembersController;
 use App\Http\Controllers\ChannelsController;
 use App\Http\Controllers\freindsController;
 use App\Http\Controllers\MessagesController;
 use App\Http\Controllers\NotificationsController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\ProfileController;
@@ -24,10 +21,9 @@ Route::apiResource('trips', TripController::class);
 Route::get('users/{user}/trips/stats', [TripController::class, 'tripStats']);
 
 // ==== itinerary Api ====
-Route::apiResource('trips.itinerary', ItineraryItemController::class);
-
-// ==== Trip member Api ====
-Route::apiResource('trips.members', TripMemberController::class)->except(['index']);
+Route::get('trips/{trip}/itinerary', [ItineraryItemController::class, 'show']);
+Route::post('trips/{trip}/itinerary', [ItineraryItemController::class, 'store']);
+Route::put('trips/{trip}/itinerary/{itinerary}', [ItineraryItemController::class, 'update']);
 
 Route::middleware('auth:sanctum')->group(function() {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -47,7 +43,7 @@ Route::middleware('auth:sanctum')->group(function() {
     Route::post('/channels', [ChannelsController::class, 'store'])->middleware('auth');
     Route::delete('/channels/{id}', [ChannelsController::class, 'destroy'])->middleware('auth');       
     
-    // ****************** channels
+    // ****************** channel members
     Route::get('/members/{channel_id}', [ChannelMembersController::class, 'index'])->middleware('auth');
     Route::post('/members', [ChannelMembersController::class, 'store'])->middleware('auth');
     Route::delete('/members/{id}', [ChannelMembersController::class, 'destroy'])->middleware('auth');

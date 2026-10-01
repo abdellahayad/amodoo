@@ -29,7 +29,7 @@ export default function TripList() {
   const [filter, setFilter] = useState('all');
   const [open, setOpen] = useState(false);
   const [formValues, setFormValues] = useState({});
-  // const [coverFile, setCoverFile] = useState(null);
+  const [cover, setCoverFile] = useState(null);
 
   const handleChange = (e) => {
     setFormValues({...formValues,
@@ -39,9 +39,19 @@ export default function TripList() {
 
   const handleSubmitForm = async (e) => {
       e.preventDefault();
-    const payLoad = {...formValues, owner_id: Number(userId)};
+    const fd = new FormData();
+    fd.append('cover', cover);
+    fd.append('title', formValues.title ?? '');
+    fd.append('destination', formValues.destination ?? '');
+    fd.append('crew', formValues.crew ?? '');
+    fd.append('visibility', formValues.visibility ?? '');
+    fd.append('day_number', formValues.day_number ?? 1);
+    fd.append('start_date', formValues.start_date ?? '');
+    fd.append('end_date', formValues.end_date ?? '');
+    fd.append('owner_id', Number(userId));
     try{
-      await createTrip(payLoad);
+      
+      await createTrip(fd);
       getTrips().then(setTrips);
       setOpen(false);
     } catch(err) {
@@ -174,7 +184,7 @@ export default function TripList() {
               <Label htmlFor="cover">COVER IMAGE</Label>
               <Input id="cover" name="cover"
               type={"file"}
-              onChange={handleChange}/>
+              onChange={(e) => setCoverFile(e.target.files[0])}/>
             </Field>
 
             <Field>
@@ -191,11 +201,15 @@ export default function TripList() {
               <Input id="crew" name="crew" onChange={handleChange} type={"number"}/>
             </Field>
 
-			<Field>
-				<label htmlFor='visibility'>VISIBILITY</label>
-				<Input id='visibility' name='visibility' onChange={handleChange} />
+            <Field>
+              <Label htmlFor="day_number">DAY NUMBER</Label>
+              <Input id="day_number" name="day_number" onChange={handleChange} type={"number"}/>
+            </Field>
 
-			</Field>
+            <Field>
+              <label htmlFor='visibility'>VISIBILITY</label>
+              <Input id='visibility' name='visibility' onChange={handleChange} />
+            </Field>
             
 			<Field>
               <Label htmlFor="start-date">Start Date</Label>
