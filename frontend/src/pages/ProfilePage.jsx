@@ -87,12 +87,14 @@ export default function ProfilePage() {
         }
     }
     return (
+        
         <div>
             <img
                 src={user.avatar_url}
                 alt="avatar"
                 width={100}
-                height={100}
+                height={100}        
+                referrerpolicy='no-referrer'
                 style={{ borderRadius: '50%', objectFit: 'cover' }}
             />
 
