@@ -5,6 +5,7 @@ import MobileNav from './components/MobileNav';
 import WorkSpace from './features/trips/WorkSpace';
 import { useAuth } from "./features/auth/AuthContext";
 import LoginPage from './pages/LoginPage';
+import Chat from './pages/Chat';
 import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
@@ -20,6 +21,7 @@ function App() {
           <Route path="/trips/:userId" element={<TripsPage />} /> 
           <Route path="/trips/:userId/workspace/:tripId" element={<WorkSpace />}/>
             <Route path='/login' element={< LoginPage/>}/>
+            <Route path='/chat' element={< Chat/>}/>
         <Route path='/register' element={< RegisterPage />}/>
         <Route path='/profile' element={< ProfilePage/>}/>
         {/* <Route path='*' element={ <Navigate to={user ? '/profile' : '/login' } replace />}/> */}
