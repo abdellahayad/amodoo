@@ -11,7 +11,7 @@ class TripController extends Controller
 {
     public function tripsByOwnerId(int $userId)
     {
-        $trips = Trip::where('owner_id', $userId)->orderBy('start_date')->paginate(9);
+        $trips = Trip::with('owner')->where('owner_id', $userId)->orderBy('start_date')->paginate(9);
         return response()->json($trips);
     }
 

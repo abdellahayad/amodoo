@@ -27,7 +27,7 @@ class TripMemberController extends Controller
 
      public function show(Trip $trip)
     {
-        $members = TripMember::where('trip_id', $trip->id)->get();
+        $members = TripMember::with('ownerUser')->where('trip_id', $trip->id)->get();
         return response()->json($members);
     }
 
@@ -63,7 +63,7 @@ class TripMemberController extends Controller
             ->whereNotIn('trip_id', $hostedIds)
             ->pluck('trip_id');
 
-        $trips = Trip::whereIn('id', $tripIds)
+        $trips = Trip::with('owner')->whereIn('id', $tripIds)
             ->select('id', 'title', 'destination', 'crew', 'visibility', 'stat', 'cover', 'day_number', 'start_date', 'end_date', 'owner_id')
             ->get();
 
