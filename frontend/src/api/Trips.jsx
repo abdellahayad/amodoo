@@ -1,8 +1,8 @@
 import client from './client'
 
 // ********* trips
-export const getTrips = () => {
-    return client.get('/trips').then((res) => res.data);
+export const getTrips = (userId) => {
+    return client.get(`/trips/${userId}`).then((res) => res.data);
 }
 
 export const getTrip = (tripId) => {

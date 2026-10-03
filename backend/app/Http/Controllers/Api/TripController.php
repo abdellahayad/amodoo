@@ -9,23 +9,22 @@ use Illuminate\Http\Request;
 
 class TripController extends Controller
 {
-    public function index()
+    public function tripsByOwnerId(int $userId)
     {
-        $trips = Trip::select('id', 'title', 'destination', 'crew', 'visibility', 'stat', 'cover', 'day_number', 'start_date', 'end_date', 'owner_id')->get();
-
+        $trips = Trip::where('owner_id', $userId)->orderBy('start_date')->paginate(9);
         return response()->json($trips);
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title' => 'required | string | max:255',
-            'destination' => 'required | string | max:255',
+            'title' => 'required | string | max:50',
+            'destination' => 'required | string | max:50',
             'crew' => 'required | integer',
             'visibility' => 'required | in:public,private',
             'stat' => 'in:all,planning,confirmed,past',
             'cover' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'day_number' => 'required',
+            'day_number' => 'required | integer',
             'start_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'end_date' => ['required', 'date_format:Y-m-d', 'after:start_date'],
             'owner_id' => ['required', 'exists:users,id'],
@@ -40,16 +39,6 @@ class TripController extends Controller
             'message' => 'Trip created successfully.',
             'data' => $trips,
         ], 201);
-    }
-
-    public function show(string $id)
-    {
-        $trip = Trip::findOrFail($id);
-
-        return response()->json([
-            'message' => 'trip retrieved successfully.',
-            'data' => $trip,
-        ]);
     }
 
     public function update(Request $request, string $id)

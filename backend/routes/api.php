@@ -13,12 +13,15 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PasswordResetController;
 
-
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
 // ****************** trips
-Route::apiResource('trips', TripController::class);
+// Route::apiResource('trips', TripController::class);
+Route::get('trips/{userId}', [TripController::class, 'tripsByOwnerId']);
+Route::post('trips', [TripController::class, 'store']);
+Route::put('trips/{trip}', [TripController::class, 'update']);
+Route::delete('trips/{trip}', [TripController::class, 'destroy']);
 Route::get('users/{user}/trips/stats', [TripController::class, 'tripStats']);
 
 // ****************** trips itinerary

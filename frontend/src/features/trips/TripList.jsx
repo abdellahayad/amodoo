@@ -17,7 +17,7 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import {AlignJustifyIcon, MapPinCheck} from "lucide-react";
+import {MapPinCheck} from "lucide-react";
 
 export default function TripList() {
   const { userId } = useParams();
@@ -39,6 +39,15 @@ export default function TripList() {
     });
   }
 
+  const refreshTrips = async () => {
+    const [tripsRes, statsRes] = await Promise.all([
+      getTrips(userId),
+      getTripStats(userId),
+    ]);
+    setTrips(tripsRes.data);
+    setStats(statsRes);
+  };
+
   const handleSubmitForm = async (e) => {
       e.preventDefault();
     const fd = new FormData();
@@ -54,7 +63,7 @@ export default function TripList() {
     try{
       
       await createTrip(fd);
-      getTrips().then(setTrips);
+      await refreshTrips();
       setOpen(false);
     } catch(err) {
       console.log("failed: ", err.message);
@@ -62,9 +71,9 @@ export default function TripList() {
   }
 
   useEffect(() => {
-    Promise.all([getTrips(), getTripStats(userId), getJoinedTrips(userId)])
+    Promise.all([getTrips(userId), getTripStats(userId), getJoinedTrips(userId)])
     .then(([trips, stats, members]) => {
-      setTrips(trips);
+      setTrips(trips.data);
       setStats(stats);
       setJoin(members);
     })
@@ -75,7 +84,7 @@ export default function TripList() {
   const handleStatChange = async (tripId, stat) => {
     try {
       await updateTrip(tripId, { stat });
-      getTrips().then(setTrips);
+      await refreshTrips();
     } catch (err) {
       console.error('stat update failed:', err.response?.data ?? err.message);
     }
@@ -85,7 +94,7 @@ export default function TripList() {
     if (!window.confirm('Delete this trip?')) return;
     try {
       await deleteTrip(tripId);
-      getTrips().then(setTrips);
+      await refreshTrips();
     } catch (err) {
       console.error('delete failed:', err.response?.data ?? err.message);
     }
@@ -104,10 +113,6 @@ export default function TripList() {
   
   
   const visible = filter === 'all' ? scoped : scoped.filter((trip) => trip.stat === filter);
-  
-  const sortedTrips = [...visible].sort(
-    (a, b) => new Date(a.start_date) - new Date(b.start_date)
-  );
   
   return (
     <main className="px-4 py-6 lg:px-8">
@@ -255,7 +260,7 @@ export default function TripList() {
 
 
         <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {sortedTrips.length === 0 ? (
+            {visible.length === 0 ? (
               <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border text-center">
                 <MapPinCheck />
                 <h2>No trips here yet</h2>
@@ -263,7 +268,7 @@ export default function TripList() {
                 {tab !== 'joined' && <Button onClick={() => setOpen(true)}>Start a trip</Button>}
               </div>
             ) 
-            : (sortedTrips.map((trip) => (
+            : (visible.map((trip) => (
             <TripCard key={trip.id} trip={trip} onStatChange={handleStatChange} onDelete={handleDelete} canManage={tab !== 'joined'}/>
           ))) }
         </div>
