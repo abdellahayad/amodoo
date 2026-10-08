@@ -6,88 +6,87 @@ use App\Http\Controllers\Controller;
 use App\Models\Trip;
 use App\Models\TripMember;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class TripController extends Controller
 {
-    public function tripsByOwnerId(int $userId)
+    public function index(Request $request)
     {
-        $trips = Trip::with('owner')->where('owner_id', $userId)->orderBy('start_date')->paginate(9);
+        $trips = $request->user()->trips()->orderBy('start_date')->paginate(12);
         return response()->json($trips);
+    }
+
+    public function show(Trip $trip)
+    {
+        Gate::authorize('view', $trip);
+        return response()->json(['data' => $trip->load('owner')]);
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title' => 'required | string | max:50',
-            'destination' => 'required | string | max:50',
-            'crew' => 'required | integer',
-            'visibility' => 'required | in:public,private',
-            'stat' => 'in:all,planning,confirmed,past',
-            'cover' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'day_number' => 'required | integer',
+            'title' => 'required|string|max:50',
+            'destination' => 'required|string|max:50',
+            'crew' => 'required|integer|min:2|max:6',
+            'visibility' => 'required|in:public,private',
+            'stat' => 'nullable|in:all,planning,confirmed,past',
+            'cover' => 'required|mimes:jpeg,png,jpg,gif|max:2048',
+            'day_number' => 'required|integer',
             'start_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'end_date' => ['required', 'date_format:Y-m-d', 'after:start_date'],
-            'owner_id' => ['required', 'exists:users,id'],
+        ]);
+
+        if ($request->hasFile('cover')) {
+            $validated['cover'] = $request->file('cover')->store('photos', 'public'); //$file->hashName();
+        }
+
+        $trip = $request->user()->trips()->create($validated);
+        return response()->json(['message' => 'Trip created successfully.', 'data' => $trip], 201);
+    }
+
+    public function update(Request $request, Trip $trip)
+    {
+        Gate::authorize('update', $trip);
+
+        $validated = $request->validate([
+            'title' => 'sometimes|string|max:50',
+            'destination' => 'sometimes|string|max:50',
+            'crew' => 'sometimes|integer',
+            'visibility' => 'sometimes|in:public,private',
+            'stat' => 'sometimes|in:all,planning,confirmed,past',
+            'cover' => 'sometimes|mimes:jpeg,png,jpg,gif|max:2048',
+            'day_number' => 'sometimes|integer',
+            'start_date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'end_date' => ['sometimes', 'date_format:Y-m-d', 'after:start_date'],
         ]);
 
         if ($request->hasFile('cover')) {
             $validated['cover'] = $request->file('cover')->store('photos', 'public');
         }
-        $trips = Trip::create($validated);
-
-        return response()->json([
-            'message' => 'Trip created successfully.',
-            'data' => $trips,
-        ], 201);
-    }
-
-    public function update(Request $request, string $id)
-    {
-        $trip = Trip::findOrFail($id);
-
-        $validated = $request->validate([
-            'title' => 'sometimes | string | max:255',
-            'destination' => 'sometimes | string | max:255',
-            'crew' => 'sometimes | integer',
-            'visibility' => 'sometimes | in:public,private',
-            'stat' => 'sometimes | in:all,planning,confirmed,past',
-            'cover' => 'sometimes|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'start_date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:today'],
-            'end_date' => ['sometimes', 'date_format:Y-m-d', 'after:start_date'],
-            'owner_id' => ['sometimes', 'exists:users,id'],
-        ]);
 
         $trip->update($validated);
-
-        return response()->json([
-            'message' => 'trip updated successfully.',
-            'data' => $trip,
-        ]);
+        return response()->json(['message' => 'Trip updated successfully.', 'data' => $trip]);
     }
 
-    public function destroy(string $id)
+    public function destroy(Request $request, Trip $trip)
     {
-        $trip = Trip::findOrFail($id);
+        Gate::authorize('delete', $trip);
         $trip->delete();
-
-        return response()->json([
-            'message' => 'trip deleted successfully.',
-        ]);
+        return response()->json(['message' => 'Trip deleted successfully.']);
     }
 
-    public function tripStats(string $id)
+    public function stats(Request $request)
     {
-        $hostedIds = Trip::where('owner_id', $id)->pluck('id');
-        $hosted = $hostedIds->count();
-
-        $joined = TripMember::where('user_id', $id)
-            ->whereNotIn('trip_id', $hostedIds)
-            ->count();
+        $user = $request->user();
+        $hostedIds = $user->trips()->pluck('id');
+        $joined = TripMember::where('user_id', $user->id)
+            ->whereNotIn('trip_id', $hostedIds)->count();
 
         return response()->json([
-            'total' => $hosted + $joined,
-            'hosted' => $hosted,
+            'total' => $hostedIds->count() + $joined,
+            'hosted' => $hostedIds->count(),
             'joined' => $joined,
         ]);
     }
+
 }

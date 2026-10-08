@@ -15,21 +15,7 @@ use App\Http\Controllers\PasswordResetController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-
-// ****************** trips
-// Route::apiResource('trips', TripController::class);
-Route::get('trips/{userId}', [TripController::class, 'tripsByOwnerId']);
-Route::post('trips', [TripController::class, 'store']);
-Route::put('trips/{trip}', [TripController::class, 'update']);
-Route::delete('trips/{trip}', [TripController::class, 'destroy']);
-Route::get('users/{user}/trips/stats', [TripController::class, 'tripStats']);
-
-// ****************** trips itinerary
-Route::get('trips/{trip}/itinerary', [ItineraryItemController::class, 'show']);
-Route::post('trips/{trip}/itinerary', [ItineraryItemController::class, 'store']);
-Route::put('trips/{trip}/itinerary/{itinerary}', [ItineraryItemController::class, 'update']);
-// ****************** trips members
-Route::get('users/{user}/trips/joined', [TripMemberController::class, 'joinedTrips']);
+Route::post('/token', [AuthController::class, 'token']);
 
 Route::middleware('auth:sanctum')->group(function() {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -64,9 +50,16 @@ Route::middleware('auth:sanctum')->group(function() {
     Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
     Route::delete('/notifications', [NotificationsController::class, 'destroy'])->middleware('auth');
 
-    
+    // ****************** Trips    
+    Route::get('/trips/stats',    [TripController::class, 'stats']);
+    Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
+    Route::apiResource('trips', TripController::class);
 
-    
+    // ****************** Trip Itinirary
+    Route::apiResource('trips.itinerary', ItineraryItemController::class)->except(['show']);
+
+    // ****************** Trip Members
+    Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
 });
 
 Route::get('/users/{user}', [ProfileController::class, 'publicProfile']);

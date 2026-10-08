@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { getTrips, createTrip, getTripStats, updateTrip, deleteTrip, getJoinedTrips } from '@/api/Trips';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import TripCard from '@/components/TripCard';
@@ -20,7 +19,6 @@ import { Label } from "@/components/ui/label"
 import {MapPinCheck} from "lucide-react";
 
 export default function TripList() {
-  const { userId } = useParams();
   const [trips, setTrips] = useState([]);
   const [stats, setStats] = useState(null);
   const [error, setError] = useState(null);
@@ -41,8 +39,8 @@ export default function TripList() {
 
   const refreshTrips = async () => {
     const [tripsRes, statsRes] = await Promise.all([
-      getTrips(userId),
-      getTripStats(userId),
+      getTrips(),
+      getTripStats(),
     ]);
     setTrips(tripsRes.data);
     setStats(statsRes);
@@ -59,7 +57,6 @@ export default function TripList() {
     fd.append('day_number', formValues.day_number ?? 1);
     fd.append('start_date', formValues.start_date ?? '');
     fd.append('end_date', formValues.end_date ?? '');
-    fd.append('owner_id', Number(userId));
     try{
       
       await createTrip(fd);
@@ -71,7 +68,7 @@ export default function TripList() {
   }
 
   useEffect(() => {
-    Promise.all([getTrips(userId), getTripStats(userId), getJoinedTrips(userId)])
+    Promise.all([getTrips(), getTripStats(), getJoinedTrips()])
     .then(([trips, stats, members]) => {
       setTrips(trips.data);
       setStats(stats);
@@ -79,7 +76,7 @@ export default function TripList() {
     })
     .catch((err) => setError(err.message))
     .finally(() => setLoading(false));
-  }, [userId]);
+  }, []);
 
   const handleStatChange = async (tripId, stat) => {
     try {
@@ -103,7 +100,7 @@ export default function TripList() {
   if (loading) return <p>Loading trips…</p>;
   if (error) return <p className="text-destructive">Error: {error}</p>;
 
-  const hosted = trips.filter((trip) => String(trip.owner_id) === userId);
+  const hosted = trips;
   
   const scoped =
   tab === 'all' ? trips :

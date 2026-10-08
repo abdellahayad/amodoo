@@ -52,10 +52,9 @@ export default function TripCard({ trip, onStatChange, onDelete, canManage = tru
           <span>{formatDate(trip.start_date)} – {formatDate(trip.end_date)}</span>
         </div>
 
-        {/* TRAVELLERS */}
         <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
           <div className="flex items-center gap-2">
-            <div className="flex -space-x-2">{/* avatars */}</div>
+            <div className="flex -space-x-2"></div>
             <div className="text-sm leading-tight">
               <p>{trip.crew} travellers</p>
               <p className="text-xs text-muted-foreground">You are hosting</p>
@@ -81,7 +80,7 @@ export default function TripCard({ trip, onStatChange, onDelete, canManage = tru
 
         <div className="flex items-center gap-2 pt-1">
           <Button asChild className="flex-1">
-            <NavLink to={`/trips/${trip.owner_id}/workspace/${trip.id}`}>Open workspace</NavLink>
+            <NavLink to={`/trips/${trip.id}/workspace`}>Open workspace</NavLink>
           </Button>
           <Button variant="outline">Group chat</Button>
           {canManage && 

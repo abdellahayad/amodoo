@@ -22,8 +22,8 @@ function App() {
       <div className="min-w-0 flex-1">
         <ErrorBoundary>
         <Routes>
-          <Route path="/trips/:userId" element={<TripsPage />} />
-          <Route path="/trips/:userId/workspace/:tripId" element={<WorkSpace />} />
+          <Route path="/trips" element={<TripsPage />} />
+          <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
           <Route path='/login' element={< LoginPage/>}/>
           <Route path='/register' element={< RegisterPage />}/>
           <Route path='/profile' element={< ProfilePage/>}/>

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Trip extends Model
 {
@@ -22,6 +23,16 @@ class Trip extends Model
 
     protected $appends = ['cover_url'];
 
+    protected static function booted(): void
+    {
+        static::created(function (Trip $trip) {
+            $trip->members()->firstOrCreate(
+                ['user_id' => $trip->owner_id],
+                ['role' => 'owner', 'status' => 'accepted'],
+            );
+        });
+    }
+
     protected function coverUrl(): Attribute
     {
         return Attribute::make(
@@ -36,5 +47,10 @@ class Trip extends Model
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_id');
+    }
+
+    public function members(): HasMany
+    {
+        return $this->hasMany(TripMember::class, 'trip_id');
     }
 }
