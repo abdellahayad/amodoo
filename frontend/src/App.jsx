@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import Chat from './features/chat/Chat';
 
 function App() {
   const { loading, user } = useAuth();
@@ -28,6 +29,7 @@ function App() {
           <Route path='/login' element={< LoginPage />} />
           <Route path='/register' element={< RegisterPage />} />
           <Route path='/profile' element={< ProfilePage />} />
+          <Route path='/chats' element={<Chat />} />
           
           {/* <Route path='*' element={ <Navigate to={user ? '/profile' : '/login' } replace />}/> */}
           
