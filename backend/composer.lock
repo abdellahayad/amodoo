@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "303da3ec0c64df47ec9c314b647cc75f",
+    "content-hash": "fededcbcf83803d3a1d8de1c4d74aca0",
     "packages": [
         {
             "name": "brick/math",
@@ -6988,30 +6988,6 @@
                 "phpstan/phpstan-strict-rules": "^2.0",
                 "phpunit/phpunit": "^11",
                 "shipmonk/phpstan-rules": "^4.3"
-            "name": "beyondcode/laravel-er-diagram-generator",
-            "version": "6.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/beyondcode/laravel-er-diagram-generator.git",
-                "reference": "3c49f1bd1df19b597cc28b9e392f97611a18aac3"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/beyondcode/laravel-er-diagram-generator/zipball/3c49f1bd1df19b597cc28b9e392f97611a18aac3",
-                "reference": "3c49f1bd1df19b597cc28b9e392f97611a18aac3",
-                "shasum": ""
-            },
-            "require": {
-                "doctrine/dbal": "^3.3|^4.0",
-                "nikic/php-parser": "^4.0|^5.0",
-                "php": "^8.2",
-                "phpdocumentor/graphviz": "^1.0"
-            },
-            "require-dev": {
-                "larapack/dd": "^1.0",
-                "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
-                "phpunit/phpunit": "^9.5.10|^10.5|^11.0|^12.0",
-                "spatie/phpunit-snapshot-assertions": "^4.2|^5.1"
             },
             "type": "library",
             "extra": {
@@ -7033,14 +7009,6 @@
                 ],
                 "psr-4": {
                     "Fruitcake\\LaravelDebugbar\\": "src/"
-                    "providers": [
-                        "BeyondCode\\ErdGenerator\\ErdGeneratorServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "BeyondCode\\ErdGenerator\\": "src"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -7082,6 +7050,52 @@
                 }
             ],
             "time": "2026-09-24T10:05:29+00:00"
+        },
+        {
+            "name": "beyondcode/laravel-er-diagram-generator",
+            "version": "6.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/beyondcode/laravel-er-diagram-generator.git",
+                "reference": "3c49f1bd1df19b597cc28b9e392f97611a18aac3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/beyondcode/laravel-er-diagram-generator/zipball/3c49f1bd1df19b597cc28b9e392f97611a18aac3",
+                "reference": "3c49f1bd1df19b597cc28b9e392f97611a18aac3",
+                "shasum": ""
+            },
+            "require": {
+                "doctrine/dbal": "^3.3|^4.0",
+                "nikic/php-parser": "^4.0|^5.0",
+                "php": "^8.2",
+                "phpdocumentor/graphviz": "^1.0"
+            },
+            "require-dev": {
+                "larapack/dd": "^1.0",
+                "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
+                "phpunit/phpunit": "^9.5.10|^10.5|^11.0|^12.0",
+                "spatie/phpunit-snapshot-assertions": "^4.2|^5.1"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "BeyondCode\\ErdGenerator\\ErdGeneratorServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "BeyondCode\\ErdGenerator\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
                     "name": "Marcel Pociot",
                     "email": "marcel@beyondco.de",
                     "homepage": "https://beyondcode.de",
@@ -8074,32 +8088,6 @@
             "autoload": {
                 "psr-4": {
                     "DebugBar\\": "src/"
-            "name": "phpdocumentor/graphviz",
-            "version": "1.0.4",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/phpDocumentor/GraphViz.git",
-                "reference": "a906a90a9f230535f25ea31caf81b2323956283f"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/phpDocumentor/GraphViz/zipball/a906a90a9f230535f25ea31caf81b2323956283f",
-                "reference": "a906a90a9f230535f25ea31caf81b2323956283f",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=5.3.3"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "~4.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-0": {
-                    "phpDocumentor": [
-                        "src/",
-                        "tests/unit"
-                    ]
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -8208,6 +8196,42 @@
                 "source": "https://github.com/php-debugbar/symfony-bridge/tree/v1.1.0"
             },
             "time": "2026-01-15T14:47:34+00:00"
+        },
+        {
+            "name": "phpdocumentor/graphviz",
+            "version": "1.0.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phpDocumentor/GraphViz.git",
+                "reference": "a906a90a9f230535f25ea31caf81b2323956283f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phpDocumentor/GraphViz/zipball/a906a90a9f230535f25ea31caf81b2323956283f",
+                "reference": "a906a90a9f230535f25ea31caf81b2323956283f",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=5.3.3"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "~4.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-0": {
+                    "phpDocumentor": [
+                        "src/",
+                        "tests/unit"
+                    ]
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
                     "name": "Mike van Riel",
                     "email": "mike.vanriel@naenius.com"
                 }
