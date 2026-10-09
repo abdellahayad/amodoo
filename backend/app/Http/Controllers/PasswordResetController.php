@@ -19,11 +19,17 @@ class PasswordResetController extends Controller
         ]);
 
         $user = User::where('email', $request->email)->first();
-
+        
         if (! $user) {
             return response()->json([
                 'message' => 'If that email exists, a code has been sent.'
             ]);
+        }
+        
+        if ($user->provider !== null) {
+             return response()->json([
+                 'message' => 'This account uses Google login. You cannot reset the password here.'
+             ], 422);
         }
 
         DB::table('password_reset_code')->where('email', $request->email)->delete();

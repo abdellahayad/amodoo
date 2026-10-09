@@ -158,8 +158,7 @@ export default function RegisterForm({ onRegisterSuccess }) {
 
                         <div className='min-h-5 my-1'>
                             {error ? (<p
-                                className='text-red-600 text-sm'
-                                style={{ color: 'red' }}>{error}
+                                className='text-red-600 text-sm'>{error}
                             </p>) : null}
                         </div>
 
