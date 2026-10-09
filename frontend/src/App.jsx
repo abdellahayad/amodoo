@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import TripsPage from './features/trips/TripList';
 import Sidebare from './components/Sidebare';
 import MobileNav from './components/MobileNav';
@@ -10,12 +10,15 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { useAuth } from './features/auth/AuthContext';
 import NotFoundPage from './features/auth/NotFoundPage';
+import Chat from './features/chat/Chat';
+
 
 function App() {
-  const {user, loading} = useAuth();
-  
-  if (loading)
-      return  <p className='p-8'>Loading...</p>
+  const { loading, user } = useAuth();
+  if (loading) {
+    return <div className="p-8 text-center">Loading...</div>;
+  }
+
   return (
     <div className="flex min-h-screen">
       {user && <Sidebare />}
@@ -30,6 +33,8 @@ function App() {
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
           <Route path='/' element={user ? <ProfilePage /> : <LoginPage/>} />
           <Route path='*' element={<NotFoundPage />}/>
+          <Route path='/chats' element={<Chat />} />             
+          <Route path='/forgot-password' element={<ForgotPasswordPage />} />
         </Routes>
         </ErrorBoundary>
       </div>

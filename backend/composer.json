@@ -11,10 +11,12 @@
         "laravel/framework": "^13.8",
         "laravel/sanctum": "^4.0",
         "laravel/socialite": "^5.30",
-        "laravel/tinker": "^3.0"
+        "laravel/tinker": "^3.0",
+        "pragmarx/google2fa-qrcode": "^4.0"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^4.4",
+        "beyondcode/laravel-er-diagram-generator": "^6.0",
         "fakerphp/faker": "^1.23",
         "itsgoingd/clockwork": "^5.3",
         "laravel/pail": "^1.2.5",

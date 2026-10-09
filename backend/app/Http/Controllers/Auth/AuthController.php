@@ -27,6 +27,7 @@ class AuthController extends Controller
         ]);
 
         Auth::login($user);
+        $request->session()->regenerate();
 
         return response()->json([
             'user' => $user,
@@ -71,6 +72,19 @@ class AuthController extends Controller
                 'email' => ['These credentials do not match our records.'],
             ]);
         }
+        $user = Auth::user();
+
+        if ($user->two_factor_confirmed_at) {
+            Auth::guard('web')->logout();
+
+            $request->session()->put('2fa:user:id', $user->id);
+
+            return response()->json([
+                'two_factor_required' => true,
+            ]);
+        }
+
+        $request->session()->regenerate();
 
         return response()->json([
             'user' => $user,

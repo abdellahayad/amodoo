@@ -88,7 +88,7 @@ class ProfileController extends Controller
         $user->update([
             'password' => $request->password,
         ]);
-
+        
         return response()->json([
             'message' => 'Password updated successfully',
         ]);

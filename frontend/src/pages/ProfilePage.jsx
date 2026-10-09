@@ -3,11 +3,13 @@ import { Navigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../features/auth/AuthContext';
 import ChangePasswordForm from '../Forms/ChangePasswordForm';
+import TwoFactorSetup from '../Forms/TwoFactorSetup'; 
 
 function getCsrfToken() {
     const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
     return match ? decodeURIComponent(match[1]) : null;
 }
+
 export default function ProfilePage() {
     const { user, setUser, logout } = useAuth();
     const [editing, setEditing] = useState(false);
@@ -87,12 +89,14 @@ export default function ProfilePage() {
         }
     }
     return (
+        
         <div>
             <img
                 src={user.avatar_url}
                 alt="avatar"
                 width={100}
-                height={100}
+                height={100}        
+                referrerpolicy='no-referrer'
                 style={{ borderRadius: '50%', objectFit: 'cover' }}
             />
 
@@ -127,6 +131,7 @@ export default function ProfilePage() {
             )}
 
             {!user.provider && <ChangePasswordForm />}
+            <TwoFactorSetup/>
             <button onClick={logout}>Log out</button>
         </div>
     );
