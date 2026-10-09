@@ -1,6 +1,5 @@
 import client from './client'
 
-
 export const getTrips = () => {
     return client.get('/trips').then((res) => res.data);
 }
@@ -9,18 +8,12 @@ export const getTrip = (tripId) => {
     return client.get(`/trips/${tripId}`).then((res) => res.data);
 }
 
-export const getTripStats = (userId) => {
-    return client.get(`/users/${userId}/trips/stats`).then((res) => res.data);
+export const getTripStats = () => {
+    return client.get('/trips/stats').then((res) => res.data);
 }
 
-export const createTrip = (userId) => {
-    return client.post('/trips', userId).then((res) => res.data);
-}
-
-export const uploadTripCover = (tripId, file) => {
-    const formData = new FormData();
-    formData.append("file", file)
-    return client.post(`/trips/${tripId}/files`, formData).then((res) => res.data);
+export const createTrip = (payload) => {
+    return client.post('/trips', payload).then((res) => res.data);
 }
 
 export const updateTrip = (tripId, payload) => {
@@ -29,4 +22,31 @@ export const updateTrip = (tripId, payload) => {
 
 export const deleteTrip = (tripId) => {
     return client.delete(`/trips/${tripId}`).then((res) => res.data);
+}
+export const getItinerary = (tripId) => {
+    return client.get(`/trips/${tripId}/itinerary`).then((res) => res.data);
+}
+export const createItineraryItem = (tripId, payload) => {
+    return client.post(`/trips/${tripId}/itinerary`, payload).then((res) => res.data);
+}
+export const updateItineraryItem = (tripId, itemId, payload) => {
+    return client.put(`/trips/${tripId}/itinerary/${itemId}`, payload).then((res) => res.data);
+}
+export const deleteItineraryItem = (tripId, itemId) => {
+    return client.delete(`/trips/${tripId}/itinerary/${itemId}`).then((res) => res.data);
+}
+export const getJoinedTrips = () => {
+    return client.get('/trips/joined').then((res) => res.data);
+}
+export const getTripMembers = (tripId) => {
+    return client.get(`/trips/${tripId}/members`).then((res) => res.data);
+}
+export const addTripMember = (tripId, payload) => {
+    return client.post(`/trips/${tripId}/members`, payload).then((res) => res.data);
+}
+export const updateTripMember = (tripId, memberId, payload) => {
+    return client.put(`/trips/${tripId}/members/${memberId}`, payload).then((res) => res.data);
+}
+export const removeTripMember = (tripId, memberId) => {
+    return client.delete(`/trips/${tripId}/members/${memberId}`).then((res) => res.data);
 }

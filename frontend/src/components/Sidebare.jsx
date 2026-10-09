@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { Compass, Icon } from 'lucide-react';
+import { Compass } from 'lucide-react';
 import { items, profileItem } from '@/lib/navItems';
 import { cn } from 'cn';
 
@@ -18,7 +18,7 @@ export default function Sidebare() {
                         className={({ isActive }) =>
                         cn(
                             'flex flex-col items-center gap-1 rounded-lg px-2 py-2.5 text-2xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground',
-                            isActive && 'bg-danger/15 text-primary'
+                            isActive && 'bg-primary/10 text-primary'
                         )
                         }
                     >
