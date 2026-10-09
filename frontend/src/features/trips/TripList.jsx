@@ -17,102 +17,114 @@ import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {MapPinCheck} from "lucide-react";
+import Swal from 'sweetalert2'
+
 
 export default function TripList() {
+  const [formValues, setFormValues] = useState({});
   const [trips, setTrips] = useState([]);
   const [stats, setStats] = useState(null);
+  const [join, setJoin] = useState([]);
+
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  
   const [tab, setTab] = useState('hosting');
   const [filter, setFilter] = useState('all');
   const [open, setOpen] = useState(false);
-  const [formValues, setFormValues] = useState({});
   const [cover, setCoverFile] = useState(null);
-  const [join, setJoin] = useState([]);
-
-
-  const handleChange = (e) => {
-    setFormValues({...formValues,
-      [e.target.name] : e.target.value
-    });
-  }
-
-  const refreshTrips = async () => {
-    const [tripsRes, statsRes] = await Promise.all([
-      getTrips(),
-      getTripStats(),
-    ]);
-    setTrips(tripsRes.data);
-    setStats(statsRes);
-  };
-
-  const handleSubmitForm = async (e) => {
-      e.preventDefault();
-    const fd = new FormData();
-    fd.append('cover', cover);
-    fd.append('title', formValues.title ?? '');
-    fd.append('destination', formValues.destination ?? '');
-    fd.append('crew', formValues.crew ?? '');
-    fd.append('visibility', formValues.visibility ?? '');
-    fd.append('day_number', formValues.day_number ?? 1);
-    fd.append('start_date', formValues.start_date ?? '');
-    fd.append('end_date', formValues.end_date ?? '');
-    try{
-      
-      await createTrip(fd);
-      await refreshTrips();
-      setOpen(false);
-    } catch(err) {
-      console.log("failed: ", err.message);
-    }
-  }
 
   useEffect(() => {
     Promise.all([getTrips(), getTripStats(), getJoinedTrips()])
-    .then(([trips, stats, members]) => {
-      setTrips(trips.data);
-      setStats(stats);
-      setJoin(members);
+    .then(([tripsResponse, statsResponse, membersResponse]) => {
+      setTrips(tripsResponse.data);
+      setStats(statsResponse);
+      setJoin(membersResponse);
     })
     .catch((err) => setError(err.message))
     .finally(() => setLoading(false));
   }, []);
 
-  const handleStatChange = async (tripId, stat) => {
-    try {
-      await updateTrip(tripId, { stat });
-      await refreshTrips();
-    } catch (err) {
-      console.error('stat update failed:', err.response?.data ?? err.message);
-    }
-  };
+  const handleChange = (e) => {
+    setFormValues({...formValues, 
+      [e.target.name] : e.target.value
+    });
+  }
 
-  const handleDelete = async (tripId) => {
-    if (!window.confirm('Delete this trip?')) return;
-    try {
-      await deleteTrip(tripId);
-      await refreshTrips();
-    } catch (err) {
-      console.error('delete failed:', err.response?.data ?? err.message);
-    }
-  };
+const refreshTrips = () => {
+  return Promise.all([getTrips(), getTripStats()])
+  .then(([tripsResponse, statsResponse]) => {
+    setTrips(tripsResponse.data);
+    setStats(statsResponse);
+  })
+  .catch((err) => setError(err.message));
+}
+
+const handleSubmitForm = (e) => {
+    e.preventDefault();
+
+    const fd = new FormData();
+    fd.append('cover', cover);
+    fd.append('title', formValues.title);
+    fd.append('destination', formValues.destination);
+    fd.append('crew', formValues.crew ?? 2);
+    fd.append('visibility', formValues.visibility);
+    fd.append('day_number', formValues.day_number); 
+    fd.append('start_date', formValues.start_date);
+    fd.append('end_date', formValues.end_date);
+
+    Swal.fire({
+  position: "center",
+  icon: "success",
+  title: "Your Trip has been created",
+  showConfirmButton: false,
+  timer: 1500
+}).then(() => createTrip(fd))
+
+    .then(() => refreshTrips())
+    .then(() => setOpen(false))
+    .catch((err) => { setError(err.message)});
+}
+
+  const handleStatChange = (tripId, stat) => {
+  updateTrip(tripId, { stat })
+    .then(() => refreshTrips())
+    .catch((err) => setError(err.message)); 
+};
+
+ const handleDelete = (tripId) => {
+  Swal.fire({
+    title: "Are you sure?",
+    text: "You won't be able to revert this!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#3085d6",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Yes, delete it!"
+})
+  .then((result) => {
+      if (result.isConfirmed) {
+        return deleteTrip(tripId);
+      }
+    })
+    .then(() => refreshTrips())
+    .catch((err) => setError(err.message));
+};
 
   if (loading) return <p>Loading trips…</p>;
   if (error) return <p className="text-destructive">Error: {error}</p>;
 
-  const hosted = trips;
-  
-  const scoped =
-  tab === 'all' ? trips :
-  tab === 'hosting' ? hosted :
-  tab === 'joined' ? join :
-  []; 
-  
+  const scoped = tab === 'joined' ? join : trips;
   
   const visible = filter === 'all' ? scoped : scoped.filter((trip) => trip.stat === filter);
   
+
+
   return (
     <main className="px-4 py-6 lg:px-8">
+
+
+
       <div className="mb-[38px] flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
         <div className="pt-1">
           <div className="mb-3.5 flex items-center gap-[9px]">
@@ -145,12 +157,16 @@ export default function TripList() {
           </Tabs>
         </div>
       </div>
+
+
+
+
+
       <div>
         <div className="mb-4 flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
           <h2 className="flex items-center gap-2.5 font-display">
             You're Trips
           </h2>
-
           <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto lg:flex-none lg:gap-3">
             <Tabs value={filter} onValueChange={setFilter}>
             <TabsList>
@@ -169,7 +185,9 @@ export default function TripList() {
             </TabsList>
           </Tabs>
 
-    { tab !== 'joined' && <Dialog open={open} onOpenChange={setOpen}>
+
+
+{ tab !== 'joined' && <Dialog open={open} onOpenChange={setOpen}>
       
         <DialogTrigger asChild>
           <Button>Start a trip</Button>
@@ -217,7 +235,7 @@ export default function TripList() {
               <Input id='visibility' name='visibility' onChange={handleChange} />
             </Field>
             
-			<Field>
+			    <Field>
               <Label htmlFor="start-date">Start Date</Label>
               <Input
                 id="start_date"
@@ -249,10 +267,10 @@ export default function TripList() {
           </form>
         </DialogContent>
 
-    </Dialog>
+        </Dialog>
 }
-          </div>
-        </div>
+      </div>
+      </div>
       
 
 

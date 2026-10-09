@@ -3,24 +3,24 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #0B1C1A;
-  --foreground: #F7F4ED;
-  --card: rgb(247 244 237 / 0.05);
-  --card-foreground: #F7F4ED;
-  --popover: #0F2422;
-  --popover-foreground: #F7F4ED;
-  --primary: #C96A3C;
-  --primary-foreground: #F7F4ED;
-  --secondary: rgb(247 244 237 / 0.07);
-  --secondary-foreground: #F7F4ED;
-  --muted: rgb(247 244 237 / 0.05);
-  --muted-foreground: rgb(247 244 237 / 0.6);
-  --accent: rgb(247 244 237 / 0.05);
-  --accent-foreground: #F7F4ED;
-  --destructive: #E05252;
-  --border: rgb(247 244 237 / 0.11);
-  --input: rgb(247 244 237 / 0.11);
-  --ring: #C96A3C;
+  --background: #f0f9ff;
+  --foreground: #334155;
+  --card: #ffffff;
+  --card-foreground: #334155;
+  --popover: #ffffff;
+  --popover-foreground: #334155;
+  --primary: #19B69F;
+  --primary-foreground: #ffffff;
+  --secondary: #e0f2fe;
+  --secondary-foreground: #334155;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f0fdfa;
+  --accent-foreground: #0f766e;
+  --destructive: #ef4444;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #19B69F;
 }
 
 @theme inline {
@@ -74,10 +74,10 @@
   * {
     @apply border-border outline-ring/50;
     scrollbar-width: thin;
-    scrollbar-color: rgb(247 244 237 / 0.18) transparent;
+    scrollbar-color: rgb(51 65 85 / 0.25) transparent;
   }
   body {
-    @apply min-h-screen bg-background font-sans text-base text-foreground antialiased text-pretty;
+    @apply min-h-screen bg-gradient-to-br from-sky-50 to-sky-100 font-sans text-base text-foreground antialiased text-pretty;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply leading-[1.2] font-semibold tracking-tight text-balance;

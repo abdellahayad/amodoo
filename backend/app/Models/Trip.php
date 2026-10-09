@@ -30,6 +30,17 @@ class Trip extends Model
                 ['user_id' => $trip->owner_id],
                 ['role' => 'owner', 'status' => 'accepted'],
             );
+
+            $trip->channel()->firstOrCreate(
+                [],
+                [
+                    'channel_admin_id' => $trip->owner_id,
+                    'channel_name' => $trip->title,
+                    'trip_id' => $trip->id
+                ]
+                )->channelMembers()->firstOrCreate([
+                    'user_id' => $trip->owner_id,
+            ]);
         });
     }
 
@@ -52,5 +63,9 @@ class Trip extends Model
     public function members(): HasMany
     {
         return $this->hasMany(TripMember::class, 'trip_id');
+    }
+
+    public function channel() {
+        return $this->hasOne(Channels::class, 'trip_id');
     }
 }
