@@ -46,13 +46,17 @@ class Trip extends Model
 
     protected function coverUrl(): Attribute
     {
-        return Attribute::make(
-            get: fn () => $this->cover
-                ? (str_starts_with($this->cover, 'http')
-                    ? $this->cover
-                    : asset('storage/'.$this->cover))
-                : null,
-        );
+        return Attribute::get(function () {
+            if (! $this->cover) {
+                return null;
+            }
+
+            if (str_starts_with($this->cover, 'http')) {
+                return $this->cover;
+            }
+
+            return asset('storage/'.$this->cover);
+        });
     }
 
     public function owner(): BelongsTo
