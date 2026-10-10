@@ -1,14 +1,14 @@
-import { Component } from 'react';
+import { Component } from "react";
 
 export default class ErrorBoundary extends Component {
   state = { error: null };
 
   static getDerivedStateFromError(error) {
-    return { error }; 
+    return { error };
   }
 
   componentDidCatch(error, info) {
-    console.error('Caught:', error.message, info.componentStack);
+    console.error("Caught:", error.message, info.componentStack);
   }
 
   reset = () => this.setState({ error: null });

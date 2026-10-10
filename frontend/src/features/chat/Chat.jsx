@@ -10,11 +10,8 @@ function Chat(){
             try {
                 const { data } = await axios.get("api/channels", {withCredentials: true});
                 setChannels(data);
-                // console.log(data);
                 console.log(channels);
                 setFetched(true);
-
-                // setFetched
             } catch (err) {
                 console.log(err);
             }

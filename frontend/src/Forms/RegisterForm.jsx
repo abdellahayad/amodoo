@@ -144,8 +144,6 @@ export default function RegisterForm({ onRegisterSuccess }) {
                         <label className="flex items-center gap-2 cursor-pointer mt-1">
                             <input
                                 type="checkbox"
-                                // checked={}
-                                // onChange={}
                                 required
                                 className="rounded border-slate-300 text-[#19B69F] h-4 w-4 accent-[#19B69F]"
                             />
