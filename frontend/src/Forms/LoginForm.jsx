@@ -46,7 +46,7 @@ export default function LoginForm({ onLoginSuccess }) {
 
         setError(firstErrorMessage);
       } else {
-        setError('Registration failed. Check your details.');
+        setError('Login failed. Check your details..');
       }
     }
   }

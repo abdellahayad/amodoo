@@ -12,6 +12,7 @@ use App\Http\Controllers\NotificationsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\UserController;
@@ -24,6 +25,7 @@ Route::put('/admin/roles/{role}/permissions', [RoleController::class, 'updatePer
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify']);
 
 Route::get('/ping', function () {
     return response()->json(['message' => 'Laravel is connected!']);
@@ -56,6 +58,13 @@ Route::middleware('auth:sanctum')->group(function() {
     Route::put('/profile', [ProfileController::class, 'update']);
     Route::put('/profile/password', [ProfileController::class, 'changePassword']);
     Route::post('/profile/avatar', [ProfileController::class, 'avatar']);
+
+
+    Route::post('/2fa/setup', [TwoFactorController::class, 'setup']);
+    Route::post('/2fa/confirm', [TwoFactorController::class, 'confirm']);
+    Route::post('/2fa/disable', [TwoFactorController::class, 'disable']);
+
+
     // ****************** Messages
     Route::get('/messages/{type}/{id}', [MessagesController::class, 'index'])->middleware('auth');
     Route::post('/message', [MessagesController::class, 'store'])->middleware('auth');
