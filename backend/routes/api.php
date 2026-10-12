@@ -13,6 +13,12 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\RoleController;
+
+Route::get('/admin/roles', [RoleController::class, 'index']);
+Route::get('/admin/roles/{role}', [RoleController::class, 'show']);
+Route::put('/admin/roles/{role}/permissions', [RoleController::class, 'updatePermissions']);
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -24,6 +30,7 @@ Route::get('/ping', function () {
 });
 
 Route::middleware('auth:sanctum')->group(function() {
+    Route::apiResource('admin/users', UserController::class);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
 
