@@ -57,12 +57,12 @@ class SocialAuthController extends Controller
         if ($user->two_factor_confirmed_at) {
             $request->session()->put('2fa:user:id', $user->id);
 
-           return redirect('http://localhost:8080/login/verify-2fa?two_factor=true');
+           return redirect('http://localhost:8080/login?2fa=pending');
         }
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect('http://localhost:8080/oauth/callback');
+        return redirect('http://localhost:8080/profile');
     }
 }

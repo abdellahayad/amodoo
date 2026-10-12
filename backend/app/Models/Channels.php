@@ -9,6 +9,7 @@ class Channels extends Model
     protected $fillable = [
         'channel_name',
         'channel_admin_id',
+        'trip_id'
     ];
 
     public function channelMembers(){
@@ -25,5 +26,9 @@ class Channels extends Model
 
     public function notification_request(){
         return $this->hasMany(Notifications::class, 'channel_id', 'id');
+    }
+
+    public function trip() {
+        return $this->belongsTo(Trip::class, 'trip_id');
     }
 }

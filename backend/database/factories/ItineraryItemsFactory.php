@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Models\ItineraryItems;
 use App\Models\Trip;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,14 +19,11 @@ class ItineraryItemsFactory extends Factory
     public function definition(): array
     {
         return [
-            'trip_id' => Trip::factory(),
-            'day_number' => fake()->randomDigit(),
-            'title' => fake()->sentence(3),
-            'category' => fake()->randomElement(['place', 'food', 'lodging', 'activity', 'transport']),
-            'location_name' => fake()->city(),
-            'position' => fake()->randomDigit(),
-            'note' => fake()->paragraph(),
-            'created_by' => User::factory()
-        ];
+        'trip_id' => Trip::factory(),
+        'day_number' => fake()->numberBetween(1, 15),
+        'location_name' => fake()->city(),
+        'detail' => fake()->sentence(),
+        'start_time' => fake()->time('H:i')
+    ];
     }
 }

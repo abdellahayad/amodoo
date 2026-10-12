@@ -3,11 +3,15 @@ import TripsPage from './features/trips/TripList';
 import Sidebare from './components/Sidebare';
 import MobileNav from './components/MobileNav';
 import WorkSpace from './features/trips/WorkSpace';
-import { useAuth } from "./features/auth/AuthContext";
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
+import { useAuth } from './features/auth/AuthContext';
+import NotFoundPage from './features/auth/NotFoundPage';
+import Chat from './features/chat/Chat';
+
 
 function App() {
   const { loading, user } = useAuth();
@@ -15,27 +19,26 @@ function App() {
     return <div className="p-8 text-center">Loading...</div>;
   }
 
-  
   return (
     <div className="flex min-h-screen">
-      <Sidebare />
-
+      {user && <Sidebare />}
       <div className="min-w-0 flex-1">
+        <ErrorBoundary>
         <Routes>
-          <Route path="/trips/:userId" element={<TripsPage />} />
-          <Route path="/trips/:userId/workspace/:tripId" element={<WorkSpace />} />
-          
-          <Route path='/login' element={< LoginPage />} />
-          <Route path='/register' element={< RegisterPage />} />
-          <Route path='/profile' element={< ProfilePage />} />
-          
-          {/* <Route path='*' element={ <Navigate to={user ? '/profile' : '/login' } replace />}/> */}
-          
+          <Route path="/trips" element={<TripsPage />} />
+          <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
+          <Route path='/login' element={< LoginPage/>}/>
+          <Route path='/register' element={< RegisterPage />}/>
+          <Route path='/profile' element={< ProfilePage/>}/>
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
-          <Route path="*" element={<p className="p-8 text-muted-foreground">Coming soon</p>} />
+          <Route path='/' element={user ? <ProfilePage /> : <LoginPage/>} />
+          <Route path='*' element={<NotFoundPage />}/>
+          <Route path='/chats' element={<Chat />} />             
+          <Route path='/forgot-password' element={<ForgotPasswordPage />} />
         </Routes>
+        </ErrorBoundary>
       </div>
-      <MobileNav />
+      {user && <MobileNav />}
     </div>
   )
 }

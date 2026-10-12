@@ -1,19 +1,52 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { getTrip } from '@/api/Trips';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { startsLabel } from '@/lib/dates';
+import { useEffect, useState } from "react";
+
+import { useNavigate, useParams } from "react-router-dom";
+
+import { useAuth } from "@/features/auth/AuthContext";
+import {
+  addTripMember,
+  createItineraryItem,
+  deleteItineraryItem,
+  getItinerary,
+  getTrip,
+  getTripMembers,
+  removeTripMember,
+  updateItineraryItem,
+  updateTripMember,
+} from "@/api/Trips";
+
+import TripDay from "@/components/TripDay";
+import TripCrew from "@/components/TripCrew";
+import WorkspaceHeader from "@/components/WorkspaceHeader";
+import TripInfoCard from "@/components/TripInfoCard";
+
+const fetchWorkspace = (tripId) =>
+  Promise.all([getTrip(tripId), getItinerary(tripId), getTripMembers(tripId)]);
 
 export default function WorkSpace() {
-  const { userId, tripId } = useParams();
+  const { tripId } = useParams();
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const [trip, setTrip] = useState(null);
+  const [itinerary, setItinerary] = useState([]);
+  const [members, setMembers] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const refresh = () =>
+    fetchWorkspace(tripId).then(([tripRes, itineraryRes, membersRes]) => {
+      setTrip(tripRes.data);
+      setItinerary(itineraryRes ?? []);
+      setMembers(membersRes ?? []);
+    });
+
   useEffect(() => {
-    getTrip(tripId)
-      .then((res) => setTrip(res.data))
+    fetchWorkspace(tripId)
+      .then(([tripRes, itineraryRes, membersRes]) => {
+        setTrip(tripRes.data);
+        setItinerary(itineraryRes);
+        setMembers(membersRes);
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, [tripId]);
@@ -21,48 +54,66 @@ export default function WorkSpace() {
   if (loading) return <p className="p-8">Loading workspace…</p>;
   if (error) return <p className="p-8 text-destructive">Error: {error}</p>;
 
+  const isOwner = trip.owner_id === user.id;
+  const isAcceptedMember = members.find(
+    (member) => member.user_id === user.id && member.status === "accepted",
+  );
+  const canEdit = isOwner || isAcceptedMember.role === "editor";
+
+  const dayCount = Math.max(trip.day_number);
+  const itemsForDay = (day) =>
+    itinerary
+      .flat()
+      .filter((item) => item.day_number === day)
+      .sort((a, b) =>
+        (a.start_time ?? "99:99").localeCompare(b.start_time ?? "99:99"),
+      );
+
+  const addMember = (email, role) =>
+    addTripMember(tripId, { email, role }).then(refresh);
+  const changeMemberRole = (member, role) =>
+    updateTripMember(tripId, member.id, { role }).then(refresh);
+  const removeMember = (member) =>
+    removeTripMember(tripId, member.id).then(refresh);
+  const leaveTrip = (member) =>
+    removeTripMember(tripId, member.id).then(() => navigate("/trips"));
+
+  const saveItem = (id, payload) =>
+    (id
+      ? updateItineraryItem(tripId, id, payload)
+      : createItineraryItem(tripId, payload)
+    ).then(refresh);
+  const removeItem = (id) => deleteItineraryItem(tripId, id).then(refresh);
+
   return (
     <main className="px-4 py-6 lg:px-8">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" asChild>
-            <Link to={`/trips/${userId}`}>← All trips</Link>
-          </Button>
-          <Badge variant="outline" className="font-mono text-2xs tracking-widest uppercase">
-            {startsLabel(trip)}
-          </Badge>
-        </div>
+      <WorkspaceHeader trip={trip} />
 
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm">Group chat</Button>
-          <Button variant="outline" size="sm">Share</Button>
-        </div>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <TripInfoCard trip={trip} />
+
+        <TripCrew
+          members={members}
+          user={user}
+          canInvite={canEdit}
+          canManageMembers={isOwner}
+          onAdd={addMember}
+          onChangeRole={changeMemberRole}
+          onRemove={removeMember}
+          onLeave={leaveTrip}
+        />
       </div>
 
-      <header className="relative overflow-hidden rounded-xl border border-border">
-        {trip.cover_url
-          ? <img src={trip.cover_url} alt={trip.title} className="h-[280px] w-full object-cover lg:h-[340px]" />
-          : <div className="h-[280px] w-full bg-secondary lg:h-[340px]" />}
-
-        <div className="absolute inset-0 bg-linear-to-t from-background via-background/40 to-transparent" />
-
-        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-4 lg:flex-row lg:items-end lg:justify-between lg:p-6">
-          <div className="min-w-0">
-            <span className="font-mono text-2xs tracking-widest text-muted-foreground uppercase">
-              {trip.destination}
-            </span>
-            <h1 className="truncate font-display text-2xl leading-tight lg:text-3xl">{trip.title}</h1>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="text-right leading-tight">
-              <p className="text-sm font-semibold">{trip.crew} travellers</p>
-              <p className="text-xs text-muted-foreground">${6 - trip.crew} spots left</p>
-            </div>
-            <div className="flex -space-x-2">this place for avatar</div>
-          </div>
-        </div>
-      </header>
+      {Array.from({ length: dayCount }, (_, i) => i + 1).map((day) => (
+        <TripDay
+          key={day}
+          day={day}
+          items={itemsForDay(day)}
+          canEdit={canEdit}
+          onSave={saveItem}
+          onDelete={removeItem}
+        />
+      ))}
     </main>
   );
 }

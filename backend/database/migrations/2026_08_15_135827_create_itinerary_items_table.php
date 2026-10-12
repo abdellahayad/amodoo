@@ -13,16 +13,13 @@ return new class extends Migration
     {
         Schema::create('itinerary_items', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('day_number');
             $table->foreignId('trip_id')->constrained('trips')->onDelete('cascade');
-            $table->unsignedInteger("day_number")->nullable();
-            $table->string("title");
-            $table->enum('category', ['place', 'food', 'lodging', 'activity', 'transport']);
             $table->string("location_name");
-            $table->unsignedInteger("position");
-            $table->text("note");
-            $table->foreignId("created_by")->constrained("users")->onDelete('cascade');
+            $table->string("detail");
+            $table->time('start_time')->nullable();
             $table->timestamps();
-        });
+        }); 
     }
 
     /**
