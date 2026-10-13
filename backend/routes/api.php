@@ -44,26 +44,25 @@ Route::middleware('auth:sanctum')->group(function() {
     Route::post('/2fa/confirm', [TwoFactorController::class, 'confirm']);
     Route::post('/2fa/disable', [TwoFactorController::class, 'disable']);
 
-
     // ****************** Messages
-    Route::get('/messages/{type}/{id}', [MessagesController::class, 'index'])->middleware('auth');
-    Route::post('/message', [MessagesController::class, 'store'])->middleware('auth');
+    Route::get('/messages/{type}/{id}', [MessagesController::class, 'index']);
+    Route::post('/message', [MessagesController::class, 'store']);
     
     
     // ****************** channels
-    Route::get('/channels', [ChannelsController::class, 'index'])->middleware('auth');
-    Route::post('/channels', [ChannelsController::class, 'store'])->middleware('auth');
-    Route::delete('/channels/{id}', [ChannelsController::class, 'destroy'])->middleware('auth');       
+    Route::get('/channels', [ChannelsController::class, 'index']);
+    Route::post('/channels', [ChannelsController::class, 'store']);
+    Route::delete('/channels/{id}', [ChannelsController::class, 'destroy']);       
     
-    // ****************** channel members
-    Route::get('/members/{channel_id}', [ChannelMembersController::class, 'index'])->middleware('auth');
-    Route::post('/members', [ChannelMembersController::class, 'store'])->middleware('auth');
-    Route::delete('/members/{id}', [ChannelMembersController::class, 'destroy'])->middleware('auth');
+    // ****************** channels
+    Route::get('/members/{channel_id}', [ChannelMembersController::class, 'index']);
+    Route::post('/members', [ChannelMembersController::class, 'store']);
+    Route::delete('/members/{id}', [ChannelMembersController::class, 'destroy']);
     
     // ****************** freinds
-    Route::get('/friends', [freindsController::class, 'index'])->middleware('auth');
-    Route::post('/friends', [freindsController::class, 'store'])->middleware('auth');
-    Route::delete('/friends/{id}', [freindsController::class, 'destroy'])->middleware('auth');
+    Route::get('/friends', [freindsController::class, 'index']);
+    Route::post('/friends', [freindsController::class, 'store']);
+    Route::delete('/friends/{id}', [freindsController::class, 'destroy']);
     
     // ****************** Notifications
     Route::get('/notifications', [NotificationsController::class, 'index'])->middleware('auth');
