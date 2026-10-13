@@ -19,7 +19,7 @@ function HalfTwoView(props){
     }, [props.data]);
     return (
         <div className="flex flex-col h-full">
-            <div className="flex-none border-b border-white/10 p-4 bg-white/10">Message</div>
+            <div className="flex-none border-b border-border p-4 bg-card">Message</div>
             <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2">
                 {data.map((v) => (
                     <div
@@ -28,7 +28,7 @@ function HalfTwoView(props){
                     >
                         <div className={`max-w-xs md:max-w-md rounded-2xl
                             ${Number(v.sender_id) === Number(user?.id) ? "rounded-br-none" : "rounded-bl-none"}
-                            bg-white/10 px-4 py-2`}>
+                            bg-card px-4 py-2`}>
                             {v.body}
                         </div>
                     </div>
@@ -36,7 +36,7 @@ function HalfTwoView(props){
                 <div ref={messagesEndRef} />
             </div>
 
-            <div className="flex-none border-t border-white/10 p-4">
+            <div className="flex-none border-t border-border p-4">
                 <form
                     onSubmit={async (e) => {
                         e.preventDefault();
@@ -59,13 +59,13 @@ function HalfTwoView(props){
                             console.log(err);
                         }
                     }}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-2"
+                    className="flex items-center gap-3 rounded-xl border border-border bg-card p-2"
                 >
                     <input
                         type="text"
                         placeholder="Write a message..."
                         className="min-w-0 flex-1 bg-transparent px-3 py-2
-                        text-sm text-foreground placeholder:text-white/40
+                        text-sm text-foreground placeholder:text-muted-foreground
                         outline-none"
                         onChange={(e) => setMessageInput(e.target.value)}
                         value={messageInput}
@@ -74,7 +74,7 @@ function HalfTwoView(props){
                     <button
                         type="submit"
                         className="shrink-0 rounded-lg bg-primary px-5 py-2
-                        text-sm font-medium text-white
+                        text-sm font-medium text-primary-foreground
                         transition-colors hover:bg-primary/80
                         active:scale-95"
                     >

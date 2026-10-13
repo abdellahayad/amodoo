@@ -53,28 +53,28 @@ function Chat(){
 
     return (
         <div className="max-h-svh max-w-svw  flex h-svh" >
-            <div className="w-1/3  flex flex-col overflow-y-auto bg-white/5">
+            <div className="w-1/3  flex flex-col overflow-y-auto bg-card">
                 <div className="p-3">
                     <input
                         type="text"
                         placeholder="Search ..."
-                        className="w-full rounded-sm bg-white/5 border border-white/10
+                        className="w-full rounded-sm bg-card border border-border
                         px-4 py-2 text-sm text-foreground
-                        outline-none focus:border-primary/30 focus:border-2 transition"
+                        outline-none focus:border-primary focus:border-2 transition"
                         onChange={(e) => setSearch(e.target.value)}
                     />
                 </div>
                 <div className='flex justify-center items-center w-full border-y-1 '> {/*shrink-0*/}
                     <p 
-                    className={`transition-colors duration-500 min-w-1/2  text-white/60 h-8 flex justify-center items-center hover:text-white ${
-                        chatType == 'user' ? "!text-white bg-primary/80 rounded-r-sm" : null
+                    className={`transition-colors duration-500 min-w-1/2  text-muted-foreground h-8 flex justify-center items-center hover:text-foreground ${
+                        chatType == 'user' ? "!text-primary-foreground bg-primary rounded-r-sm" : null
                     }`}
                     onClick={() => setChatType('user')}>
                         User Chat
                     </p>
                     <p 
-                    className={`transition-colors duration-500 min-w-1/2 text-white/60 h-8 flex justify-center items-center hover:text-white ${
-                        chatType == 'channel' ? " !text-white bg-primary/80 rounded-l-sm" : null
+                    className={`transition-colors duration-500 min-w-1/2 text-muted-foreground h-8 flex justify-center items-center hover:text-foreground ${
+                        chatType == 'channel' ? " !text-primary-foreground bg-primary rounded-l-sm" : null
                     }`}
                     onClick={() => setChatType('channel')}>
                         Channel Chat
