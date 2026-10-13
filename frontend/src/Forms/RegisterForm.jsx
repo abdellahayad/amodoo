@@ -144,8 +144,6 @@ export default function RegisterForm({ onRegisterSuccess }) {
                         <label className="flex items-center gap-2 cursor-pointer mt-1">
                             <input
                                 type="checkbox"
-                                // checked={}
-                                // onChange={}
                                 required
                                 className="rounded border-slate-300 text-[#19B69F] h-4 w-4 accent-[#19B69F]"
                             />
@@ -158,8 +156,7 @@ export default function RegisterForm({ onRegisterSuccess }) {
 
                         <div className='min-h-5 my-1'>
                             {error ? (<p
-                                className='text-red-600 text-sm'
-                                style={{ color: 'red' }}>{error}
+                                className='text-red-600 text-sm'>{error}
                             </p>) : null}
                         </div>
 

@@ -5,54 +5,110 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Trip;
 use App\Models\TripMember;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class TripMemberController extends Controller
 {
-
-    public function store(Request $request)
+    public function index(Trip $trip)
     {
-        $validated = $request->validate([
-            'trip_id' => 'required|exists:trips,id',
-            'user_id' => 'required|exists:users,id',
-            'role' => 'required|in:owner,editor,viewer',
-            'status' => 'required|in:pending,accepted,rejected'
-        ]);
-        $member = TripMember::create($validated);
-        return response()->json([
-            'message' => 'Trip member created successfully.',
-            'data' => $member
-        ], 201);
-    }
+        Gate::authorize('view', $trip);
 
-     public function show(Trip $trip)
-    {
-        $members = TripMember::where('trip_id', $trip->id)->get();
+        $members = TripMember::with('ownerUser:id,name,avatar')
+            ->where('trip_id', $trip->id)
+            ->get();
+
         return response()->json($members);
     }
 
-    public function update(Request $request, string $id)
+    public function store(Request $request, Trip $trip)
     {
-        $member = TripMember::findOrFail($id);
+        Gate::authorize('invite', $trip);
+
         $validated = $request->validate([
-            'trip_id' => 'required|exists:trips,id',
-            'user_id' => 'required|exists:users,id',
-            'role' => 'required|in:owner,editor,viewer',
-            'status' => 'required|in:pending,accepted,rejected'
+            'user_id' => 'required_without:email|nullable|integer|exists:users,id',
+            'email' => 'required_without:user_id|nullable|email|exists:users,email',
+            'role' => 'required|in:editor,viewer',
+            'status' => 'sometimes|in:pending,accepted',
         ]);
+
+        $userId = $validated['user_id']
+            ?? User::where('email', $validated['email'])->value('id');
+
+        if ((int) $userId === $trip->owner_id) {
+            return response()->json(['message' => 'The trip owner is already a member.'], 409);
+        }
+
+        $member = $trip->members()->firstOrCreate(
+            ['user_id' => $userId],
+            ['role' => $validated['role'], 'status' => $validated['status'] ?? 'accepted'],
+        );
+
+        if (! $member->wasRecentlyCreated) {
+            return response()->json(['message' => 'This user is already a member.'], 409);
+        }
+
+        return response()->json([
+            'message' => 'Trip member added successfully.',
+            'data' => $member->load('ownerUser:id,name,avatar'),
+        ], 201);
+    }
+
+    public function update(Request $request, Trip $trip, TripMember $member)
+    {
+        Gate::authorize('manageMembers', $trip);
+        abort_unless($member->trip_id === $trip->id, 404);
+
+        if ($member->role === 'owner') {
+            return response()->json(['message' => 'The owner role cannot be changed.'], 422);
+        }
+
+        $validated = $request->validate([
+            'role' => 'sometimes|in:editor,viewer',
+            'status' => 'sometimes|in:pending,accepted,rejected',
+        ]);
+
         $member->update($validated);
+
         return response()->json([
             'message' => 'Trip member updated successfully.',
-            'data' => $member
+            'data' => $member->load('ownerUser:id,name,avatar'),
         ]);
     }
 
-    public function destroy(string $id)
+    public function destroy(Request $request, Trip $trip, TripMember $member)
     {
-        $member = TripMember::findOrFail($id);
+        abort_unless($member->trip_id === $trip->id, 404);
+
+        $user = $request->user();
+        $isOwner = $user->id === $trip->owner_id;
+        $isSelf = $user->id === $member->user_id;
+
+        abort_unless($isOwner || $isSelf, 403);
+
+        if ($member->role === 'owner') {
+            return response()->json(['message' => 'The owner must transfer ownership before leaving.'], 422);
+        }
+
         $member->delete();
-        return response()->json([
-            'message' => 'Itinerary Item deleted successfully.'
-        ]);
+
+        return response()->json(['message' => 'Trip member removed successfully.']);
+    }
+
+    public function joinedTrips(Request $request)
+    {
+        $userId = $request->user()->id;
+        $hostedIds = Trip::where('owner_id', $userId)->pluck('id');
+
+        $tripIds = TripMember::where('user_id', $userId)
+            ->whereNotIn('trip_id', $hostedIds)
+            ->pluck('trip_id');
+
+        $trips = Trip::with('owner')->whereIn('id', $tripIds)
+            ->select('id', 'title', 'destination', 'crew', 'visibility', 'stat', 'cover', 'day_number', 'start_date', 'end_date', 'owner_id')
+            ->get();
+
+        return response()->json($trips);
     }
 }

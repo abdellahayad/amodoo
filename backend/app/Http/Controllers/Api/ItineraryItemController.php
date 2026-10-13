@@ -5,70 +5,72 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\ItineraryItems;
 use App\Models\Trip;
-use GuzzleHttp\RetryMiddleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ItineraryItemController extends Controller
 {
-    public function index()
-    {
-        $showByUser = ItineraryItems::all();
-        return response()->json($showByUser);
-    }
-   
     public function store(Request $request, Trip $trip)
     {
+        Gate::authorize('update', $trip);
+
         $validated = $request->validate([
-            'trip_id' => 'required|exists:trips,id',
-            'day_number' => 'required|integer|min:1',
-            'title' => 'required|string|max:255',
-            'category' => 'required|in:place,food,lodging,activity,transport',
-            'location_name' => 'required|string|max:255',
-            'position' => 'required|integer|min:1',
-            'note' => 'required|string|max:255',
-            'created_by' => 'required|exists:users,id'
+            'day_number'    => 'required|integer|min:1',
+            'location_name' => 'required|string',
+            'detail'        => 'required|string',
+            'start_time'    => 'nullable|date_format:H:i:s',
         ]);
 
+        $validated['trip_id'] = $trip->id;
         $itinerary = ItineraryItems::create($validated);
+
         return response()->json([
-            'message' => 'Itinerary Item created successfully.',
-            'data' => $itinerary
+            'message' => 'itinerary created successfully',
+            'data' => $itinerary,
         ], 201);
     }
 
-    public function show(Trip $trip)
+    public function index(Trip $trip)
     {
-        $itineraryies = ItineraryItems::where('trip_id', $trip->id)->get();
-        return response()->json($itineraryies);
+        Gate::authorize('view', $trip);
+
+        $items = ItineraryItems::where('trip_id', $trip->id)
+            ->get()
+            ->groupBy('day_number')
+            ->values();
+
+        return response()->json($items);
     }
-    
-    public function update(Request $request, string $id)
+
+    public function update(Request $request, Trip $trip, ItineraryItems $itinerary)
     {
-        $itinerary = ItineraryItems::findOrFail($id);
+        Gate::authorize('update', $trip);
+        abort_unless($itinerary->trip_id === $trip->id, 404);
+
         $validated = $request->validate([
-            'trip_id' => 'required|exists:trips,id',
-            'day_number' => 'required|integer|min:1',
-            'title' => 'required|string|max:255',
-            'category' => 'required|in:place,food,lodging,activity,transport',
-            'location_name' => 'required|string|max:255',
-            'position' => 'required|integer|min:1',
-            'note' => 'required|string|max:255',
-            'created_by' => 'required|exists:users,id'
+            'day_number'    => 'sometimes|integer|min:1',
+            'location_name' => 'sometimes|string',
+            'detail'        => 'sometimes|string',
+            'start_time'    => 'nullable|date_format:H:i:s',
         ]);
 
         $itinerary->update($validated);
+
         return response()->json([
-            'message' => 'Itinerary Item updated successfully.',
-            'data' => $itinerary
+            'message' => 'itinerary updated successfully.',
+            'data' => $itinerary,
         ]);
     }
 
-    public function destroy(string $id)
+    public function destroy(Trip $trip, ItineraryItems $itinerary)
     {
-        $itinerary = ItineraryItems::findOrFail($id);
+        Gate::authorize('update', $trip);
+        abort_unless($itinerary->trip_id === $trip->id, 404);
+
         $itinerary->delete();
+
         return response()->json([
-            'message' => 'Itinerary Item deleted successfully.',
+            'message' => 'itinerary deleted successfully.',
         ]);
     }
 }

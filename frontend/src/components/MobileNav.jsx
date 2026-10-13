@@ -1,6 +1,6 @@
-import { NavLink } from 'react-router-dom';
-import { cn } from 'cn';
-import { items, profileItem } from '@/lib/navItems';
+import { NavLink } from "react-router-dom";
+import { cn } from "cn";
+import { items, profileItem } from "@/lib/navItems";
 
 export default function MobileNav() {
   const links = [...items, profileItem];
@@ -13,8 +13,8 @@ export default function MobileNav() {
           to={to}
           className={({ isActive }) =>
             cn(
-              'flex flex-1 flex-col items-center gap-0.5 px-1 py-2 text-2xs text-muted-foreground transition-colors',
-              isActive && 'text-primary'
+              "flex flex-1 flex-col items-center gap-0.5 px-1 py-2 text-2xs text-muted-foreground transition-colors",
+              isActive && "text-primary",
             )
           }
         >

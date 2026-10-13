@@ -34,6 +34,6 @@ clean:
 fclean:
 	$(DC) down -v --rmi local
 
-re: fclean build up
+re: fclean setup
 
 .PHONY: build up setup down restart logs ps artisan clean fclean re

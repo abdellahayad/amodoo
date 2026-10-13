@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Trip;
 use App\Models\TripMember;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class TripMemberSeeder extends Seeder
@@ -15,9 +14,20 @@ class TripMemberSeeder extends Seeder
      */
     public function run(): void
     {
-        TripMember::factory(20)
-            ->recycle(User::all())
-            ->recycle(Trip::all())
-            ->create();
+        $users = User::all();
+
+        foreach (Trip::all() as $trip) {
+            $others = $users->where('id', '!=', $trip->owner_id)->shuffle()->take(3);
+
+            foreach ($others as $user) {
+                TripMember::firstOrCreate(
+                    ['trip_id' => $trip->id, 'user_id' => $user->id],
+                    [
+                        'role' => fake()->randomElement(['viewer', 'editor']),
+                        'status' => fake()->randomElement(['pending', 'accepted']),
+                    ],
+                );
+            }
+        }
     }
 }

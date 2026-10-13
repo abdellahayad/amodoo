@@ -3,11 +3,13 @@ import { Navigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../features/auth/AuthContext';
 import ChangePasswordForm from '../Forms/ChangePasswordForm';
+import TwoFactorSetup from '../Forms/TwoFactorSetup'; 
 
 function getCsrfToken() {
     const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
     return match ? decodeURIComponent(match[1]) : null;
 }
+
 export default function ProfilePage() {
     const { user, setUser, logout } = useAuth();
     const [editing, setEditing] = useState(false);
@@ -129,6 +131,7 @@ export default function ProfilePage() {
             )}
 
             {!user.provider && <ChangePasswordForm />}
+            <TwoFactorSetup/>
             <button onClick={logout}>Log out</button>
         </div>
     );

@@ -24,8 +24,11 @@ class AuthController extends Controller
             'email' => $validated['email'],
             'password' => $validated['password'],
         ]);
+        
+        $user->assignRole('user');
 
         Auth::login($user);
+        $request->session()->regenerate();
 
         return response()->json([
             'user' => $user,
