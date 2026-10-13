@@ -11,11 +11,6 @@ use Illuminate\Http\Request;
 
 class MessagesController extends Controller
 {
-    // public function __construct(){
-    //     $this->middleware('auth');
-    // }
-    // middleware is not work for now
-
     public function index($type, $id){
         $current_user_id = auth()->id();
         if ($type == 'channel'){

@@ -9,7 +9,15 @@ class freindsController extends Controller
 {
     public function index(){
         $current_user_id = auth()->id();
-        $friends = Freinds::where('user_id', $current_user_id)->get();
+        $friends = Freinds::where('freinds.user_id', $current_user_id)
+            ->join('users', 'freinds.freind_id', '=', 'users.id')
+            ->select(
+                'freinds.id',
+                'freinds.user_id',
+                'freinds.freind_id',
+                'users.name as freind_name',
+                'users.avatar as freind_avatar'
+            ) ->get();
         return response()->json($friends, 200);
     }
 
