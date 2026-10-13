@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import TripsPage from './features/trips/TripList';
+import DiscoverPage from './features/discover/Discover.jsx';
 import Sidebare from './components/Sidebare';
 import MobileNav from './components/MobileNav';
 import WorkSpace from './features/trips/WorkSpace';
@@ -26,6 +27,7 @@ function App() {
         <ErrorBoundary>
         <Routes>
           <Route path="/trips" element={<TripsPage />} />
+          <Route path="/discover" element={<DiscoverPage />} />
           <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
           <Route path='/login' element={< LoginPage/>}/>
           <Route path='/register' element={< RegisterPage />}/>
