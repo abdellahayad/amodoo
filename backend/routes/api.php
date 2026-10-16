@@ -15,7 +15,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\Api\LandingStatsController;
 
+
+Route::get('/landing-stats', [LandingStatsController::class, 'index']);
 Route::get('/admin/roles', [RoleController::class, 'index']);
 Route::get('/admin/roles/{role}', [RoleController::class, 'show']);
 Route::put('/admin/roles/{role}/permissions', [RoleController::class, 'updatePermissions']);
