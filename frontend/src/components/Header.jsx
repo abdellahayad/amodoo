@@ -2,14 +2,22 @@ export default function Header() {
   return (
     <header className="w-full bg-white border-b border-[#e4e1d8]">
   <div className="mx-auto max-w-[1180px] px-8">
-    <nav className="flex h-[76px] items-center justify-between">
+    <nav className="flex h-[76px] items-center justify-between ">
+          
+      <div className="flex h-[76px] items-center justify-between gap-7">
+      <div className="relative h-5 w-2">
+        <div className="absolute left-0  h-5 w-5 rounded-full bg-[#EB001B]" />
 
-      <a
-        href="/"
-        className="flex items-center gap-2 font-serif text-[20px] font-bold"
-      >
-        WanderMatch
-      </a>
+        <div className="absolute left-3 h-5 w-5 rounded-full bg-[#F79E1B] mix-blend-multiply" />
+      </div>
+        <a
+          href="/"
+          className="flex items-center font-serif text-[20px] font-bold text-[black]"
+          >
+          <span className="text-[#EB001B]">Wander</span><span className="text-[#F79E1B]">Match</span>
+        </a>
+
+        </div>
 
       <div className="hidden items-center gap-8 text-sm md:flex">
         <a
@@ -51,7 +59,7 @@ export default function Header() {
 
         <a
           href="/register"
-          className="inline-flex items-center justify-center rounded-full bg-[#2fd6a7] px-[22px] py-3 font-semibold text-[#05231c] transition hover:bg-[#17b98d]"
+          className="inline-flex items-center justify-center rounded-full bg-[#2fd6a7] px-[22px] py-3 font-semibold text-[white] transition hover:bg-[#17b98d]"
         >
           Sign up
         </a>

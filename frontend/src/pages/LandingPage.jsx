@@ -1,7 +1,7 @@
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import HowItWorks from "../components/HowItWorks";
-//impelent all of this
+// impelent all of this
 // import Features from "../components/Features";
 // import TravelGroups from "../components/TravelGroups";
 // import PlanTogether from "../components/PlanTogether";

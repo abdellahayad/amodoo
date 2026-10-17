@@ -6,9 +6,10 @@ export default function Hero() {
     <section
       className="
         relative
-        rounded-b-[40px]
+        //rounded-b-[40px]
         bg-[url('/public/grouptravel1.jpg')]
         bg-cover
+        bg-center
         pb-14
         text-white
       "
@@ -45,10 +46,10 @@ export default function Hero() {
           </div>
         </div>
 
-        {/*searchbar ghankhlih bhal haka tal mn b3d */}
+        {/* searchbar ghankhlih bhal haka tal mn b3d
         <div className="mt-[38px] h-[100px] w-full rounded-[24px] bg-red-500">
             searchbar
-        </div>
+        </div> */}
 
         <Stats />
 

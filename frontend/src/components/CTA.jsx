@@ -47,6 +47,7 @@ export default function CTA() {
 
             <input
               placeholder="Select date"
+              type="date"
               className="mb-2.5 w-full rounded-lg border border-[#e4e1d8] px-2 py-2 text-[13px] outline-none focus:border-[#17b98d]"
             />
 
