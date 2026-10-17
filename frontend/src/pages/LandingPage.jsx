@@ -7,9 +7,9 @@ import HowItWorks from "../components/HowItWorks";
 // import PlanTogether from "../components/PlanTogether";
 // import Chat from "../components/Chat";
 // import PopularTrips from "../components/PopularTrips";
-// import CTA from "../components/CTA";
-// import FAQ from "../components/FAQ";
-// import Footer from "../components/Footer";
+import CTA from "../components/CTA";
+import FAQ from "../components/FAQ";
+import Footer from "../components/Footer";
 
 function LandingPage() {
   return (
@@ -21,10 +21,10 @@ function LandingPage() {
       {/* <TravelGroups />
       <PlanTogether />
       <Chat />
-      <PopularTrips />
+      <PopularTrips />*/}
       <CTA />
       <FAQ />
-      <Footer /> */}
+      <Footer />
     </div>
   );
 }
