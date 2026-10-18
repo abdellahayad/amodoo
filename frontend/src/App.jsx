@@ -1,8 +1,8 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import TripsPage from './features/trips/TripList';
 import DiscoverPage from './features/discover/Discover.jsx';
-import Sidebare from './components/Sidebare';
-import MobileNav from './components/MobileNav';
+import Sidebare from './components/Sidebare/Sidebare.jsx';
+import MobileNav from './components/MobileNav/MobileNav.jsx';
 import WorkSpace from './features/trips/WorkSpace';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
