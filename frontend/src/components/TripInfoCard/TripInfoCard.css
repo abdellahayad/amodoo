@@ -1,0 +1,46 @@
+.trip-info {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--card);
+}
+
+.trip-info__cover {
+  display: block;
+  width: 100%;
+  height: 14rem;
+  object-fit: cover;
+}
+
+.trip-info__cover--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.trip-info__body {
+  padding: 1.25rem;
+}
+
+.trip-info__destination {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.5938rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.trip-info__title {
+  margin: 0.25rem 0 0;
+  font-size: 3.625rem;
+  line-height: 1.25;
+}
+
+.trip-info__dates {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}

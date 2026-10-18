@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import Input from "@/components/ui/Input/Input";
+import "./TripCrew.css";
 
 export default function TripCrew({
   members,
@@ -27,23 +28,23 @@ export default function TripCrew({
   };
 
   return (
-    <section className="flex h-full flex-col rounded-xl border border-border bg-card p-4">
-      <h2 className="mb-3 font-display">Crew ({members.length})</h2>
+    <section className="trip-crew">
+      <h2 className="trip-crew__title">Crew ({members.length})</h2>
 
       {canInvite && (
-        <form onSubmit={add} className="flex flex-col gap-2 sm:flex-row">
+        <form onSubmit={add} className="trip-crew__form">
           <Input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="member@email.com"
             required
-            className="sm:flex-1"
+            className="trip-crew__email"
           />
           <select
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="h-9 rounded-md border border-input bg-transparent px-3 text-sm capitalize"
+            className="trip-crew__select"
           >
             <option value="viewer">viewer</option>
             <option value="editor">editor</option>
@@ -55,28 +56,25 @@ export default function TripCrew({
       )}
 
       {members.length === 0 && (
-        <p className="mt-3 text-sm text-muted-foreground">No members yet.</p>
+        <p className="trip-crew__empty">No members yet.</p>
       )}
 
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="trip-crew__list">
         {members.map((member) => (
-          <div
-            key={member.id}
-            className="flex items-center gap-3 rounded-lg border border-border px-3 py-2 text-sm"
-          >
+          <div key={member.id} className="trip-crew__member">
             {member.owner_user?.avatar_url ? (
               <img
                 src={member.owner_user.avatar_url}
                 alt=""
-                className="size-7 rounded-full object-cover"
+                className="trip-crew__avatar"
               />
             ) : (
-              <span className="flex size-7 items-center justify-center rounded-full bg-secondary text-xs">
+              <span className="trip-crew__avatar trip-crew__avatar--letter">
                 {(member.owner_user?.name ?? "?").charAt(0).toUpperCase()}
               </span>
             )}
 
-            <span className="font-medium">
+            <span className="trip-crew__name">
               {member.owner_user?.name ?? `User #${member.user_id}`}
             </span>
 
@@ -84,20 +82,16 @@ export default function TripCrew({
               <select
                 value={member.role}
                 onChange={(e) => onChangeRole(member, e.target.value)}
-                className="h-7 rounded-md border border-input bg-transparent px-2 text-xs capitalize"
+                className="trip-crew__role"
               >
                 <option value="viewer">viewer</option>
                 <option value="editor">editor</option>
               </select>
             ) : (
-              <span className="text-xs text-muted-foreground capitalize">
-                {member.role}
-              </span>
+              <span className="trip-crew__meta">{member.role}</span>
             )}
 
-            <span className="text-xs text-muted-foreground capitalize">
-              {member.status}
-            </span>
+            <span className="trip-crew__meta">{member.status}</span>
 
             {member.role !== "owner" &&
               Number(member.user_id) === Number(user?.id) && (
@@ -127,7 +121,7 @@ export default function TripCrew({
         ))}
       </div>
 
-      {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
+      {error && <p className="trip-crew__error">{error}</p>}
     </section>
   );
 }

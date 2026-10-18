@@ -1,4 +1,4 @@
-import {Separator} from '@/components/ui/separator'
+import Separator from '@/components/ui/Separator/Separator'
 import {useState, useEffect} from 'react'
 import axios from 'axios';
 

@@ -1,24 +1,22 @@
 import { Link } from "react-router-dom";
-import { Badge } from "@/components/ui/badge";
+import Badge from "@/components/ui/Badge/Badge";
 import { Button } from "@/components/ui/button";
 import { startsLabel } from "@/lib/dates";
+import "./WorkspaceHeader.css";
 
 export default function WorkspaceHeader({ trip }) {
   return (
-    <div className="mb-4 flex items-center justify-between gap-3">
-      <div className="flex items-center gap-3">
+    <div className="workspace-header">
+      <div className="workspace-header__left">
         <Button variant="ghost" size="sm" asChild>
           <Link to="/trips">← All trips</Link>
         </Button>
-        <Badge
-          variant="outline"
-          className="font-mono text-2xs tracking-widest uppercase"
-        >
+        <Badge variant="outline" className="workspace-header__badge">
           {startsLabel(trip)}
         </Badge>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="workspace-header__right">
         <Button variant="outline" size="sm">
           Group chat
         </Button>

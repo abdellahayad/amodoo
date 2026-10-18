@@ -8,7 +8,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
-use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthController extends Controller
 {
@@ -47,31 +46,6 @@ class AuthController extends Controller
             ]);
         }
 
-        if ($request->hasSession()) {
-            $request->session()->regenerate();
-        }
-
-        return response()->json([
-            'user' => $request->user(),
-        ]);
-    }
-
-
-    public function token(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => ['required', 'string', 'email'],
-            'password' => ['required', 'string'],
-            'device_name' => ['sometimes', 'string', 'max:255'],
-        ]);
-
-        $user = User::where('email', $credentials['email'])->first();
-
-        if (! $user || ! $user->password || ! Hash::check($credentials['password'], $user->password)) {
-            throw ValidationException::withMessages([
-                'email' => ['These credentials do not match our records.'],
-            ]);
-        }
         $user = Auth::user();
 
         if ($user->two_factor_confirmed_at) {
@@ -87,24 +61,16 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return response()->json([
-            'user' => $user,
-            'token' => $user->createToken($credentials['device_name'] ?? 'api')->plainTextToken,
+            'user' => Auth::user(),
         ]);
     }
 
     public function logout(Request $request)
     {
-        $token = $request->user()?->currentAccessToken();
+        Auth::guard('web')->logout();
 
-        if ($token instanceof PersonalAccessToken) {
-            $token->delete();
-        }
-
-        if ($request->hasSession()) {
-            Auth::guard('web')->logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-        }
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return response()->json([
             'message' => 'Logged out successfully.',
@@ -115,7 +81,7 @@ class AuthController extends Controller
     {
         return response()->json([
             'user' => $request->user(),
-
+            
         ]);
     }
 }

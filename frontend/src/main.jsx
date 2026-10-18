@@ -4,7 +4,7 @@ import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './features/auth/AuthContext.jsx'
 import "./index.css"
-import ErrorBoundary from './components/ErrorBoundary.jsx'
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary'
 
 
 createRoot(document.getElementById('root')).render(

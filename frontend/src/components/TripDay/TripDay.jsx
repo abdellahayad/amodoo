@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import Input from "@/components/ui/Input/Input";
+import "./TripDay.css";
 
 export default function TripDay({ day, items, canEdit, onSave, onDelete }) {
   const [form, setForm] = useState(null);
@@ -48,26 +49,23 @@ export default function TripDay({ day, items, canEdit, onSave, onDelete }) {
   };
 
   return (
-    <section className="mt-6 rounded-xl border border-border bg-card p-4">
-      <h2 className="mb-2 font-display">Day {day}</h2>
+    <section className="trip-day">
+      <h2 className="trip-day__title">Day {day}</h2>
 
       {items.length === 0 && !form && (
-        <p className="text-sm text-muted-foreground">No activities yet.</p>
+        <p className="trip-day__empty">No activities yet.</p>
       )}
 
       {items.map((item) => (
-        <div
-          key={item.id}
-          className="flex flex-wrap items-center gap-3 border-t border-border py-2 text-sm"
-        >
-          <span className="w-14 font-mono text-muted-foreground">
+        <div key={item.id} className="trip-day__item">
+          <span className="trip-day__time">
             {item.start_time ? item.start_time.slice(0, 5) : "--:--"}
           </span>
-          <span className="font-medium">{item.location_name}</span>
-          <span className="text-muted-foreground">{item.detail}</span>
+          <span className="trip-day__place">{item.location_name}</span>
+          <span className="trip-day__detail">{item.detail}</span>
 
           {canEdit && (
-            <span className="ml-auto flex gap-2">
+            <span className="trip-day__actions">
               <Button
                 type="button"
                 variant="outline"
@@ -91,18 +89,15 @@ export default function TripDay({ day, items, canEdit, onSave, onDelete }) {
 
       {canEdit &&
         (form ? (
-          <form
-            onSubmit={submit}
-            className="mt-3 flex flex-col gap-2 border-t border-border pt-3"
-          >
-            <div className="flex flex-col gap-2 sm:flex-row">
+          <form onSubmit={submit} className="trip-day__form">
+            <div className="trip-day__fields">
               <Input
                 type="time"
                 name="start_time"
                 value={form.start_time}
                 onChange={change}
                 aria-label="Time"
-                className="sm:w-36"
+                className="trip-day__time-input"
               />
               <Input
                 name="location_name"
@@ -120,9 +115,9 @@ export default function TripDay({ day, items, canEdit, onSave, onDelete }) {
               />
             </div>
 
-            {error && <p className="text-xs text-destructive">{error}</p>}
+            {error && <p className="trip-day__error">{error}</p>}
 
-            <div className="flex gap-2">
+            <div className="trip-day__buttons">
               <Button
                 type="button"
                 variant="outline"
@@ -141,7 +136,7 @@ export default function TripDay({ day, items, canEdit, onSave, onDelete }) {
             type="button"
             variant="ghost"
             size="sm"
-            className="mt-2"
+            className="trip-day__add"
             onClick={startAdd}
           >
             + Add to day {day}
