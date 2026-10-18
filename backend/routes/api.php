@@ -13,6 +13,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PasswordResetController;
+use App\Models\Trip;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 
@@ -28,6 +29,10 @@ Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify']);
 Route::get('/ping', function () {
     return response()->json(['message' => 'Laravel is connected!']);
 });
+ // ****************** Trips    
+    Route::get('/trips/stats',    [TripController::class, 'stats']);
+    Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
+    Route::apiResource('trips', TripController::class);
 
 Route::middleware('auth:sanctum')->group(function() {
     Route::apiResource('admin/users', UserController::class);
@@ -69,10 +74,7 @@ Route::middleware('auth:sanctum')->group(function() {
     Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
     Route::delete('/notifications', [NotificationsController::class, 'destroy'])->middleware('auth');
 
-    // ****************** Trips    
-    Route::get('/trips/stats',    [TripController::class, 'stats']);
-    Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
-    Route::apiResource('trips', TripController::class);
+   
 
     // ****************** Trip Itinirary
     Route::apiResource('trips.itinerary', ItineraryItemController::class)->except(['show']);

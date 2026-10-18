@@ -15,10 +15,10 @@ import {
   updateTripMember,
 } from "@/api/Trips";
 
-import TripDay from "@/components/TripDay";
-import TripCrew from "@/components/TripCrew";
-import WorkspaceHeader from "@/components/WorkspaceHeader";
-import TripInfoCard from "@/components/TripInfoCard";
+import TripDay from "@/components/TripDay/TripDay";
+import TripCrew from "@/components/TripCrew/TripCrew";
+import WorkspaceHeader from "@/components/WorkspaceHeader/WorkspaceHeader";
+import TripInfoCard from "@/components/TripInfoCard/TripInfoCard";
 
 const fetchWorkspace = (tripId) =>
   Promise.all([getTrip(tripId), getItinerary(tripId), getTripMembers(tripId)]);
@@ -36,8 +36,8 @@ export default function WorkSpace() {
   const refresh = () =>
     fetchWorkspace(tripId).then(([tripRes, itineraryRes, membersRes]) => {
       setTrip(tripRes.data);
-      setItinerary(itineraryRes ?? []);
-      setMembers(membersRes ?? []);
+      setItinerary(itineraryRes);
+      setMembers(membersRes);
     });
 
   useEffect(() => {
@@ -55,9 +55,7 @@ export default function WorkSpace() {
   if (error) return <p className="p-8 text-destructive">Error: {error}</p>;
 
   const isOwner = trip.owner_id === user.id;
-  const isAcceptedMember = members.find(
-    (member) => member.user_id === user.id && member.status === "accepted",
-  );
+  const isAcceptedMember = members.find((member) => member.user_id === user.id && member.status === "accepted");
   const canEdit = isOwner || isAcceptedMember.role === "editor";
 
   const dayCount = Math.max(trip.day_number);

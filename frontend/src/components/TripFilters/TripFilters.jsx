@@ -1,4 +1,5 @@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import "./TripFilters.css";
 
 export default function TripFilters({
   filter,
@@ -12,35 +13,25 @@ export default function TripFilters({
       : trips.filter((trip) => trip.stat === stat).length;
 
   return (
-    <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-      <h2 className="font-display">Your Trips</h2>
+    <div className="trip-filters">
+      <h2 className="trip-filters__title">Your Trips</h2>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="trip-filters__row">
         <Tabs value={filter} onValueChange={onFilterChange}>
           <TabsList>
             <TabsTrigger value="all">
-              All{" "}
-              <span className="font-mono text-sm opacity-60">
-                {count("all")}
-              </span>
+              All <span className="trip-filters__count">{count("all")}</span>
             </TabsTrigger>
             <TabsTrigger value="planning">
               Planning{" "}
-              <span className="font-mono text-sm opacity-60">
-                {count("planning")}
-              </span>
+              <span className="trip-filters__count">{count("planning")}</span>
             </TabsTrigger>
             <TabsTrigger value="confirmed">
               Confirmed{" "}
-              <span className="font-mono text-sm opacity-60">
-                {count("confirmed")}
-              </span>
+              <span className="trip-filters__count">{count("confirmed")}</span>
             </TabsTrigger>
             <TabsTrigger value="past">
-              Past{" "}
-              <span className="font-mono text-sm opacity-60">
-                {count("past")}
-              </span>
+              Past <span className="trip-filters__count">{count("past")}</span>
             </TabsTrigger>
           </TabsList>
         </Tabs>

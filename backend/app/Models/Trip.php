@@ -47,14 +47,6 @@ class Trip extends Model
     protected function coverUrl(): Attribute
     {
         return Attribute::get(function () {
-            if (! $this->cover) {
-                return null;
-            }
-
-            if (str_starts_with($this->cover, 'http')) {
-                return $this->cover;
-            }
-
             return asset('storage/'.$this->cover);
         });
     }
