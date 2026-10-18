@@ -12,7 +12,7 @@ up:
 setup: build up
 	$(DC) exec backend chmod -R 775 storage bootstrap/cache
 	$(MAKE) artisan cmd="storage:link --force"
-	$(MAKE) artisan cmd="migrate --force"
+	$(MAKE) artisan cmd="migrate --force --seed"
 down:
 	$(DC) down
 
@@ -34,6 +34,6 @@ clean:
 fclean:
 	$(DC) down -v --rmi local
 
-re: fclean build up
+re: fclean setup
 
 .PHONY: build up setup down restart logs ps artisan clean fclean re
