@@ -145,7 +145,7 @@ export default function RegisterForm({ onRegisterSuccess }) {
                             <input
                                 type="checkbox"
                                 required
-                                className="rounded border-slate-300 text-[#19B69F] h-4 w-4 accent-[#19B69F]"
+                                className="rounded border-slate-300 text-primary h-4 w-4 accent-primary"
                             />
                             <span className="text-xs text-slate-500">
                                 I agree to the <a href="#" className="text-[#19B69F] hover:underline">
