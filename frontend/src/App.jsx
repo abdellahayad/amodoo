@@ -11,21 +11,27 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { useAuth } from './features/auth/AuthContext';
 import NotFoundPage from './features/auth/NotFoundPage';
 import Chat from './features/chat/Chat';
+import UsersPage from './pages/UsersPage';
+
 
 
 function App() {
   const { loading, user } = useAuth();
+  const isAdminArea = location.pathname.startsWith("/admin");
   if (loading) {
     return <div className="p-8 text-center">Loading...</div>;
   }
 
   return (
     <div className="flex min-h-screen">
-      {user && <Sidebare />}
+      {user && !isAdminArea && <Sidebare />}
       <div className="min-w-0 flex-1">
         <ErrorBoundary>
         <Routes>
           <Route path="/trips" element={<TripsPage />} />
+          <Route path="/admin" >
+            <Route index element={<UsersPage />} />
+          </Route>
           <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
           <Route path='/login' element={< LoginPage/>}/>
           <Route path='/register' element={< RegisterPage />}/>

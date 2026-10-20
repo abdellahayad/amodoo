@@ -15,6 +15,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\Api\AdminDashboardController;
+use App\Http\Controllers\Api\AdminTripController;
 
 Route::get('/admin/roles', [RoleController::class, 'index']);
 Route::get('/admin/roles/{role}', [RoleController::class, 'show']);
@@ -30,6 +32,11 @@ Route::get('/ping', function () {
 });
 
 Route::middleware('auth:sanctum')->group(function() {
+    // Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
+    // Route::get('/admin/trips', [AdminTripController::class, 'index']);
+    // Route::get('/admin/trips/{trip}', [AdminTripController::class, 'show']);
+    // Route::put('/admin/trips/{trip}', [AdminTripController::class, 'update']);
+    // Route::delete('/admin/trips/{trip}', [AdminTripController::class, 'destroy']);
     Route::apiResource('admin/users', UserController::class);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
