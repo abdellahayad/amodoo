@@ -1,9 +1,9 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import TripsPage from './features/trips/TripList';
+// import TripsPage from './features/trips/TripList';
+// import WorkSpace from './features/trips/WorkSpace';
 import DiscoverPage from './features/discover/Discover.jsx';
 import Sidebare from './components/Sidebare/Sidebare.jsx';
 import MobileNav from './components/MobileNav/MobileNav.jsx';
-import WorkSpace from './features/trips/WorkSpace';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
@@ -26,9 +26,9 @@ function App() {
       <div className="min-w-0 flex-1">
         <ErrorBoundary>
         <Routes>
-          <Route path="/trips" element={<TripsPage />} />
+          {/* <Route path="/trips" element={<TripsPage />} /> */}
           <Route path="/discover" element={<DiscoverPage />} />
-          <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
+          {/* <Route path="/trips/:tripId/workspace" element={<WorkSpace />} /> */}
           <Route path='/login' element={< LoginPage/>}/>
           <Route path='/register' element={< RegisterPage />}/>
           <Route path='/profile' element={< ProfilePage/>}/>

@@ -1,4 +1,3 @@
-import { Button } from "../../components/ui/button";
 import { MapPinned } from "lucide-react";
 import { UsersRound } from "lucide-react";
 
