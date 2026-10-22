@@ -18,9 +18,9 @@ class DatabaseSeeder extends Seeder
         User::factory(20)->create();
 
         $this->call([
-            TripSeeder::class,
-            TripMemberSeeder::class,
-            ItineraryItemsSeeder::class,
+            // TripSeeder::class,
+            // TripMemberSeeder::class,
+            // ItineraryItemsSeeder::class,
             RolesAndPermissionsSeeder::class,
         ]);
 
