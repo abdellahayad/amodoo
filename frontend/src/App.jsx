@@ -1,13 +1,14 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import TripsPage from './features/trips/TripList';
-import Sidebare from './components/Sidebare';
-import MobileNav from './components/MobileNav';
+import DiscoverPage from './features/discover/Discover.jsx';
+import Sidebare from './components/Sidebare/Sidebare.jsx';
+import MobileNav from './components/MobileNav/MobileNav.jsx';
 import WorkSpace from './features/trips/WorkSpace';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
-import ErrorBoundary from './components/ErrorBoundary.jsx';
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import { useAuth } from './features/auth/AuthContext';
 import NotFoundPage from './features/auth/NotFoundPage';
 import Chat from './features/chat/Chat';
@@ -30,6 +31,7 @@ function App() {
         <ErrorBoundary>
         <Routes>
           <Route path="/trips" element={<TripsPage />} />
+          <Route path="/discover" element={<DiscoverPage />} />
           <Route path="/admin" >
             <Route index element={<DashboardPage />} />
             <Route path="users" element={<UsersPage />} />

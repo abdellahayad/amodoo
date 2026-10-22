@@ -1,4 +1,5 @@
 import { Component } from "react";
+import "./ErrorBoundary.css";
 
 export default class ErrorBoundary extends Component {
   state = { error: null };
@@ -16,10 +17,14 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.error) {
       return (
-        <div role="alert" className="p-6">
+        <div role="alert" className="error-boundary">
           <h2>Something went wrong</h2>
-          <pre className="text-sm">{this.state.error.message}</pre>
-          <button onClick={this.reset}>Try again</button>
+          <pre className="error-boundary__message">
+            {this.state.error.message}
+          </pre>
+          <button className="error-boundary__button" onClick={this.reset}>
+            Try again
+          </button>
         </div>
       );
     }
