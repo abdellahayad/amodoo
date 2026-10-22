@@ -14,8 +14,8 @@ import NotFoundPage from './features/auth/NotFoundPage';
 import Chat from './features/chat/Chat';
 import UsersPage from './pages/admin/UsersPage';
 import DashboardPage from "./pages/admin/DashboardPage";
-
-
+import AdminSidebare from "./components/admin/AdminSidebare";
+import AdminTripsPage from "./pages/admin/TripsPage";
 
 function App() {
   const { loading, user } = useAuth();
@@ -32,9 +32,10 @@ function App() {
         <Routes>
           <Route path="/trips" element={<TripsPage />} />
           <Route path="/discover" element={<DiscoverPage />} />
-          <Route path="/admin" >
+          <Route path="/admin" element={user ? <AdminSidebare /> : <Navigate to="/login" replace />} >
             <Route index element={<DashboardPage />} />
             <Route path="users" element={<UsersPage />} />
+            <Route path="trips" element={<AdminTripsPage />} />
           </Route>
           <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
           <Route path='/login' element={< LoginPage/>}/>
@@ -48,7 +49,7 @@ function App() {
         </Routes>
         </ErrorBoundary>
       </div>
-      {user && <MobileNav />}
+      {user && !isAdminArea && <MobileNav />}
     </div>
   )
 }

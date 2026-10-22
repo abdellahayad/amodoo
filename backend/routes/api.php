@@ -19,9 +19,9 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminTripController;
 
-Route::get('/admin/roles', [RoleController::class, 'index']);
-Route::get('/admin/roles/{role}', [RoleController::class, 'show']);
-Route::put('/admin/roles/{role}/permissions', [RoleController::class, 'updatePermissions']);
+// Route::get('/admin/roles', [RoleController::class, 'index']);
+// Route::get('/admin/roles/{role}', [RoleController::class, 'show']);
+// Route::put('/admin/roles/{role}/permissions', [RoleController::class, 'updatePermissions']);
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
