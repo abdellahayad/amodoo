@@ -11,7 +11,8 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { useAuth } from './features/auth/AuthContext';
 import NotFoundPage from './features/auth/NotFoundPage';
 import Chat from './features/chat/Chat';
-import UsersPage from './pages/UsersPage';
+import UsersPage from './pages/admin/UsersPage';
+import DashboardPage from "./pages/admin/DashboardPage";
 
 
 
@@ -30,7 +31,8 @@ function App() {
         <Routes>
           <Route path="/trips" element={<TripsPage />} />
           <Route path="/admin" >
-            <Route index element={<UsersPage />} />
+            <Route index element={<DashboardPage />} />
+            <Route path="users" element={<UsersPage />} />
           </Route>
           <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
           <Route path='/login' element={< LoginPage/>}/>

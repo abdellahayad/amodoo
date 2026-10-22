@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 import { Search, ChevronLeft, ChevronRight, Pencil, Trash2, X } from "lucide-react";
 
@@ -6,10 +5,10 @@ import {
   getAdminUsers,
   updateAdminUser,
   deleteAdminUser,
-} from "../api/adminApi";
+} from "../../api/adminApi";
 
-import AdminNotice from "../components/admin/AdminNotice";
-import StatusBadge from "../components/admin/StatusBadge";
+import AdminNotice from "../../components/admin/AdminNotice";
+import StatusBadge from "../../components/admin/StatusBadge";
 
 export default function UsersPage() {
   const [users, setUsers] = useState([]);
@@ -343,19 +342,6 @@ export default function UsersPage() {
                 value={selected.name}
                 onChange={(event) =>
                   updateField("name", event.target.value)
-                }
-                className="mt-1.5 w-full rounded-lg border p-2.5 font-normal"
-              />
-            </label>
-
-            <label className="mb-4 block text-sm font-medium">
-              Email
-              <input
-                required
-                type="email"
-                value={selected.email}
-                onChange={(event) =>
-                  updateField("email", event.target.value)
                 }
                 className="mt-1.5 w-full rounded-lg border p-2.5 font-normal"
               />
