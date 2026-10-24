@@ -29,7 +29,7 @@ class TripMemberController extends Controller
         $validated = $request->validate([
             'user_id' => 'required_without:email|nullable|integer|exists:users,id',
             'email' => 'required_without:user_id|nullable|email|exists:users,email',
-            'role' => 'required|in:editor,viewer',
+            'role' => 'required|in:moderator,member',
             'status' => 'sometimes|in:pending,accepted',
         ]);
 
@@ -65,7 +65,7 @@ class TripMemberController extends Controller
         }
 
         $validated = $request->validate([
-            'role' => 'sometimes|in:editor,viewer',
+            'role' => 'sometimes|in:moderator,member',
             'status' => 'sometimes|in:pending,accepted,rejected',
         ]);
 

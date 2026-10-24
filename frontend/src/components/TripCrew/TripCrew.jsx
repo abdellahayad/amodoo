@@ -14,7 +14,7 @@ export default function TripCrew({
   onLeave,
 }) {
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState("viewer");
+  const [role, setRole] = useState("member");
   const [error, setError] = useState(null);
 
   const add = (e) => {
@@ -22,7 +22,7 @@ export default function TripCrew({
     onAdd(email.trim(), role)
       .then(() => {
         setEmail();
-        setRole("viewer");
+        setRole("member");
       })
       .catch((err) => setError(err.message));
   };
@@ -46,8 +46,8 @@ export default function TripCrew({
             onChange={(e) => setRole(e.target.value)}
             className="trip-crew__select"
           >
-            <option value="viewer">viewer</option>
-            <option value="editor">editor</option>
+            <option value="member">member</option>
+            <option value="moderator">moderator</option>
           </select>
           <Button type="submit" size="sm">
             Add member
@@ -84,8 +84,8 @@ export default function TripCrew({
                 onChange={(e) => onChangeRole(member, e.target.value)}
                 className="trip-crew__role"
               >
-                <option value="viewer">viewer</option>
-                <option value="editor">editor</option>
+                <option value="member">member</option>
+                <option value="moderator">moderator</option>
               </select>
             ) : (
               <span className="trip-crew__meta">{member.role}</span>

@@ -23,7 +23,7 @@ class TripMemberSeeder extends Seeder
                 TripMember::firstOrCreate(
                     ['trip_id' => $trip->id, 'user_id' => $user->id],
                     [
-                        'role' => fake()->randomElement(['viewer', 'editor']),
+                        'role' => fake()->randomElement(['member', 'moderator']),
                         'status' => fake()->randomElement(['pending', 'accepted']),
                     ],
                 );

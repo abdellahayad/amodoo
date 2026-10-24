@@ -19,7 +19,7 @@ class TripPolicy
     {
         return TripMember::where('trip_id', $trip->id)
                 ->where('user_id', $user->id)
-                ->where('role', 'editor')
+                ->where('role', 'owner')
                 ->where('status', 'accepted')
                 ->exists();
     }

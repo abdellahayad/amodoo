@@ -22,7 +22,7 @@ class TripMemberFactory extends Factory
         return [
             'trip_id' => Trip::factory(), 
             'user_id' => User::factory(),
-            'role' => fake()->randomElement(['owner', 'viewer', 'editor']),
+            'role' => fake()->randomElement(['owner', 'member', 'moderator']),
             'status' => fake()->randomElement(['pending', 'accepted']),
         ];
     }
