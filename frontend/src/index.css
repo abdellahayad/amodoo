@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+/* 
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -100,4 +100,4 @@
   ::selection {
     @apply bg-primary text-white;
   }
-}
+} */

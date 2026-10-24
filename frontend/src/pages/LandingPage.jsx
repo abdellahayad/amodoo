@@ -1,23 +1,22 @@
-import Header from "../components/Header";
-import Hero from "../components/Hero";
-import HowItWorks from "../components/HowItWorks";
-// impelent all of this
-// import Features from "../components/Features";
-// import TravelGroups from "../components/TravelGroups";
-// import PlanTogether from "../components/PlanTogether";
-// import Chat from "../components/Chat";
-// import PopularTrips from "../components/PopularTrips";
-import CTA from "../components/CTA";
-import FAQ from "../components/FAQ";
-import Footer from "../components/Footer";
+import Header from "../components/landingpage/Header";
+import Hero from "../components/landingpage/Hero";
+import HowItWorks from "../components/landingpage/HowItWorks";
+import Features from "../components/landingpage/Features";
+// import TravelGroups from "../components/landingpage/TravelGroups";
+// import PlanTogether from "../components/landingpage/PlanTogether";
+// import Chat from "../components/landingpage/Chat";
+// import PopularTrips from "../components/landingpage/PopularTrips";
+import CTA from "../components/landingpage/CTA";
+import FAQ from "../components/landingpage/FAQ";
+import Footer from "../components/landingpage/Footer";
 
 function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#0d211c] font-sans">
+    <div className="min-h-screen bg-[#f6f4ee] text-[#0d211c]">
       <Header />
       <Hero />
       <HowItWorks />
-      {/* <Features /> */}
+      <Features />
       {/* <TravelGroups />
       <PlanTogether />
       <Chat />
