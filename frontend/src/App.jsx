@@ -12,6 +12,7 @@ import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import { useAuth } from './features/auth/AuthContext';
 import NotFoundPage from './features/auth/NotFoundPage';
 import Chat from './features/chat/Chat';
+import Alerts from './features/alert/alerts';
 import LandingPage from "./pages/LandingPage";
 
 
@@ -37,7 +38,8 @@ function App() {
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
           {/* <Route path='/' element={user ? <ProfilePage /> : <LoginPage/>} /> */}
           <Route path='*' element={<NotFoundPage />}/>
-          <Route path='/chats' element={<Chat />} />             
+          <Route path='/chats' element={<Chat />} />         
+          <Route path='/alerts' element={<Alerts />} />         
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
         </Routes>
         </ErrorBoundary>

@@ -3,14 +3,19 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Notifications extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'sender_id',
         'receiver_id',
-        'type', // in user, channel
-        'channel_id'
+        'action',
+        'message',
+        // 'type', // in user, channel
+        'channel_id',
+        'trip_id'
     ];
 
     public function sender_user() {
