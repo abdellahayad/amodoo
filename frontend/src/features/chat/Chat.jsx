@@ -1,23 +1,50 @@
-import Separator from '@/components/ui/Separator/Separator'
 import {useState, useEffect} from 'react'
 import axios from 'axios';
 import HalfOneView from './HalfOneView';
 import HalfTwoView from './HalfTwoView';
 import HalfOneViewUser from './HalfOneViewUser';
 
+import { useAuth } from '../auth/AuthContext';
+import { Navigate } from 'react-router-dom';
+
+function getCsrfToken() {
+  const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+async function prepareCsrf() {
+    await axios.get('/sanctum/csrf-cookie', {
+        withCredentials: true,
+    });
+
+    return getCsrfToken();
+}
+
 function Chat(){
-    const [channels, setChannels] = useState([]);
-    const [Freinds, setFreinds] = useState([]);
-    const [Messages, setMessages] = useState([]);
+    const [channels, setChannels] = useState(null);
+    const [Freinds, setFreinds] = useState(null);
+    const [Messages, setMessages] = useState(null);
     const [search, setSearch] = useState(null);
     const [chatType, setChatType] = useState('user');
     const [fetchChat, setFetchChat] = useState(false);
     const [target, setTarget] = useState();
+
+
+    
+    const { user } = useAuth();
+    if (!user)
+        return <Navigate to="/login" replace />;
+
     useEffect(() => {
         async function load() {
             try {
-                const { data } = await axios.get("http://localhost:8080/api/channels", {withCredentials: true});
+                const token = await prepareCsrf();
+                const { data } = await axios.get("/api/channels", {
+                    withCredentials: true,
+                    headers: { 'X-XSRF-TOKEN': token },
+                });
                 setChannels(data);
+                console.log("channel " + token);
                 console.log(data);
             } catch (err) {
                 console.log(err);
@@ -28,8 +55,13 @@ function Chat(){
     useEffect(() => {
         async function load() {
             try {
-                const { data } = await axios.get("http://localhost:8080/api/friends", {withCredentials: true});
+                const token = await prepareCsrf();
+                const { data } = await axios.get("/api/friends", {
+                    withCredentials: true,
+                    headers: { 'X-XSRF-TOKEN': token }
+                });
                 setFreinds(data);
+                console.log("user ",  + token);
                 console.log(data);
             } catch (err) {
                 console.log(err);
@@ -40,14 +72,19 @@ function Chat(){
     useEffect(() => {
         async function load() {
             try {
-                const { data } = await axios.get(`http://localhost:8080/api/messages/${chatType}/${target}`, {withCredentials: true});
+                const token = await prepareCsrf();
+                const { data } = await axios.get(`/api/messages/${chatType}/${target}`, {
+                    withCredentials: true,
+                    headers: { 'X-XSRF-TOKEN': token }
+                });
                 setMessages(data);
                 console.log(data);
             } catch (err) {
                 console.log(err);
             }
         }
-        load();
+        if (fetchChat)
+            load();
         setFetchChat(false);
     }, [fetchChat]);
 
@@ -81,13 +118,13 @@ function Chat(){
                     </p>
                 </div>
                 {
-                    chatType == "channel" && 
+                    chatType == "channel" && channels &&
                     channels
                     .filter((v) => !search || v.channel_name.toLowerCase().includes(search.toLowerCase()))
-                    .map((v) => <HalfOneView data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.id)}}/>)
+                    .map((v) => <HalfOneView data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.id);}}/>)
                 }
                 {
-                    chatType == "user" && 
+                    chatType == "user" && Freinds &&
                     Freinds
                     .filter((v) => !search || v.freind_name.toLowerCase().includes(search.toLowerCase()))
                     .map((v) => <HalfOneViewUser data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.freind_id)}}/>)
@@ -96,7 +133,10 @@ function Chat(){
 
 
             <div className="w-full h-full "> {/*overflow-y-auto*/}
-                <HalfTwoView data={Messages} chatType={chatType} target={target}/>
+                {
+                    Messages  && 
+                    <HalfTwoView data={Messages} chatType={chatType} target={target}/>
+                }
             </div>
         </div>
     )

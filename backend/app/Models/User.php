@@ -51,7 +51,7 @@ class User extends Authenticatable
     protected function avatarUrl(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->avatar
+            get: fn() => $this->avatar
                 ? (str_starts_with($this->avatar, 'http')
                     ? $this->avatar
                     : asset('storage/' . $this->avatar))
@@ -75,8 +75,9 @@ class User extends Authenticatable
         ];
     }
 
-    public function trips(): HasMany
-    {
-        return $this->hasMany(Trip::class, "owner_id");
-    }
+    // compent by yadib until we add trip
+    // public function trips(): HasMany
+    // {
+    //     return $this->hasMany(Trip::class, "owner_id");
+    // }
 }

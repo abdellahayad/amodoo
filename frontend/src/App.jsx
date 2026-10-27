@@ -1,9 +1,9 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import TripsPage from './features/trips/TripList';
+// import TripsPage from './features/trips/TripList';
+// import WorkSpace from './features/trips/WorkSpace';
 import DiscoverPage from './features/discover/Discover.jsx';
 import Sidebare from './components/Sidebare/Sidebare.jsx';
 import MobileNav from './components/MobileNav/MobileNav.jsx';
-import WorkSpace from './features/trips/WorkSpace';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
@@ -12,6 +12,9 @@ import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import { useAuth } from './features/auth/AuthContext';
 import NotFoundPage from './features/auth/NotFoundPage';
 import Chat from './features/chat/Chat';
+import Alerts from './features/alert/alerts';
+import LandingPage from "./pages/LandingPage";
+import TripPageNew from './features/trips/TripPageNew.jsx';
 
 
 function App() {
@@ -26,16 +29,18 @@ function App() {
       <div className="min-w-0 flex-1">
         <ErrorBoundary>
         <Routes>
-          <Route path="/trips" element={<TripsPage />} />
+          <Route path="/trips" element={<TripPageNew />} />
           <Route path="/discover" element={<DiscoverPage />} />
-          <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
+          {/* <Route path="/trips/:tripId/workspace" element={<WorkSpace />} /> */}
           <Route path='/login' element={< LoginPage/>}/>
+          <Route path='/' element={< LandingPage/>}/>
           <Route path='/register' element={< RegisterPage />}/>
           <Route path='/profile' element={< ProfilePage/>}/>
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
-          <Route path='/' element={user ? <ProfilePage /> : <LoginPage/>} />
+          {/* <Route path='/' element={user ? <ProfilePage /> : <LoginPage/>} /> */}
           <Route path='*' element={<NotFoundPage />}/>
-          <Route path='/chats' element={<Chat />} />             
+          <Route path='/chats' element={<Chat />} />         
+          <Route path='/alerts' element={<Alerts />} />         
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
         </Routes>
         </ErrorBoundary>
