@@ -26,7 +26,7 @@ class PasswordResetController extends Controller
             ]);
         }
         
-        if ($user->provider !== null) {
+        if (!$user->password) {
              return response()->json([
                  'message' => 'This account uses Google login. You cannot reset the password here.'
              ], 422);

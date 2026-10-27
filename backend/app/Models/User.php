@@ -38,7 +38,15 @@ class User extends Authenticatable
         'two_factor_recovery_codes',
     ];
 
-    protected $appends = ['avatar_url'];
+    
+    protected $appends = ['avatar_url', 'has_password'];
+
+    protected function hasPassword() : Attribute
+    {
+        return Attribute::make(
+            get:fn () => ! is_null($this->password),
+        );
+    }
 
     protected function avatarUrl(): Attribute
     {

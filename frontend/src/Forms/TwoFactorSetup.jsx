@@ -99,9 +99,9 @@ export default function TwoFactorSetup({ onSuccess }) {
         return (
             <div className='space-y-4 text-center py-2 '>
 
-                <div className='text-primary w-12 h-12 flex items-center justify-center mx-auto bg-primary/10 rounded-full' >
+                {/* <div className='text-primary w-12 h-12 flex items-center justify-center mx-auto bg-primary/10 rounded-full' >
                     <ShieldCheck className='w-6 h-6' />
-                </div>
+                </div> */}
 
                 <div>
                     <h3 className='text-lg font-bold text-card-foreground '>Two-Factor Authentication Active</h3>
@@ -184,9 +184,9 @@ export default function TwoFactorSetup({ onSuccess }) {
     return (
         <div className='space-y-4 text-center py-2'>
 
-            <div className='flex items-center justify-center w-12 h-12 text-primary bg-primary/10 rounded-full mx-auto'>
+            {/* <div className='flex items-center justify-center w-12 h-12 text-primary bg-primary/10 rounded-full mx-auto'>
                 <ShieldAlert className='w-6 h-6' />
-            </div>
+            </div> */}
 
             <div className='min-h-5 my-1 text-center'>
                 <h3 className='text-lg font-bold text-card-foreground'>Two-Factor Authentication</h3>
@@ -202,6 +202,7 @@ export default function TwoFactorSetup({ onSuccess }) {
                 onClick={handleStartSetup}
                 className='w-full bg-primary px-3 py-2.5 rounded-lg hover:bg-primary/80 transition font-semibold text-xs gap-2 text-primary-foregound text-white'
             >Enable 2FA</button>
+
         </div>
     );
 }

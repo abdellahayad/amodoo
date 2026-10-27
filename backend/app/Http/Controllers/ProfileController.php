@@ -61,14 +61,14 @@ class ProfileController extends Controller
                 'avatar_url' => $user->avatar_url,
                 'created_at' => $user->created_at,
             ]
-        ]);
+        ]); 
     }
 
     public function changePassword(Request $request)
     {
         $user = $request->user();
 
-        if ($user->provider) {
+        if (!$user->password) {
             return response()->json([
                 'message' => 'Password changes are not available for accounts signed in with '.$user->provider.'.',
             ], 403);

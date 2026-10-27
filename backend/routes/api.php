@@ -26,7 +26,6 @@ Route::put('/admin/roles/{role}/permissions', [RoleController::class, 'updatePer
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-Route::post('/token', [AuthController::class, 'token']);
 Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify']);
 
 Route::get('/ping', function () {
@@ -41,6 +40,7 @@ Route::get('/ping', function () {
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('admin/users', UserController::class);
+
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
 
