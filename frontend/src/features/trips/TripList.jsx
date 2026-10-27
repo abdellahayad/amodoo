@@ -51,7 +51,7 @@ export default function TripList() {
         setJoin(membersResponse);
       })
       .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+      .finally(() => (false));
   }, []);
 
   const handleChange = (e) => {

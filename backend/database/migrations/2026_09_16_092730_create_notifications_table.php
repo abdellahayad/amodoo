@@ -15,8 +15,11 @@ return new class extends Migration
             $table->id();
             $table->foreignId('sender_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('receiver_id')->constrained('users')->onDelete('cascade');
-            $table->string('type');
-            $table->foreignId('channel_id')->constrained('channels')->onDelete('cascade');
+            $table->string('action');
+            $table->string('message');
+            // $table->string('type');
+            $table->foreignId('channel_id')->nullable()->constrained('channels')->nullOnDelete();
+            $table->foreignId("trip_id")->nullable()->constrained("trips")->nullOnDelete();
             $table->timestamps();
         });
     }

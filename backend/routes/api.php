@@ -67,7 +67,7 @@ Route::middleware('auth:sanctum')->group(function() {
     // ****************** Notifications
     Route::get('/notifications', [NotificationsController::class, 'index'])->middleware('auth');
     Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
-    Route::delete('/notifications', [NotificationsController::class, 'destroy'])->middleware('auth');
+    Route::delete('/notifications/{id}', [NotificationsController::class, 'destroy'])->middleware('auth');
 
     // ****************** Trips    
     Route::get('/trips/stats',    [TripController::class, 'stats']);
