@@ -1,4 +1,3 @@
-import { Separator } from "@/components/ui/separator";
 import { useState } from "react";
 
 function HalfOneView(props){

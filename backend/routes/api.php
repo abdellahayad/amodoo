@@ -15,21 +15,23 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\testApi;
 
+Route::apiResource('testApi', testApi::class);
 Route::get('/admin/roles', [RoleController::class, 'index']);
 Route::get('/admin/roles/{role}', [RoleController::class, 'show']);
 Route::put('/admin/roles/{role}/permissions', [RoleController::class, 'updatePermissions']);
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-Route::post('/token', [AuthController::class, 'token']);
+
 Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify']);
 
 Route::get('/ping', function () {
     return response()->json(['message' => 'Laravel is connected!']);
 });
 
-Route::middleware('auth:sanctum')->group(function() {
+Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('admin/users', UserController::class);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
@@ -47,23 +49,23 @@ Route::middleware('auth:sanctum')->group(function() {
     // ****************** Messages
     Route::get('/messages/{type}/{id}', [MessagesController::class, 'index']);
     Route::post('/message', [MessagesController::class, 'store']);
-    
-    
+
+
     // ****************** channels
     Route::get('/channels', [ChannelsController::class, 'index']);
     Route::post('/channels', [ChannelsController::class, 'store']);
-    Route::delete('/channels/{id}', [ChannelsController::class, 'destroy']);       
-    
+    Route::delete('/channels/{id}', [ChannelsController::class, 'destroy']);
+
     // ****************** channels
     Route::get('/members/{channel_id}', [ChannelMembersController::class, 'index']);
     Route::post('/members', [ChannelMembersController::class, 'store']);
     Route::delete('/members/{id}', [ChannelMembersController::class, 'destroy']);
-    
+
     // ****************** freinds
     Route::get('/friends', [freindsController::class, 'index']);
     Route::post('/friends', [freindsController::class, 'store']);
     Route::delete('/friends/{id}', [freindsController::class, 'destroy']);
-    
+
     // ****************** Notifications
     Route::get('/notifications', [NotificationsController::class, 'index'])->middleware('auth');
     Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
@@ -84,7 +86,7 @@ Route::middleware('auth:sanctum')->group(function() {
 Route::get('/users/{user}', [ProfileController::class, 'publicProfile']);
 
 Route::middleware('throttle:5,1')->group(function () {
-    Route::post('/forgot-password', [PasswordResetController::class, 'sendCode']);
+    Route::post('/forgot-paضssword', [PasswordResetController::class, 'sendCode']);
     Route::post('/verify-reset-code', [PasswordResetController::class, 'verifyCode']);
     Route::post('/reset-password', [PasswordResetController::class, 'resetPassword']);
 });

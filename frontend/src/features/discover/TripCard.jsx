@@ -1,4 +1,5 @@
 import TripCardUser from "./TripCardUser";
+import TripButtons from "./TripButtons";
 import { Heart, Share2 } from "lucide-react";
 
 export default function TripCard({ Trip }) {
@@ -11,7 +12,7 @@ export default function TripCard({ Trip }) {
     <div className="w-full max-w-[27rem] box-border overflow-auto">
       <div className="w-full relative">
         <img
-          src={Trip.img}
+          src={Trip.cover}
           className="object-cover aspect-8/6 rounded-t-lg w-full"
         ></img>
         <div className="absolute top-[1rem] right-[1rem]">
@@ -23,15 +24,19 @@ export default function TripCard({ Trip }) {
           </span>
         </div>
       </div>
-      <div className="rounded-b-lg  bg-[#5d7470] p-[1rem] flex flex-col gap-[0.4rem]">
-        <p className="text-white text-lg">{Trip.name}</p>
-        <TripCardUser profileImage={Trip.profile}></TripCardUser>
-        <p className="text-white w-full  md:h-15 overflow-auto">
+      <div className="rounded-b-lg  bg-white p-[1rem] flex flex-col gap-[0.4rem]">
+        <p className="md:h-[2rem] text-ellipssis overflow-hidden  w-full text-elipsis text-lg">
+          {Trip.title}
+        </p>
+        <TripCardUser
+          mode={Trip.visibility}
+          userName={Trip.userName}
+          profileImage={Trip.avatar}
+        ></TripCardUser>
+        <p className=" w-full  md:h-15 overflow-auto">
           {Trip.description === undefined ? "no description" : Trip.description}
         </p>
-        <button className="text-white bg-[var(--primary)] p-2 rounded-lg">
-          join the trip
-        </button>
+        <TripButtons tripId={Trip.id} />
       </div>
     </div>
   );

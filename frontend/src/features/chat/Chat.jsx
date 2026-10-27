@@ -1,4 +1,3 @@
-import {Separator} from '@/components/ui/separator'
 import {useState, useEffect} from 'react'
 import axios from 'axios';
 import HalfOneView from './HalfOneView';
