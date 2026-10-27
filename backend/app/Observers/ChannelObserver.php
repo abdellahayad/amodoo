@@ -20,7 +20,8 @@ class ChannelObserver
             'action' => 'created',
             'message' => 'Your are create successfully the new Channel : ' . $channels->channel_name,
             'channel_id' => $channels->id,
-            'trip_id' => $channels->trip_id,
+            // compent by yadib until we add trip
+            // 'trip_id' => $channels->trip_id,
         ]);
         // $members = ChannelMembers::where('channel_id', $channels->id)->get();
         // foreach ($members as $member){
@@ -54,14 +55,16 @@ class ChannelObserver
                 'action' => 'deleted',
                 'message' => 'The channel has been deleted: ' . $channels->channel_name,
                 'channel_id' => null,
-                'trip_id' => null,
+                // compent by yadib until we add trip
+                // 'trip_id' => null,
                 // 'trip_id' => $channels->trip_id,
             ]);
         }
         $this->memberIds = [];
     }
 
-    public function deleting(Channels $channels){
+    public function deleting(Channels $channels)
+    {
         $members = ChannelMembers::where('channel_id', $channels->id)->get();
         foreach ($members as $member) {
             $this->memberIds[] = $member;

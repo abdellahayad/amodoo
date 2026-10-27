@@ -20,7 +20,8 @@ class ChannelMembersObserver
             'action' => 'created',
             'message' => 'Your are Added successfully to a new Channel : ' . $channel->channel_name,
             'channel_id' => $channel->id,
-            'trip_id' => $channel->trip_id,
+            // compent by yadib until we add trip
+            // 'trip_id' => $channel->trip_id,
         ]);
     }
 

@@ -20,7 +20,8 @@ class FreindsObserver
             'action' => 'created',
             'message' => 'You have new freind ' . $userName,
             'channel_id' => null,
-            'trip_id' => null,
+            // compent by yadib until we add trip
+            // 'trip_id' => null,
         ]);
 
         $userName = User::findOrFail($freinds->user_id)->name;
@@ -30,7 +31,8 @@ class FreindsObserver
             'action' => 'created',
             'message' => 'You have new freind ' . $userName,
             'channel_id' => null,
-            'trip_id' => null,
+            // compent by yadib until we add trip
+            // 'trip_id' => null,
         ]);
     }
 
@@ -54,7 +56,8 @@ class FreindsObserver
             'action' => 'deleted',
             'message' => 'The user ' . $userName . ' deleted successfully from your freind list',
             'channel_id' => null,
-            'trip_id' => null,
+            // compent by yadib until we add trip
+            // 'trip_id' => null,
         ]);
 
         $userName = User::findOrFail($freinds->user_id)->name;
@@ -64,7 +67,8 @@ class FreindsObserver
             'action' => 'deleted',
             'message' => 'The user ' . $userName . ' deleted successfully from your freind list',
             'channel_id' => null,
-            'trip_id' => null,
+            // compent by yadib until we add trip
+            // 'trip_id' => null,
         ]);
     }
 

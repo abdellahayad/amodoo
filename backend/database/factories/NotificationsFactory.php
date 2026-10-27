@@ -20,7 +20,9 @@ class NotificationsFactory extends Factory
             ]),
             'message' => fake()->sentence(),
             'channel_id' => Channels::query()->inRandomOrder()->value('id'),
-            'trip_id' => null,
+            // compent by yadib until we add trip
+
+            // 'trip_id' => null,
         ];
     }
 }

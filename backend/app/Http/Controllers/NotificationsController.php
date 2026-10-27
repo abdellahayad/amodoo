@@ -8,13 +8,15 @@ use Illuminate\Http\Request;
 
 class NotificationsController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         $current_user_id = auth()->id();
         $notifications = Notifications::where('receiver_id', $current_user_id)->get();
         return response()->json($notifications, 200);
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         $current_user_id = auth()->id();
         $validated = $request->validate([
             'receiver_id' => 'required|exists:users,id',
@@ -22,7 +24,8 @@ class NotificationsController extends Controller
             'message' => 'required|string',
             // 'type' => 'required|in:user,channel',
             'channel_id' => 'nullable|exists:channels,id',
-            'trip_id' => 'nullable|exists:trips,id'
+            // compent by yadib until we add trip
+            // 'trip_id' => 'nullable|exists:trips,id'
         ]);
 
         // if ($validated['channel_id']) {
@@ -42,7 +45,8 @@ class NotificationsController extends Controller
         return response()->json($notification, 201);
     }
 
-    public function destroy($id){
+    public function destroy($id)
+    {
         $current_user_id = auth()->id();
         $notification = Notifications::findOrFail($id);
         if ($notification->__get('receiver_id') !== $current_user_id) {

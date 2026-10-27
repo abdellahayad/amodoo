@@ -13,22 +13,17 @@ export default function Hero() {
       "
     >
       <div className="mx-auto max-w-[1180px] px-8">
-
         <div className="flex flex-wrap items-start gap-10 pt-[70px]">
           <div className="min-w-[280px] flex-1">
-
             <h1 className="font-serif text-[44px] font-semibold leading-[1.1]">
               Find your next
               <br />
-              adventure.{" "}
-              <span className="text-[#2fd6a7]">
-                Together.
-              </span>
+              adventure. <span className="text-[#2fd6a7]">Together.</span>
             </h1>
 
             <p className="mb-[26px] mt-4 max-w-[420px] text-[15px] text-[#dfe6e2]">
-              Discover trips, join travel groups, and explore the world
-              with people heading the same way.
+              Discover trips, join travel groups, and explore the world with
+              people heading the same way.
             </p>
 
             <div className="flex gap-3">
@@ -40,7 +35,6 @@ export default function Hero() {
                 Create a Trip
               </button>
             </div>
-
           </div>
         </div>
 
@@ -49,8 +43,8 @@ export default function Hero() {
             searchbar
         </div> */}
 
-        <Stats />
-
+        {/* remove state untile add the trip in the backend */}
+        {/* <Stats /> */}
       </div>
     </section>
   );
