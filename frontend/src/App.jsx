@@ -14,6 +14,7 @@ import NotFoundPage from './features/auth/NotFoundPage';
 import Chat from './features/chat/Chat';
 import Alerts from './features/alert/alerts';
 import LandingPage from "./pages/LandingPage";
+import TripPageNew from './features/trips/TripPageNew.jsx';
 
 
 function App() {
@@ -28,7 +29,7 @@ function App() {
       <div className="min-w-0 flex-1">
         <ErrorBoundary>
         <Routes>
-          {/* <Route path="/trips" element={<TripsPage />} /> */}
+          <Route path="/trips" element={<TripPageNew />} />
           <Route path="/discover" element={<DiscoverPage />} />
           {/* <Route path="/trips/:tripId/workspace" element={<WorkSpace />} /> */}
           <Route path='/login' element={< LoginPage/>}/>
