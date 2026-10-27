@@ -8,6 +8,7 @@ import Input from "@/components/ui/Input/Input";
 import Label from "@/components/ui/Label/Label";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup } from "@/components/ui/Field/Field";
+
 import {
   createTrip,
   deleteTrip,
@@ -16,6 +17,8 @@ import {
   getTripStats,
   updateTrip,
 } from "@/api/Trips";
+
+
 import {
   Dialog,
   DialogClose,
@@ -26,6 +29,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+
+
+
 import TripsHeader from "@/components/TripsHeader/TripsHeader";
 import TripFilters from "@/components/TripFilters/TripFilters";
 
@@ -261,6 +267,7 @@ export default function TripList() {
           ))
         )}
       </div>
+      
     </main>
   );
 }

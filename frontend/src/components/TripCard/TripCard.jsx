@@ -3,6 +3,7 @@ import Badge from "@/components/ui/Badge/Badge";
 import { Button } from "@/components/ui/button";
 import { EarthLock, Earth } from "lucide-react";
 import { formatDate, startsLabel } from "@/lib/dates";
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+
 import "./TripCard.css";
 
 export default function TripCard({
