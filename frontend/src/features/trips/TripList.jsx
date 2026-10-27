@@ -3,11 +3,11 @@ import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { MapPinCheck } from "lucide-react";
 
-import TripCard from "@/components/TripCard";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import TripCard from "@/components/TripCard/TripCard";
+import Input from "@/components/ui/Input/Input";
+import Label from "@/components/ui/Label/Label";
 import { Button } from "@/components/ui/button";
-import { Field, FieldGroup } from "@/components/ui/field";
+import { Field, FieldGroup } from "@/components/ui/Field/Field";
 import {
   createTrip,
   deleteTrip,
@@ -26,8 +26,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import TripsHeader from "@/components/TripsHeader";
-import TripFilters from "@/components/TripFilters";
+import TripsHeader from "@/components/TripsHeader/TripsHeader";
+import TripFilters from "@/components/TripFilters/TripFilters";
 
 export default function TripList() {
   const [formValues, setFormValues] = useState({});

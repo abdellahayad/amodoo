@@ -19,7 +19,7 @@ class TripController extends Controller
     public function show(Trip $trip)
     {
         Gate::authorize('view', $trip);
-        return response()->json(['data' => $trip->load('owner')]);
+        return response()->json(['data' => $trip]);
     }
 
     public function store(Request $request)
@@ -31,13 +31,13 @@ class TripController extends Controller
             'visibility' => 'required|in:public,private',
             'stat' => 'nullable|in:all,planning,confirmed,past',
             'cover' => 'required|mimes:jpeg,png,jpg,gif|max:2048',
-            'day_number' => 'required|integer',
+            'day_number' => 'required|integer|min:1|max:15',
             'start_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'end_date' => ['required', 'date_format:Y-m-d', 'after:start_date'],
         ]);
 
         if ($request->hasFile('cover')) {
-            $validated['cover'] = $request->file('cover')->store('photos', 'public'); //$file->hashName();
+            $validated['cover'] = $request->file('cover')->store('trips', 'public'); //call $file->hashName();
         }
 
         $trip = $request->user()->trips()->create($validated);

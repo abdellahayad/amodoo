@@ -1,0 +1,9 @@
+this error in state change colore of it to red
+```Statistics are temporarily unavailable.```
+------------------------------------------------
+impelent all of this
+import Features from "../components/Features";
+import TravelGroups from "../components/TravelGroups";
+import PlanTogether from "../components/PlanTogether";
+import Chat from "../components/Chat";
+import PopularTrips from "../components/PopularTrips";
