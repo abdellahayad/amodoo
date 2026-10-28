@@ -18,7 +18,6 @@ class UserController extends Controller
         $validated = $request->validate([
             'search' => 'sometimes|string|max:100',
             'role' => 'sometimes|string|max:100',
-            'per_page' => 'sometimes|integer|min:1|max:100',
         ]);
 
         $query = User::with('roles');
@@ -40,15 +39,12 @@ class UserController extends Controller
             });
         }
 
-        $perPage = 15;
+        $users = $query->latest()->get();
 
-        if (isset($validated['per_page'])) {
-            $perPage = $validated['per_page'];
-        }
-
-        $users = $query->latest()->paginate($perPage);
-
-        return response()->json($users);
+        return response()->json([
+            'data' => $users,
+            'total' => $users->count(),
+        ]);
     }
 
     public function show(User $user)
@@ -117,14 +113,47 @@ class UserController extends Controller
     }
 
 
-    public function destroy(User $user)
-    {
-        $this->authorize('delete', $user);
 
-        $user->delete();
+    public function ban(Request $request, User $user)
+    {
+        $this->authorize('ban', $user);
+
+        $validated = $request->validate([
+            'duration' => [
+                'required',
+                'in:unban,none,1_hour,24_hours,7_days,30_days,permanent',
+            ],
+        ]);
+
+        $duration = $validated['duration'];
+
+        if (in_array($duration, ['unban', 'none'], true)) {
+            $user->banned_at = null;
+            $user->banned_until = null;
+            $user->save();
+
+            return response()->json([
+                'message' => 'User unbanned successfully.',
+                'user' => $user,
+            ]);
+        }
+
+        $bannedUntil = match ($duration) {
+            '1_hour' => now()->addHour(),
+            '24_hours' => now()->addDay(),
+            '7_days' => now()->addDays(7),
+            '30_days' => now()->addDays(30),
+            'permanent' => null,
+        };
+
+        $user->banned_at = now();
+        $user->banned_until = $bannedUntil;
+        $user->save();
 
         return response()->json([
-            'message' => 'User deleted successfully',
+            'message' => 'User banned successfully.',
+            'user' => $user,
         ]);
     }
+
 }

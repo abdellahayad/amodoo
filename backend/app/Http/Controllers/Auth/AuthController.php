@@ -81,9 +81,20 @@ class AuthController extends Controller
 
     public function me(Request $request)
     {
+        $user = $request->user();
+
         return response()->json([
-            'user' => $request->user(),
-            
+            'user' => $this->formatUser($user),
         ]);
+    }
+
+    private function formatUser(User $user)
+    {
+        return array_merge(
+            $user->toArray(),
+            [
+                'roles' => $user->getRoleNames(),
+            ]
+        );
     }
 }

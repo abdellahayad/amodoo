@@ -13,15 +13,9 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PasswordResetController;
-use App\Models\Trip;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\RoleController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminTripController;
-
-// Route::get('/admin/roles', [RoleController::class, 'index']);
-// Route::get('/admin/roles/{role}', [RoleController::class, 'show']);
-// Route::put('/admin/roles/{role}/permissions', [RoleController::class, 'updatePermissions']);
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -37,12 +31,18 @@ Route::get('/ping', function () {
     Route::apiResource('trips', TripController::class);
 
 Route::middleware('auth:sanctum')->group(function() {
+
     Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
-    Route::get('/admin/trips', [AdminTripController::class, 'index']);
-    Route::get('/admin/trips/{trip}', [AdminTripController::class, 'show']);
-    Route::put('/admin/trips/{trip}', [AdminTripController::class, 'update']);
-    Route::delete('/admin/trips/{trip}', [AdminTripController::class, 'destroy']);
+    
     Route::apiResource('admin/users', UserController::class);
+    Route::post('/admin/users/{user}/ban', [UserController::class, 'ban']);
+
+    Route::get('/admin/trips/{trip}/members', [AdminTripController::class,'members']);
+    Route::delete('/admin/trips/{trip}/members/{membership}', [AdminTripController::class,'removeMember']);
+    
+    Route::get('/admin/trips', [AdminTripController::class, 'index']);
+    Route::delete('/admin/trips/{trip}', [AdminTripController::class, 'destroy']);
+    
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
 

@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             TripMemberSeeder::class,
             ItineraryItemsSeeder::class,
             RolesAndPermissionsSeeder::class,
+            AdminUserSeeder::class,
         ]);
 
         // User::factory()->create([
