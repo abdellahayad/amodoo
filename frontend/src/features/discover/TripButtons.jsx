@@ -4,12 +4,12 @@ export default function TripButtons({ tripId, alreadyJoined = false }) {
   const [joined, setJoined] = useState(alreadyJoined);
   const [clicked, setClicked] = useState(false);
   function joinTrip(e) {
-    if (joined)
-        setClicked(true);
+    if (joined) setClicked(true);
     setJoined(true);
-    let endPoint = `/trip/join/${tripId}`;
-    let a = e.currentTarget.getAttribute("trip-id");
-    console.log(a);
+    if (joined == true) return;
+    let id = e.currentTarget.getAttribute("trip-id");
+    // console.log("tripid: ", tripId); // check in future is this solution better 
+    let endPoint = `/trip/join/${id}`; 
   }
   let content = "Join the trip";
   let classValue = `text-white font-bold bg-primary p-2 rounded-lg`;
@@ -18,7 +18,8 @@ export default function TripButtons({ tripId, alreadyJoined = false }) {
     content = "Go To The Trip";
   }
 
-  if (clicked == true && joined == true) return <Navigate to={`/trips/${tripId}/workspace`} replace></Navigate>;
+  if (clicked == true && joined == true)
+    return <Navigate to={`/trips/${tripId}/workspace`} replace></Navigate>;
   return (
     <button trip-id={tripId} onClick={joinTrip} className={classValue}>
       {content}

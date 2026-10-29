@@ -1,17 +1,18 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import TripsPage from './features/trips/TripList';
 import DiscoverPage from './features/discover/Discover.jsx';
-import Sidebare from './components/Sidebare';
-import MobileNav from './components/MobileNav';
+import Sidebare from './components/Sidebare/Sidebare.jsx';
+import MobileNav from './components/MobileNav/MobileNav.jsx';
 import WorkSpace from './features/trips/WorkSpace';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
-import ErrorBoundary from './components/ErrorBoundary.jsx';
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import { useAuth } from './features/auth/AuthContext';
 import NotFoundPage from './features/auth/NotFoundPage';
 import Chat from './features/chat/Chat';
+import LandingPage from "./pages/LandingPage";
 
 
 function App() {
@@ -30,10 +31,11 @@ function App() {
           <Route path="/discover" element={<DiscoverPage />} />
           <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
           <Route path='/login' element={< LoginPage/>}/>
+          <Route path='/' element={< LandingPage/>}/>
           <Route path='/register' element={< RegisterPage />}/>
           <Route path='/profile' element={< ProfilePage/>}/>
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
-          <Route path='/' element={user ? <ProfilePage /> : <LoginPage/>} />
+          {/* <Route path='/' element={user ? <ProfilePage /> : <LoginPage/>} /> */}
           <Route path='*' element={<NotFoundPage />}/>
           <Route path='/chats' element={<Chat />} />             
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />

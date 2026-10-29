@@ -13,25 +13,35 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PasswordResetController;
+use App\Models\Trip;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\testApi;
+use App\Http\Controllers\Api\LandingStatsController;
+use App\Http\Controllers\InvitationSystem\TripInvitaion;
 
-Route::apiResource('testApi', testApi::class);
+Route::get('/landing-stats', [LandingStatsController::class, 'index']);
 Route::get('/admin/roles', [RoleController::class, 'index']);
 Route::get('/admin/roles/{role}', [RoleController::class, 'show']);
 Route::put('/admin/roles/{role}/permissions', [RoleController::class, 'updatePermissions']);
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::apiResource('/trip/invite', TripInvitaion::class);
 
 Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify']);
 
 Route::get('/ping', function () {
     return response()->json(['message' => 'Laravel is connected!']);
 });
+// ****************** Trips    
+Route::get('/trips/stats',    [TripController::class, 'stats']);
+Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
+Route::apiResource('trips', TripController::class);
+
 
 Route::middleware('auth:sanctum')->group(function () {
+
     Route::apiResource('admin/users', UserController::class);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
@@ -71,22 +81,22 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
     Route::delete('/notifications', [NotificationsController::class, 'destroy'])->middleware('auth');
 
-    // ****************** Trips    
-    Route::get('/trips/stats',    [TripController::class, 'stats']);
-    Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
-    Route::apiResource('trips', TripController::class);
+
 
     // ****************** Trip Itinirary
     Route::apiResource('trips.itinerary', ItineraryItemController::class)->except(['show']);
 
     // ****************** Trip Members
     Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
+
+    // yadib api's
+    Route::apiResource('testApi', testApi::class);
 });
 
 Route::get('/users/{user}', [ProfileController::class, 'publicProfile']);
 
 Route::middleware('throttle:5,1')->group(function () {
-    Route::post('/forgot-paضssword', [PasswordResetController::class, 'sendCode']);
+    Route::post('/forgot-password', [PasswordResetController::class, 'sendCode']);
     Route::post('/verify-reset-code', [PasswordResetController::class, 'verifyCode']);
     Route::post('/reset-password', [PasswordResetController::class, 'resetPassword']);
 });

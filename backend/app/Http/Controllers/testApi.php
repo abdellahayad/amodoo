@@ -14,7 +14,7 @@ class TripInfo
     public string $description;
     public string $visibility;
     // public bool $isLiked;
-    public bool $destination;
+    public string $destination;
     public string $link;
     public int $owner_id;
     public int $id;

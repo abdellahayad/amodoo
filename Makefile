@@ -13,6 +13,7 @@ setup: build up
 	$(DC) exec backend chmod -R 775 storage bootstrap/cache
 	$(MAKE) artisan cmd="storage:link --force"
 	$(MAKE) artisan cmd="migrate --force --seed"
+
 down:
 	$(DC) down
 

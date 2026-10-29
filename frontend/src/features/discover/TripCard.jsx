@@ -24,7 +24,7 @@ export default function TripCard({ Trip }) {
           </span>
         </div>
       </div>
-      <div className="rounded-b-lg  bg-white p-[1rem] flex flex-col gap-[0.4rem]">
+      <div className="rounded-b-lg  bg-white p-[1rem] flex flex-col gap-2">
         <p className="md:h-[2rem] text-ellipssis overflow-hidden  w-full text-elipsis text-lg">
           {Trip.title}
         </p>
@@ -33,18 +33,12 @@ export default function TripCard({ Trip }) {
           userName={Trip.userName}
           profileImage={Trip.avatar}
         ></TripCardUser>
+        
         <p className=" w-full  md:h-15 overflow-auto">
-          {Trip.description === undefined ? "no description" : Trip.description}
+          <b>Going To</b> {Trip.destination}
         </p>
         <TripButtons tripId={Trip.id} />
       </div>
     </div>
   );
 }
-
-// charge wordpress
-// nginx , apache,
-// php-fpm excute php
-// db
-// wordpress.domain.com
-//
