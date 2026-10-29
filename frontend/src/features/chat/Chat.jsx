@@ -28,6 +28,7 @@ function Chat(){
     const [chatType, setChatType] = useState('user');
     const [fetchChat, setFetchChat] = useState(false);
     const [target, setTarget] = useState();
+    const [responsive, setResponsive] = useState("list"); // list chat
 
 
     
@@ -90,53 +91,62 @@ function Chat(){
 
     return (
         <div className="max-h-svh max-w-svw  flex h-svh" >
-            <div className="w-1/3  flex flex-col overflow-y-auto bg-card">
+            <div className={`flex-col overflow-y-auto bg-card shadow-md border-r w-full sm:w-1/3
+    ${responsive === 'list' ? 'block' : 'hidden'}`}>
                 <div className="p-3">
                     <input
                         type="text"
                         placeholder="Search ..."
-                        className="w-full rounded-sm bg-card border border-border
+                        className="w-full shadow-md rounded-sm bg-card border border-border 
                         px-4 py-2 text-sm text-foreground
-                        outline-none focus:border-primary focus:border-2 transition"
+                        outline-none focus:border-primary focus:border transition"
                         onChange={(e) => setSearch(e.target.value)}
                     />
                 </div>
-                <div className='flex justify-center items-center w-full border-y-1 '> {/*shrink-0*/}
-                    <p 
-                    className={`transition-colors duration-500 min-w-1/2  text-muted-foreground h-8 flex justify-center items-center hover:text-foreground ${
-                        chatType == 'user' ? "!text-primary-foreground bg-primary rounded-r-sm" : null
+                <div className='flex justify-center items-center max-w-full m-2 shadow-md bg-gray-300/30 rounded-md'>
+                    <button
+                    className={`transition min-w-1/2 rounded-md  text-muted-foreground h-8 flex justify-center items-center hover:text-foreground ${
+                        chatType == 'user' ? "shadow-md  bg-primary text-card" : "bg-card/20"
                     }`}
                     onClick={() => setChatType('user')}>
                         User Chat
-                    </p>
-                    <p 
-                    className={`transition-colors duration-500 min-w-1/2 text-muted-foreground h-8 flex justify-center items-center hover:text-foreground ${
-                        chatType == 'channel' ? " !text-primary-foreground bg-primary rounded-l-sm" : null
+                    </button>
+                    <button 
+                    className={`transition  min-w-1/2 rounded-md text-muted-foreground h-8 flex justify-center items-center hover:text-foreground ${
+                        chatType == 'channel' ? "shadow-md  bg-primary text-card" : "bg-card/20"
                     }`}
                     onClick={() => setChatType('channel')}>
                         Channel Chat
-                    </p>
+                    </button>
                 </div>
                 {
                     chatType == "channel" && channels &&
                     channels
                     .filter((v) => !search || v.channel_name.toLowerCase().includes(search.toLowerCase()))
-                    .map((v) => <HalfOneView data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.id);}}/>)
+                    .map((v) => <HalfOneView data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.id); setResponsive("chat")}}/>)
                 }
                 {
                     chatType == "user" && Freinds &&
                     Freinds
                     .filter((v) => !search || v.freind_name.toLowerCase().includes(search.toLowerCase()))
-                    .map((v) => <HalfOneViewUser data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.freind_id)}}/>)
+                    .map((v) => <HalfOneViewUser data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.freind_id); setResponsive("chat")}}/>)
                 }
+                {/* <button  onClick={() => {setResponsive("chat")}}>click</button> */}
             </div>
 
 
-            <div className="w-full h-full "> {/*overflow-y-auto*/}
+            <div className={`relative w-full h-full
+                ${responsive === 'chat' ? 'block' : 'hidden'} sm:block`}
+            >
+                <img src="../../../public/images/menu1.png" className='absolute top-2 right-2 w-9 h-9 p-1 shadow-md  bg-primary/70 rounded-md' alt="menu" 
+                    onClick={() => {responsive == 'chat'? setResponsive("list") : setResponsive('chat')}}
+                />
                 {
                     Messages  && 
                     <HalfTwoView data={Messages} chatType={chatType} target={target}/>
                 }
+
+                    <HalfTwoView data={Messages} chatType={chatType} target={target}/> 
             </div>
         </div>
     )

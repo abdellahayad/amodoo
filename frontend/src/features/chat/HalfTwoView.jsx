@@ -19,8 +19,8 @@ function HalfTwoView(props){
     }, [props.data]);
     return (
         <div className="flex flex-col h-full">
-            <div className="flex-none border-b border-border p-4 bg-card">Message</div>
-            <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2">
+            <div className="flex-none border-b border-border p-4 bg-card shadow-md">Message</div>
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2 "> {/*bg-[url('../../../public/images/chat.jpeg')]  bg-cover bg-center opacity-50*/}
                 {data.map((v) => (
                     <div
                     key={v.id}
@@ -59,7 +59,7 @@ function HalfTwoView(props){
                             console.log(err);
                         }
                     }}
-                    className="flex items-center gap-3 rounded-xl border border-border bg-card p-2"
+                    className="flex items-center gap-3 shadow-xl rounded-xl border border-border bg-card p-2"
                 >
                     <input
                         type="text"
@@ -73,7 +73,7 @@ function HalfTwoView(props){
 
                     <button
                         type="submit"
-                        className="shrink-0 rounded-lg bg-primary px-5 py-2
+                        className="shrink-0 rounded-lg shadow-md bg-primary px-5 py-2
                         text-sm font-medium text-primary-foreground
                         transition-colors hover:bg-primary/80
                         active:scale-95"
