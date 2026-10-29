@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Trip;
@@ -30,10 +30,10 @@ class TripController extends Controller
             'crew' => 'required|integer|min:2|max:6',
             'visibility' => 'required|in:public,private',
             'stat' => 'nullable|in:all,planning,confirmed,past',
-            'cover' => 'required|mimes:jpeg,png,jpg,gif|max:2048',
+            'cover' => 'required|mimes:jpeg,png,jpg|max:2048',
             'day_number' => 'required|integer|min:1|max:15',
             'start_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
-            'end_date' => ['required', 'date_format:Y-m-d', 'after:start_date'],
+            'end_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:start_date'],
         ]);
 
         if ($request->hasFile('cover')) {

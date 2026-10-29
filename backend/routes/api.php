@@ -1,7 +1,7 @@
 <?php
 // compent by yadib until we add trip
 // use App\Http\Controllers\Api\ItineraryItemController;
-// use App\Http\Controllers\Api\TripController;
+use App\Http\Controllers\TripController;
 // use App\Http\Controllers\Api\TripMemberController;
 // use App\Models\Trip;
 use App\Http\Controllers\ChannelMembersController;

@@ -11,11 +11,11 @@ function TripPageNew(){
     useEffect(() => {
         async function load() {
             try {
-                const {data} = axios.get("/api/trips", {
+                const {data} = await axios.get("/api/trips", {
                     withCredentials: true,
                 });
-                setTrips(data);
-                console.log(data);
+                setTrips(data.data);
+                console.log(data.data);
             } catch (err) {
                 console.log(err);
             }

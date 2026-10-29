@@ -34,7 +34,7 @@ class Channels extends Model
     }
 
     // compent by yadib until we add trip
-    // public function trip() {
-    //     return $this->belongsTo(Trip::class, 'trip_id');
-    // }
+    public function trip() {
+        return $this->belongsTo(Trip::class, 'trip_id');
+    }
 }
