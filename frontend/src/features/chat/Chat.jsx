@@ -92,7 +92,8 @@ function Chat(){
     return (
         <div className="max-h-svh max-w-svw  flex h-svh" >
             <div className={`flex-col overflow-y-auto bg-card shadow-md border-r w-full sm:w-1/3
-    ${responsive === 'list' ? 'block' : 'hidden'}`}>
+                    ${responsive === 'list' ? 'block' : 'hidden sm:block'}`}
+            >
                 <div className="p-3">
                     <input
                         type="text"
@@ -136,9 +137,9 @@ function Chat(){
 
 
             <div className={`relative w-full h-full
-                ${responsive === 'chat' ? 'block' : 'hidden'} sm:block`}
+                ${responsive === 'chat' ? 'block' : 'hidden sm:block'}`}
             >
-                <img src="../../../public/images/menu1.png" className='absolute top-2 right-2 w-9 h-9 p-1 shadow-md  bg-primary/70 rounded-md' alt="menu" 
+                <img src="../../../public/images/menu1.png" className='absolute top-2 right-2 w-9 h-9 p-1 shadow-md  bg-primary/70 rounded-md sm:hidden' alt="menu" 
                     onClick={() => {responsive == 'chat'? setResponsive("list") : setResponsive('chat')}}
                 />
                 {
@@ -146,7 +147,7 @@ function Chat(){
                     <HalfTwoView data={Messages} chatType={chatType} target={target}/>
                 }
 
-                    <HalfTwoView data={Messages} chatType={chatType} target={target}/> 
+                    {/* <HalfTwoView data={Messages} chatType={chatType} target={target}/>  */}
             </div>
         </div>
     )

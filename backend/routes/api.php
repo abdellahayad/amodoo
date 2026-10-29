@@ -54,6 +54,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/2fa/confirm', [TwoFactorController::class, 'confirm']);
     Route::post('/2fa/disable', [TwoFactorController::class, 'disable']);
 
+    // ****************** Trips
+    Route::apiResource('trips', TripController::class);
+
+
     // ****************** Messages
     Route::get('/messages/{type}/{id}', [MessagesController::class, 'index']);
     Route::post('/message', [MessagesController::class, 'store']);
