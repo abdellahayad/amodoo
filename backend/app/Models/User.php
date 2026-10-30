@@ -76,8 +76,8 @@ class User extends Authenticatable
     }
 
     // compent by yadib until we add trip
-    // public function trips(): HasMany
-    // {
-    //     return $this->hasMany(Trip::class, "owner_id");
-    // }
+    public function trips(): HasMany
+    {
+        return $this->hasMany(Trip::class, "owner_id");
+    }
 }

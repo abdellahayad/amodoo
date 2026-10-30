@@ -1,7 +1,7 @@
 <?php
 // compent by yadib until we add trip
 // use App\Http\Controllers\Api\ItineraryItemController;
-// use App\Http\Controllers\Api\TripController;
+use App\Http\Controllers\TripController;
 // use App\Http\Controllers\Api\TripMemberController;
 // use App\Models\Trip;
 use App\Http\Controllers\ChannelMembersController;
@@ -53,6 +53,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/2fa/setup', [TwoFactorController::class, 'setup']);
     Route::post('/2fa/confirm', [TwoFactorController::class, 'confirm']);
     Route::post('/2fa/disable', [TwoFactorController::class, 'disable']);
+
+    // ****************** Trips
+    Route::apiResource('trips', TripController::class);
+
 
     // ****************** Messages
     Route::get('/messages/{type}/{id}', [MessagesController::class, 'index']);

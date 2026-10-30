@@ -1,11 +1,22 @@
 import { useState, useEffect } from "react";
+import axios from 'axios'
 
 function StartTrip(props){
 
     const [startDay, setStartday] = useState(new Date());
     const [endDay, setEndday] = useState("");
-    const [today, setToday] = useState(new Date().toLocaleDateString("en-CA"));
+    // const [today, setToday] = useState(new Date().toLocaleDateString("en-CA"));
     const [days, setDays] = useState(0);
+
+    const [title, setTitle] = useState("");
+    const [destination, setDestination] = useState("");
+    const [crew, setCrew] = useState(0);
+    const [visibility, setVisibility] = useState("public");
+    // const [stat, setStat] = useState("all");
+    const [cover, setCover] = useState();
+    // const [dayNumber, setDayNumber] = useState();
+    // const [startDate, setStartDate] = useState();
+    // const [EndDate, setEndDate] = useState();
 
     const calculateDays = (e, b) => {
         var end;
@@ -19,9 +30,56 @@ function StartTrip(props){
         setDays(Math.round((end - startDay) / 86400000 + 1));
     }
 
+    async function send(e) {
+        e.preventDefault();
+
+        const formData = new FormData();
+        formData.append("title", title);
+        formData.append("destination", destination);
+        formData.append("crew", crew);
+        formData.append("visibility", visibility);
+        formData.append("day_number", days);
+        formData.append("start_date", startDay.toLocaleDateString("en-CA"));
+        formData.append("end_date", new Date(endDay).toLocaleDateString("en-CA"));
+        formData.append("cover", cover);
+
+        try {
+            const { data } = await axios.post("/api/trips", formData, {
+                withCredentials: true,
+            });
+
+            console.log("Trip created:", data.data);
+        } catch (err) {
+            console.log(err.response?.data || err.message);
+        }
+    }
+    // async function send() {
+    //     try {
+    //         const {data} = await axios.post("/api/trips",
+    //             {
+    //                 'title' : title,
+    //                 'destination' : destination,
+    //                 'crew' : crew,
+    //                 'visibility' : visibility,
+    //                 'stat' : "all",
+    //                 'cover' : cover,
+    //                 'day_number' : days,
+    //                 'start_date' : startDay,
+    //                 'end_date' : endDay,
+    //             }, 
+    //             {withCredentials: true}
+    //         );
+    //         console.log(data.data);
+    //     } catch (err) {
+    //         console.log(err);
+    //     }
+    // }
+
     return (
         <div className="fixed inset-0 bg-foreground/50 flex justify-center items-center">
-            <form action="" className="bg-accent w-2/3 max-h-[90vh] rounded-xl shadow-xl p-4 overflow-y-auto">
+            <form action="" className="bg-accent w-2/3 max-h-[90vh] rounded-xl shadow-xl p-4 overflow-y-auto"
+                onSubmit={send}
+            >
                 <h1>Create Trip</h1>
                 <p className="text-[0.6rem]">publish the shape of it - dates and stops can shift once your crew joins.</p>
                 <div className="flex">
@@ -29,14 +87,14 @@ function StartTrip(props){
                     <label className="w-1/2 m-2 text-[1rem]">Trip Location</label>
                 </div>
                 <div className="flex">
-                    <input type="text" maxlength="30" required requiredcheck  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
-                    <input type="text" maxlength="30" required  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
+                    <input type="text" onChange={(e) => setTitle(e.target.value)} maxlength="30" required requiredcheck  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
+                    <input type="text" onChange={(e) => setDestination(e.target.value)} maxlength="30" required  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
                 </div>
                 <div className="p-2 mt-2">
                     <label className="block w-full my-2 text-[1rem]">Crew Number</label>
-                    <input type="number" min={1} max={5}
-                        onBlur={(e) => e.target.value > 5 || e.target.value < 1? 
-                            e.target.value = 1 :
+                    <input type="number" required min={2} max={6} onChange={(e) => setCrew(e.target.value)}
+                        onBlur={(e) => e.target.value > 6 || e.target.value < 2? 
+                            e.target.value = 2 :
                             null
                         }
                         className="w-full bg-accent/50 shadow-sm border rounded-sm h-9 px-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
@@ -44,7 +102,7 @@ function StartTrip(props){
                 </div>
                 <div className="p-2">
                     <label className="block my-2 text-[1rem]">Visibilty(Private/public)</label>
-                    <select name="visibility" defaultValue="Public"
+                    <select name="visibility" defaultValue="Public" required onChange={(e) => setVisibility(e.target.value)}
                         className="w-full bg-accent/50 shadow-sm border rounded-sm h-9 px-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
                     >
                         <option value="public">Public</option>
@@ -53,7 +111,7 @@ function StartTrip(props){
                 </div>
                 <label className="block w-full p-2 mt-2 text-[1rem]">Trip Days</label>
                 <div className="flex">
-                    <input type="date" min={new Date().toLocaleDateString("en-CA")} 
+                    <input type="date" required min={new Date().toLocaleDateString("en-CA")} 
                         onChange={(e) => new Date(e.target.value).getTime() < new Date() ?
                             setStartday(new Date()):
                             setStartday(new Date(e.target.value))
@@ -64,7 +122,7 @@ function StartTrip(props){
                         }
                         className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
                     />
-                    <input type="date" min={new Date(startDay.getTime()).toLocaleDateString("en-CA")} 
+                    <input type="date" required min={new Date(startDay.getTime()).toLocaleDateString("en-CA")} 
                         max={new Date(startDay.getTime() + (86400000 * 14)).toLocaleDateString("en-CA")} 
                         onChange={(e) => new Date(e.target.value).getTime() < startDay || 
                             new Date(e.target.value).getTime() > startDay.getTime() + (86400000 * 14)? 
@@ -82,7 +140,7 @@ function StartTrip(props){
                 <p className="pt-2 px-2 text-primary">-- {Number.isNaN(days)? 0 : days} Days --</p>
                 <div className="p-2">
                     <label className="block my-2 text-[1rem]">Choose Trip Image</label>
-                    <input type="file" accept=".png,.jpg,.jpeg"
+                    <input type="file" required accept=".png,.jpg,.jpeg" onChange={(e) => setCover(e.target.files[0])}
                         className="w-full p-2 bg-accent/50 shadow-sm border rounded-sm h-9 px-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
                     />
                 </div>

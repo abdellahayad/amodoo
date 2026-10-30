@@ -28,6 +28,7 @@ class ChannelsController extends Controller
         $channel = Channels::create([
             'channel_name' => $validated['channel_name'],
             'channel_admin_id' => $current_user_id,
+            'trip_id' => $validated['trip_id'] // check on this
         ]);
 
         ChannelMembers::create([
