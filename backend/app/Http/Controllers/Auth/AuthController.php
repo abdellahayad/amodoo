@@ -50,6 +50,17 @@ class AuthController extends Controller
 
         $user = Auth::user();
 
+        if ($user->isBanned()) {
+            $message = $user->banMessage();
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                'email' => [$message],
+            ]);
+        }
+
         if ($user->two_factor_confirmed_at) {
             Auth::guard('web')->logout();
 

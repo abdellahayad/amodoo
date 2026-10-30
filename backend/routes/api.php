@@ -30,7 +30,7 @@ Route::get('/ping', function () {
     Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
     Route::apiResource('trips', TripController::class);
 
-Route::middleware('auth:sanctum')->group(function() {
+Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
 
     Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
     
