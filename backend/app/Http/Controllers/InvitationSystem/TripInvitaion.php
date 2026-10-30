@@ -45,7 +45,8 @@ class TripInvitaion extends Controller
             return response()->json(["message" => "invalid degit", "success" => false], 400);
 
         $InviteCnt = new InvitationController();
-        return response()->json(["message" => "ok", "success" => true, $InviteCnt->getTripMembers($index) ], 200);
+        $json = $InviteCnt->joinTrip($index);
+        return response()->json($json, $json["status"]);
     }
 
     /**
