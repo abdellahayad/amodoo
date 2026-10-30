@@ -16,12 +16,12 @@ class ChannelObserver
     {
         Notifications::create([
             'sender_id' => $channels->channel_admin_id,
-            'receiver_id' => $channels->user_id,
+            'receiver_id' => $channels->channel_admin_id,  // $channels->user_id,
             'action' => 'created',
             'message' => 'Your are create successfully the new Channel : ' . $channels->channel_name,
             'channel_id' => $channels->id,
             // compent by yadib until we add trip
-            // 'trip_id' => $channels->trip_id,
+            'trip_id' => $channels->trip_id,
         ]);
         // $members = ChannelMembers::where('channel_id', $channels->id)->get();
         // foreach ($members as $member){
