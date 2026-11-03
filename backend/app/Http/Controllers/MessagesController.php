@@ -7,7 +7,7 @@ use App\Models\Channels;
 use App\Models\Messages;
 use App\Models\User;
 use Illuminate\Http\Request;
-
+use App\Events\joinTrip;
 class MessagesController extends Controller
 {
     public function index($type, $id){
@@ -88,7 +88,7 @@ class MessagesController extends Controller
             ], 404); 
         }
 
-
+        event(new joinTrip("message sent test"));
         $message = Messages::create($validated);
         return response()->json($message, 201);
     }
