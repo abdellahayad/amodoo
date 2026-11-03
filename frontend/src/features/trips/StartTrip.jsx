@@ -1,22 +1,19 @@
 import { useState, useEffect } from "react";
 import axios from 'axios'
+import cities from '../../../public/data/cities.json'
 
 function StartTrip(props){
 
     const [startDay, setStartday] = useState(new Date());
     const [endDay, setEndday] = useState("");
-    // const [today, setToday] = useState(new Date().toLocaleDateString("en-CA"));
     const [days, setDays] = useState(0);
 
     const [title, setTitle] = useState("");
     const [destination, setDestination] = useState("");
-    const [crew, setCrew] = useState(0);
+    const [crew, setCrew] = useState(2);
     const [visibility, setVisibility] = useState("public");
-    // const [stat, setStat] = useState("all");
     const [cover, setCover] = useState();
-    // const [dayNumber, setDayNumber] = useState();
-    // const [startDate, setStartDate] = useState();
-    // const [EndDate, setEndDate] = useState();
+
 
     const calculateDays = (e, b) => {
         var end;
@@ -27,7 +24,7 @@ function StartTrip(props){
             end = new Date(startDay);
         }
         setEndday(end);
-        setDays(Math.round((end - startDay) / 86400000 + 1));
+        setDays(Math.ceil((end - startDay) / 86400000) + 1);
     }
 
     async function send(e) {
@@ -52,28 +49,8 @@ function StartTrip(props){
         } catch (err) {
             console.log(err.response?.data || err.message);
         }
+        props.cancelClick();
     }
-    // async function send() {
-    //     try {
-    //         const {data} = await axios.post("/api/trips",
-    //             {
-    //                 'title' : title,
-    //                 'destination' : destination,
-    //                 'crew' : crew,
-    //                 'visibility' : visibility,
-    //                 'stat' : "all",
-    //                 'cover' : cover,
-    //                 'day_number' : days,
-    //                 'start_date' : startDay,
-    //                 'end_date' : endDay,
-    //             }, 
-    //             {withCredentials: true}
-    //         );
-    //         console.log(data.data);
-    //     } catch (err) {
-    //         console.log(err);
-    //     }
-    // }
 
     return (
         <div className="fixed inset-0 bg-foreground/50 flex justify-center items-center">
@@ -87,12 +64,26 @@ function StartTrip(props){
                     <label className="w-1/2 m-2 text-[1rem]">Trip Location</label>
                 </div>
                 <div className="flex">
-                    <input type="text" onChange={(e) => setTitle(e.target.value)} maxlength="30" required requiredcheck  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
-                    <input type="text" onChange={(e) => setDestination(e.target.value)} maxlength="30" required  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
+                    <input type="text" onChange={(e) => setTitle(e.target.value)} maxLength="30" required requiredcheck  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
+                    {/* <input type="text" onChange={(e) => setDestination(e.target.value)} maxlength="30" required  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/> */}
+                    <select onChange={(e) => setDestination(e.target.value)} required  
+                        className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
+                    >
+                    <option value="">Select a city</option>
+                    {
+                        cities.map((v) => <option key={v.id} value={v.ville}>{v.ville}</option>)
+                    }
+                    </select>
                 </div>
                 <div className="p-2 mt-2">
-                    <label className="block w-full my-2 text-[1rem]">Crew Number</label>
-                    <input type="number" required min={2} max={6} onChange={(e) => setCrew(e.target.value)}
+                    <label className="block w-full my-2 text-[1rem]">Crew Number 
+                        <span className="text-primary text-[12px]"> (2 - 6)</span>
+                    </label>
+                    <input type="number" required min={2} max={6}
+                        onChange={(e) => e.target.value > 6 || e.target.value < 2? 
+                            setCrew(2):
+                            setCrew(e.target.value)
+                        }
                         onBlur={(e) => e.target.value > 6 || e.target.value < 2? 
                             e.target.value = 2 :
                             null

@@ -7,18 +7,6 @@ import HalfOneViewUser from './HalfOneViewUser';
 import { useAuth } from '../auth/AuthContext';
 import { Navigate } from 'react-router-dom';
 
-function getCsrfToken() {
-  const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
-  return match ? decodeURIComponent(match[1]) : null;
-}
-
-async function prepareCsrf() {
-    await axios.get('/sanctum/csrf-cookie', {
-        withCredentials: true,
-    });
-
-    return getCsrfToken();
-}
 
 function Chat(){
     const [channels, setChannels] = useState(null);
@@ -39,13 +27,10 @@ function Chat(){
     useEffect(() => {
         async function load() {
             try {
-                const token = await prepareCsrf();
                 const { data } = await axios.get("/api/channels", {
                     withCredentials: true,
-                    headers: { 'X-XSRF-TOKEN': token },
                 });
                 setChannels(data);
-                console.log("channel " + token);
                 console.log(data);
             } catch (err) {
                 console.log(err);
@@ -56,10 +41,8 @@ function Chat(){
     useEffect(() => {
         async function load() {
             try {
-                const token = await prepareCsrf();
                 const { data } = await axios.get("/api/friends", {
                     withCredentials: true,
-                    headers: { 'X-XSRF-TOKEN': token }
                 });
                 setFreinds(data);
                 console.log("user ",  + token);
@@ -73,10 +56,8 @@ function Chat(){
     useEffect(() => {
         async function load() {
             try {
-                const token = await prepareCsrf();
                 const { data } = await axios.get(`/api/messages/${chatType}/${target}`, {
                     withCredentials: true,
-                    headers: { 'X-XSRF-TOKEN': token }
                 });
                 setMessages(data);
                 console.log(data);
