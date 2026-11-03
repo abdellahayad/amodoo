@@ -1,13 +1,6 @@
 
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import {
-  Compass,
-  LayoutDashboard,
-  Map,
-  Users,
-  ArrowLeft,
-  LogOut,
-} from 'lucide-react';
+import { Compass, LayoutDashboard, Map, Users, ArrowLeft, LogOut } from 'lucide-react';
 import { useAuth } from '../../features/auth/AuthContext';
 
 export default function AdminSidebare() {
