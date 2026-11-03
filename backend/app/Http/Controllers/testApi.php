@@ -18,6 +18,7 @@ class TripInfo
     public string $link;
     public int $owner_id;
     public int $id;
+    public string $userStatus;
     public function __construct(Trip $trip)
     {
 
@@ -38,6 +39,8 @@ class TripInfo
             $this->avatar = "/images/default-avatar.png";
         else
             $this->avatar = $trip->owner->avatar;
+        $member = $trip->members->firstWhere("user_id", auth()->id());
+        $this->userStatus = ($member !== NULL) ? $member->status : "unjoined"; 
         // $this->userName = $userModel->name;
 
         // $this->userName = $trip->; 

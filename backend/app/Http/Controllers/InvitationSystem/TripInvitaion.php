@@ -5,6 +5,7 @@ namespace App\Http\Controllers\InvitationSystem;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\InvitationSystem\InvitationController;
+use Illuminate\Support\Facades\Validator;
 use Exception;
 
 class TripInvitaion extends Controller
@@ -22,7 +23,28 @@ class TripInvitaion extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->all();
+        $allowedOpperation = "add,join";
+        $rules = [
+            'UserInvite' => ['required', 'array', "max:4"],
+            'UserInvite.opperation' => ['required', 'string', "in:$allowedOpperation"],
+            'UserInvite.email' => ['required_without:UserInvite.userId', 'email', 'max:255'],
+            'UserInvite.userId' => ['required_without:UserInvite.email', 'numeric', 'min:0'],
+            'UserInvite.tripId' => ['required', 'numeric', 'min:0'],
+            'UserInvite.role' => ['required', 'string', "in:viewer,editor"],
+        ];
+        Validator::make($data, $rules)->validate();
+        $UserInvite = $data["UserInvite"];
+        $InviteCnt = new InvitationController($UserInvite);
+        $op = $UserInvite["opperation"];
+        $respond = null;
+        if ($op === "join") {
+            $respond = $InviteCnt->userJoinProcess($UserInvite);
+        } else if ($op === "add") {
+            $respond = $InviteCnt->adminAdd($UserInvite);
+        }
+
+        return response()->json($respond, $respond["status"]);
     }
 
     /**
@@ -43,10 +65,9 @@ class TripInvitaion extends Controller
             $index = (int)$id;
         else
             return response()->json(["message" => "invalid degit", "success" => false], 400);
-
-        $InviteCnt = new InvitationController();
-        $json = $InviteCnt->joinTrip($index);
-        return response()->json($json, $json["status"]);
+        // $InviteCnt = new InvitationController();
+        // $json = $InviteCnt->joinTrip($index);
+        return response()->json();
     }
 
     /**

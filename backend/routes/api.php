@@ -27,7 +27,6 @@ Route::put('/admin/roles/{role}/permissions', [RoleController::class, 'updatePer
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-Route::apiResource('/trip/invite', TripInvitaion::class);
 
 Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify']);
 
@@ -41,6 +40,8 @@ Route::apiResource('trips', TripController::class);
 
 
 Route::middleware('auth:sanctum')->group(function () {
+
+    Route::apiResource('/trip/invite', TripInvitaion::class);
 
     Route::apiResource('admin/users', UserController::class);
     Route::post('/logout', [AuthController::class, 'logout']);

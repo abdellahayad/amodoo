@@ -5,6 +5,7 @@ namespace App\Http\Controllers\InvitationSystem;
 use Illuminate\Database\Eloquent\Collection;
 use App\Http\Controllers\Controller;
 use App\Models\TripMember;
+use App\Models\User;
 use App\Models\Trip;
 use Exception;
 use Illuminate\Http\Request;
@@ -16,17 +17,6 @@ class InvitationController extends Controller
     private bool $isTripPrivate;
     private array $json;
 
-    public function __construct()
-    {
-        $this->json = ["message" => "ok", "success" => true, "status" => 200];
-    }
-    private function fillRespondArray(int $status, string $message)
-    {
-        $this->json["message"] = $message;
-        $this->json["status"] = $status;
-        if ($status !== 200 || $status !== 201)
-            $this->json["success"] = false;
-    }
     private function fillTripMembers(int $id): int
     {
         try {
@@ -38,43 +28,129 @@ class InvitationController extends Controller
                 $this->isTripPrivate = true;
             return 200;
         } catch (Exception $e) {
-            fillRespondArray(400, "bad trip id");
+            $this->fillRespondArray(400, "bad trip id");
             return 400;
         }
     }
-    private function isUserExist(int $userId)
+
+    public function __construct(array &$UserInvite)
     {
-        $temp = $this->members->firstWhere("user_id", $userId);
-        dump($userId);
-        dump($temp);
-        dump($this->members);
-        // dump($this->members);
+
+        $this->json = ["message" => "ok", "success" => true, "status" => 200, "tripStatus" => ["userStatus" => "undefined"]];
+        if ($this->userExist($UserInvite))
+            $this->fillTripMembers($UserInvite["tripId"]);
     }
-    private function pushNewMember(int $id)
+    private function fillRespondArray(int $status, string $message): void
     {
+        $this->json["message"] = $message;
+        $this->json["status"] = $status;
+        if ($status !== 200 || $status !== 201)
+            $this->json["success"] = false;
+    }
 
-        $status = "pending";
-        // search or ask aayad about auth->id()
-        if ($this->isTripPrivate === false)
-            $status = "acceptd";
+    private function userExist(array &$UserInvite)
+    {
+        $user = NULL;
+        if (empty($UserInvite["userId"])) {
+            $user = User::firstWhere("email", $UserInvite["email"]);
+        } else
+            $user = User::firstWhere("id", $UserInvite["userId"]);
 
+        if ($user === NULL) {
+            $this->fillRespondArray(400, "bad request, user not found");
+            return false;
+        } else {
+            $UserInvite["userId"] = $user->id;
+    
+        }
+
+        return true;
+    }
+    private function isUserExistInTrip(array &$UserInvite): bool
+    {
+        $userId = $UserInvite["userId"];
+        $temp = $this->members->firstWhere("user_id", $userId);
+        if ($temp !== NULL)
+            $this->json["tripStatus"]["userStatus"] =  $temp->status;
+        return ($temp !== NULL);
+    }
+    private function isUserAdmin(int $userId): bool
+    {
+        $member = $this->members->firstWhere("user_id", $userId);
+        // dd($member);
+        if (!$member) {
+            $this->fillRespondArray(400, "admin not exist");
+            return false;
+        }
+        if ($member->role === "owner" || $member->role === "editor")
+            return true;
+        $this->fillRespondArray(401, "can't add user or edit role you must be an admin");
+        return false;
+    }
+    private function pushNewMember(array $UserInvite, string $status)
+    {
         $newMember = TripMember::create([
-            "trip_id" => $id,
-            "user_id" => auth()->id(),
-            "role" => "viewer",
+            "trip_id" => $UserInvite["tripId"],
+            "user_id" => $UserInvite["userId"],
+            "role" => $UserInvite["role"], // add role changer
             "status" => $status
         ]);
-        $newMember->refresh();
-        
     }
-    public function joinTrip(int $id)
+    private function userJoin(array $UserInvite, bool $adminReq = false): void
     {
-        if ($this->fillTripMembers($id) > 201) {
-            return $this->json;
+        $status = "accepted";
+
+        if ($this->isTripPrivate === true && $adminReq == false)
+            $status = "pending";
+
+        $this->pushNewMember($UserInvite, $status);
+        $this->json["status"] = 201;
+        $this->json["tripStatus"]["userStatus"] = $status;
+    }
+    public function userJoinProcess(array &$UserInvite, bool $isAdmin = false): array
+    {
+        if ($this->json["success"] === true) {
+            if ($this->isUserExistInTrip($UserInvite) == true)
+                $this->fillRespondArray(409, "confilict user is already in trip");
+            else
+                $this->userJoin($UserInvite, false);
         }
-        $this->isUserExist(auth()->id());
-        $this->pushNewMember($id);
-        $this->json["members"] = $this->members;
         return $this->json;
     }
+    public function adminAdd(array &$UserInvite): array
+    {
+        if ($this->json["success"] === true && $this->isUserAdmin(auth()->id())) {
+            return $this->userJoinProcess($UserInvite, true);
+        } else
+            return $this->json;
+    }
+    // private function adminAccept(int $userId)
+    // {
+    //     if ($this->isUserExist($userId) === false) {
+    //         $this->fillRespondArray(400, "you wanna accept unexist user .");
+    //     } else {
+    //         $this->members->firstWhere($userId)->status = "accepted";
+    //         $this->json["tripStatus"]["userStatus"] = "accepted";
+    //     }
+    // }
+    // public function joinTrip(int $id, int $userId, bool $adminReq = false)
+    // {
+    //     //  else {
+    //     //     $this->json["tripStatus"]["message"] = "user already joined";
+    //     // }
+    //     return $this->json;
+    // }
+    // public function memberJoining($reqJson)
+    // {
+    //     if ($this->fillTripMembers($reqJson->tripId) > 201) {
+    //         return $this->json;
+    //     }
+    //     if ($this->isUserAdmin(auth()->id()))
+    //     {
+    //         adminAdd($reqJson->userId);
+    //     }
+
+
+    //     return $this->json;
+    // }
 }

@@ -37,7 +37,7 @@ export default function TripCard({ Trip }) {
         <p className=" w-full  md:h-15 overflow-auto">
           <b>Going To</b> {Trip.destination}
         </p>
-        <TripButtons tripId={Trip.id} />
+        <TripButtons tripId={Trip.id} userStatus={Trip.userStatus} />
       </div>
     </div>
   );

@@ -14,17 +14,15 @@ export default function DiscoverTrips() {
         `/api/testApi/${pageIndex + nextPage}?oldPage=${pageIndex}`,
       );
       if (pageIndex != Fullfiled.data.page) {
-        
-          setPageIndex(Fullfiled.data.page);
-          setResponse(Fullfiled);
-
+        setPageIndex(Fullfiled.data.page);
+        setResponse(Fullfiled);
       }
     } catch (e) {
       console.log(e);
     }
   }
   useEffect(() => {
-      fetchData(1);
+    fetchData(1);
   }, []);
 
   let place = "morocco";
