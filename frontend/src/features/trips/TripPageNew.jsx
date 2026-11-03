@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import axios from 'axios'
 import StartTrip from "./StartTrip";
 
-function TripPageNew(){
+function TripPageNew() {
     const [tab, setTab] = useState("hosted");
     const [status, setStatus] = useState("all");
     const [trip, setTrips] = useState([]);
@@ -11,7 +11,7 @@ function TripPageNew(){
     useEffect(() => {
         async function load() {
             try {
-                const {data} = await axios.get("/api/trips", {
+                const { data } = await axios.get("/api/trips", {
                     withCredentials: true,
                 });
                 setTrips(data.data);
@@ -34,16 +34,14 @@ function TripPageNew(){
                 <div className="flex absolute right-6 top-2 shadow-md bg-gray-300/30 rounded-md">
                     <button
                         onClick={() => setTab("hosted")}
-                        className={`px-4 py-1.5 text-sm ${
-                            tab === "hosted" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
-                    }`}>
+                        className={`px-4 py-1.5 text-sm ${tab === "hosted" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
+                            }`}>
                         Trip I Host
                     </button>
                     <button
                         onClick={() => setTab("joined")}
-                        className={`px-4 py-1.5 text-sm ${
-                            tab === "joined" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
-                    }`}>
+                        className={`px-4 py-1.5 text-sm ${tab === "joined" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
+                            }`}>
                         Trip I Joined
                     </button>
                 </div>
@@ -56,40 +54,36 @@ function TripPageNew(){
                     <div className="flex shadow-md p-1 bg-gray-300/30 rounded-md">
                         <button
                             onClick={() => setStatus("all")}
-                            className={`px-4 py-1.5 text-sm rounded-l-md bg ${
-                                status === "all" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
-                        }`}>
+                            className={`px-4 py-1.5 text-sm rounded-l-md bg ${status === "all" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
+                                }`}>
                             All
                         </button>
                         <button
                             onClick={() => setStatus("planning")}
-                            className={`px-4 py-1.5 text-sm ${
-                                status === "planning" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
-                        }`}>
+                            className={`px-4 py-1.5 text-sm ${status === "planning" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
+                                }`}>
                             Planning
                         </button>
                         <button
                             onClick={() => setStatus("confirmed")}
-                            className={`px-4 py-1.5 text-sm ${
-                                status === "confirmed" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
-                        }`}>
+                            className={`px-4 py-1.5 text-sm ${status === "confirmed" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
+                                }`}>
                             Confirmed
                         </button>
                         <button
                             onClick={() => setStatus("past")}
-                            className={`px-4 py-1.5 text-sm rounded-r-md  ${
-                                status === "past" ? "shadow-md rounded-md bg-primary/10 text-primary" : ""
-                        }`}>
+                            className={`px-4 py-1.5 text-sm rounded-r-md  ${status === "past" ? "shadow-md rounded-md bg-primary/10 text-primary" : ""
+                                }`}>
                             Past
                         </button>
                     </div>
-                    <button className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm ml-3.5" onClick={() => {setShowForm(true)}}>Start Trip</button>
+                    <button className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm ml-3.5" onClick={() => { setShowForm(true) }}>Start Trip</button>
                 </div>
             </div>
             <div>
                 {/* cards place */}
             </div>
-            {showForm && <StartTrip cancelClick={cancelClick}/>}
+            {showForm && <StartTrip cancelClick={cancelClick} />}
         </div>
     );
 }

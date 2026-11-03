@@ -16,6 +16,8 @@ export default function ProfilePage() {
     const [editing, setEditing] = useState(false);
     const [name, setName] = useState(user?.name || '');
     const [bio, setBio] = useState(user?.bio || '');
+    const [country, setCountry] = useState(user?.county || '');
+    const [gender, setGender] = useState(user?.gender || '');
     const [error, setError] = useState('');
     const [uploading, setUploading] = useState(false);
     const [tab, setTab] = useState('profile');
@@ -40,7 +42,7 @@ export default function ProfilePage() {
 
             const res = await axios.put(
                 '/api/profile',
-                { name, bio },
+                { name, bio, country, gender },
                 {
                     withCredentials: true,
                     headers: { 'X-XSRF-TOKEN': token },
@@ -143,8 +145,8 @@ export default function ProfilePage() {
                     </label>
 
                     <div className='pb-2 min-w-0 flex-1'>
-                        <h2 className='text-2xl font-bold truncate'>{user.name}</h2>
-                        <p className='text-sm text-muted-foreground truncate mt-0.5'>{user.email}</p>
+                        <h2 title={user.name} className=' text-2xl font-bold truncate'>{user.name}</h2>
+                        <p title={user.email} className='text-sm text-muted-foreground truncate mt-0.5'>{user.email}</p>
                     </div>
 
                 </div>
@@ -210,6 +212,32 @@ export default function ProfilePage() {
                                         className='w-full p-2 bg-input border border-border rounded-lg text-sm resize-none'
                                     />
                                 </div>
+                                <div>
+                                    <label className='block text-xs text-muted-foreground mb-1'>Country</label>
+                                    <input
+                                        value={country}
+                                        onChange={(e) => setCountry(e.target.value)}
+                                        placeholder="Country"
+                                        maxLength={30}
+                                        className='w-full p-2 bg-input border border-border rounded-lg text-sm'
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-xs text-muted-foreground mb-1.5">
+                                        Gender
+                                    </label>
+
+                                    <select
+                                        value={gender}
+                                        onChange={(e) => setGender(e.target.value)}
+                                        className="w-full p-2 bg-input border border-border rounded-lg text-sm"
+                                    >
+                                        <option value="">None</option>
+                                        <option className='hover:bg-primary rounded-lg' value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
 
                                 <div className='min-h-5 my-1 text-center'>
                                     {error && <p className='text-sm text-destructive'>{error}</p>}
@@ -238,16 +266,30 @@ export default function ProfilePage() {
                                     <p className='text-sm'>{user.name}</p>
                                 </div>
                                 <div className='py-2 border-b border-border'>
+                                    <p className='text-xs text-muted-foreground mb-0.5'>Username</p>
+                                    <p className='text-sm'>@{user.username}</p>
+                                </div>
+                                <div className='py-2 border-b border-border'>
                                     <p className='text-xs text-muted-foreground mb-0.5'>Email</p>
                                     <p className='text-sm'>{user.email}</p>
                                 </div>
                                 <div className='py-2'>
                                     <p className='text-xs text-muted-foreground mb-0.5'>Bio</p>
                                     <p className='text-sm'>{user.bio || 'No bio yet.'}</p>
-                                </div> 
+                                </div>
                                 <div className='py-2'>
-                                    <p className='text-xs text-muted-foreground mb-0.5'>country</p>
-                                    <p className='text-sm'>{'Morrocco' || 'No bio yet.'}</p>
+                                    <p className='text-xs text-muted-foreground mb-0.5'>Country</p>
+                                    <p className='text-sm'>{user.country || 'No country yet.'}</p>
+                                </div>
+                                <div className="py-2">
+                                    <p className="text-xs text-muted-foreground mb-0.5">
+                                        Gender
+                                    </p>
+                                    <p className="text-sm">
+                                        {user.gender
+                                            ? user.gender.charAt(0).toUpperCase() + user.gender.slice(1)
+                                            : 'Not specified.'}
+                                    </p>
                                 </div>
                             </div>
                         )}
@@ -264,7 +306,7 @@ export default function ProfilePage() {
 
                             <div className='bg-card border border-border rounded-2xl p-5  flex items-center justify-between '>
 
-                                 <div className='flex items-center gap-3'>
+                                <div className='flex items-center gap-3'>
                                     <div className='w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center'>
                                         <Lock size={16} className='text-primary' />
                                     </div>
@@ -278,7 +320,7 @@ export default function ProfilePage() {
                                     onClick={() => setIsPasswordModalOpen(true)}
                                     className='px-3 py-1.5 bg-primary/20 text-primary hover:bg-primary hover:text-primary-foreground rounded-lg text-xs font-medium transition'
                                 >
-                                    Change 
+                                    Change
                                 </button>
 
                             </div>
@@ -287,7 +329,7 @@ export default function ProfilePage() {
 
                         <div className='bg-card border border-border rounded-2xl p-5 flex justify-between items-center'>
 
-                           <div className='flex items-center gap-3'>
+                            <div className='flex items-center gap-3'>
                                 <div className='w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center'>
                                     <ShieldCheck size={16} className='text-primary' />
                                 </div>
