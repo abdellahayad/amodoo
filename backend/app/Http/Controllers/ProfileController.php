@@ -21,6 +21,8 @@ class ProfileController extends Controller
         $validated = $request->validate([
             'name' => ['sometimes', 'required', 'string', 'max:25', 'min:2', 'regex:/^[\pL\s\-.\']+$/u'],
             'bio' => ['sometimes', 'nullable', 'string', 'max:1000'],
+            'country' => ['sometimes', 'nullable', 'string', 'max:30'],
+            'gender' => ['sometimes', 'nullable', 'in:male,female'],
         ]);
 
         $user = $request->user();
@@ -60,6 +62,8 @@ class ProfileController extends Controller
                 'bio' => $user->bio,
                 'avatar_url' => $user->avatar_url,
                 'created_at' => $user->created_at,
+                'country' => $user->country,
+                'gender' => $user->gender,
             ]
         ]); 
     }

@@ -16,6 +16,10 @@ return new class extends Migration
 
             $table->string('avatar')->nullable()->after('email');
             $table->text('bio')->nullable()->after('avatar');
+            $table->string('country')->nullable()->after('bio');
+            $table->string('gender')->nullable()->after('country');
+
+            $table->string('username')->nullable()->unique()->after('name');
 
             $table->string('provider')->nullable()->after('bio');
             $table->string('provider_id')->nullable()->after('provider');
@@ -44,9 +48,15 @@ return new class extends Migration
                 'two_factor_secret',
                 'two_factor_recovery_codes',
                 'two_factor_confirmed_at',
+                'country',
+                'gender',
+                'username'
             ]);
 
+            $table->$table->dropUnique(['username']);
+
             $table->dropSoftDeletes();
+
         });
 
     }
