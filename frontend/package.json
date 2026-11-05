@@ -10,13 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@laravel/echo-react": "^2.6.3",
     "@tailwindcss/vite": "^4.3.3",
     "axios": "^1.20.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.3.0",
-    "laravel-echo": "^2.6.3",
     "lucide-react": "^1.48.0",
-    "pusher-js": "^8.6.0",
     "qrcode.react": "^4.2.0",
     "radix-ui": "^1.6.7",
     "react": "^19.2.8",
@@ -25,7 +24,7 @@
     "sweetalert2": "^11.26.25"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
+    "@eslint/js": "^9.39.5",
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
@@ -35,7 +34,9 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
+    "laravel-echo": "^2.6.3",
     "postcss": "^8.5.26",
+    "pusher-js": "^8.6.0",
     "tailwindcss": "^4.3.3",
     "vite": "^8.2.0"
   }

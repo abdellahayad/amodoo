@@ -1,25 +1,33 @@
 import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { useAuth } from "../auth/AuthContext";
-import Echo from "laravel-echo";
+import { useEchoPublic, useConnectionStatus } from "@laravel/echo-react";
 
-window.pusher = require("pusher-js");
-
-window.Echo = new Echo({
-  broadcaster: "reverb",
-  key: "uhhn97ispchryierebri",
-  forceTLS: false,
-});
-
-window.Echo.channel("chat-group").listen("joinTrip", (e) => {
-  console.log("Message received:", e.message);
-});
+// debug function
+function ConnectionIndicator() {
+  const status = useConnectionStatus(); // Automatically updates when status changes
+  console.log(`Connection: ${status}`);
+}
 
 function HalfTwoView(props) {
+  function webSocket() {
+    const { leaveChannel, leave, stopListening, listen } = useEchoPublic(
+      "chatgroup",
+      "joinTrip", // ==new message
+      (e) => {
+        console.log(user?.id);
+        console.log(e.sender_id);
+        if (e.sender_id !== user?.id) setData((prev) => [...prev, e]);
+      },
+    );
+  }
+
   const [data, setData] = useState(props.data || []);
   const [messageInput, setMessageInput] = useState("");
   const messagesEndRef = useRef(null);
   const { user } = useAuth();
+
+  webSocket();
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
@@ -32,6 +40,7 @@ function HalfTwoView(props) {
   }, [props.data]);
   return (
     <div className="flex flex-col h-full">
+      {ConnectionIndicator()}
       <div className="flex-none border-b border-border p-4 bg-card shadow-md">
         Message
       </div>
@@ -54,7 +63,6 @@ function HalfTwoView(props) {
         ))}
         <div ref={messagesEndRef} />
       </div>
-
       <div className="flex-none border-t border-border p-4">
         <form
           onSubmit={async (e) => {

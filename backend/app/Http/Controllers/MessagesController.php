@@ -88,8 +88,8 @@ class MessagesController extends Controller
             ], 404); 
         }
 
-        event(new joinTrip("message sent test"));
         $message = Messages::create($validated);
+        event(new joinTrip($validated, $message->id));
         return response()->json($message, 201);
     }
 }
