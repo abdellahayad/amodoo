@@ -31,7 +31,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return response()->json([
-            'user' => $user,
+            'user' => $this->formatUser($user),
         ], 201);
     }
 
@@ -74,7 +74,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return response()->json([
-            'user' => Auth::user(),
+            'user' => $this->formatUser($user),
         ]);
     }
 

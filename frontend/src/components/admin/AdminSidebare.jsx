@@ -1,20 +1,11 @@
 
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Compass, LayoutDashboard, Map, Users, ArrowLeft, LogOut } from 'lucide-react';
+import { Compass, LayoutDashboard, Map, Users, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../features/auth/AuthContext';
 
 export default function AdminSidebare() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
-
-  async function handleLogout() {
-    try {
-      await logout();
-      navigate('/login');
-    } catch (error) {
-      console.error('Logout failed:', error);
-    }
-  }
 
   return (
     <div className="min-h-screen bg-[#f5f8f7] text-slate-800 md:flex">
@@ -86,20 +77,11 @@ export default function AdminSidebare() {
 
           <button
             type="button"
-            onClick={() => navigate('/trips')}
+            onClick={() => navigate('/profile')}
             className="mb-2 flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm text-slate-600 hover:bg-slate-50"
           >
             <ArrowLeft size={16} />
-            Back to WanderMatch
-          </button>
-
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm text-slate-600 hover:bg-slate-50"
-          >
-            <LogOut size={16} />
-            Sign out
+            Back
           </button>
         </div>
       </aside>

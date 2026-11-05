@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import TripsPage from './features/trips/TripList';
 import DiscoverPage from './features/discover/Discover.jsx';
 import Sidebare from './components/Sidebare/Sidebare.jsx';
@@ -19,6 +19,7 @@ import AdminTripsPage from "./pages/admin/TripsPage";
 
 function App() {
   const { loading, user } = useAuth();
+  const location = useLocation();
   const isAdminArea = location.pathname.startsWith("/admin");
   if (loading) {
     return <div className="p-8 text-center">Loading...</div>;
@@ -32,7 +33,8 @@ function App() {
         <Routes>
           <Route path="/trips" element={<TripsPage />} />
           <Route path="/discover" element={<DiscoverPage />} />
-          <Route path="/admin" element={user ? <AdminSidebare /> : <Navigate to="/login" replace />} >
+          <Route path="/admin" element={ !user ? (<Navigate to="/login" replace />) : 
+            user.roles?.includes("admin") ? (<AdminSidebare />) : (<Navigate to="/profile" replace />)}>
             <Route index element={<DashboardPage />} />
             <Route path="users" element={<UsersPage />} />
             <Route path="trips" element={<AdminTripsPage />} />

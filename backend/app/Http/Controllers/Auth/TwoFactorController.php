@@ -93,7 +93,11 @@ class TwoFactorController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return response()->json(['user' => $user]);
+        return response()->json([
+            'user' => array_merge($user->toArray(), [
+                'roles' => $user->getRoleNames(),
+            ]),
+        ]);
     }
 
     public function disable(Request $request){

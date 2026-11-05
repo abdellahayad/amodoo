@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../features/auth/AuthContext';
 import ChangePasswordForm from '../Forms/ChangePasswordForm';
@@ -128,6 +128,13 @@ export default function ProfilePage() {
                     <div>
                         <h2 className='text-xl font-bold'>{user.name}</h2>
                         <p className='text-xs text-muted-foreground'>{user.email}</p>
+
+                        {user.roles?.includes('admin') && (
+                            <Link to="/admin"
+                                className="inline-flex  mt-3 px-3 py-2 bg-primary text-primary-foreground rounded-lg text-xs">
+                                Admin Dashboard
+                            </Link>
+                        )}
                     </div>
 
                 </div>
