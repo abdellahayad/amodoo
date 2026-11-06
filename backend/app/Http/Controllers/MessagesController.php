@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\broadcastMessage;
 use App\Models\ChannelMembers;
 use App\Models\Channels;
 use App\Models\Messages;
@@ -89,7 +90,7 @@ class MessagesController extends Controller
         }
 
         $message = Messages::create($validated);
-        event(new joinTrip($validated, $message->id));
+        event(new broadcastMessage($validated, $message->id));
         return response()->json($message, 201);
     }
 }

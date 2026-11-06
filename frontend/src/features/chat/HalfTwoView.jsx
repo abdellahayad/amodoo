@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { useAuth } from "../auth/AuthContext";
-import { useEchoPublic, useConnectionStatus } from "@laravel/echo-react";
+import { useEcho, useConnectionStatus } from "@laravel/echo-react";
 
 // debug function
 function ConnectionIndicator() {
@@ -11,9 +11,9 @@ function ConnectionIndicator() {
 
 function HalfTwoView(props) {
   function webSocket() {
-    const { leaveChannel, leave, stopListening, listen } = useEchoPublic(
-      "chatgroup",
-      "joinTrip", // ==new message
+    const { leaveChannel, leave, stopListening, listen } = useEcho(
+      `channel.${props.target}`,
+      "broadcastMessage",
       (e) => {
         console.log(user?.id);
         console.log(e.sender_id);
