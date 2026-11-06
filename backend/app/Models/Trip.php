@@ -56,10 +56,10 @@ class Trip extends Model
         return $this->belongsTo(User::class, 'owner_id');
     }
 
-    // public function members(): HasMany
-    // {
-    //     return $this->hasMany(TripMember::class, 'trip_id');
-    // }
+    public function members(): HasMany
+    {
+        return $this->hasMany(TripMember::class, 'trip_id');
+    }
 
     public function channel() {
         return $this->hasOne(Channels::class, 'trip_id');

@@ -61,7 +61,7 @@ class AdminTripController extends Controller
 
     public function members(Trip $trip)
     {
-        Gate::authorize('viewAny', $trip);
+        Gate::authorize('moderate', $trip);
 
         $members = TripMember::with('ownerUser:id,name,email')
             ->where('trip_id', $trip->id)

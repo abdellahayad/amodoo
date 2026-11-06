@@ -45,7 +45,7 @@ function App() {
       <div className="min-w-0 flex-1">
         <ErrorBoundary>
         <Routes>
-          <Route path="/trips" element={<TripsPage />} />
+          <Route path="/trips" element={<TripPageNew />} />
           <Route path="/discover" element={<DiscoverPage />} />
           <Route path="/admin" element={ !user ? (<Navigate to="/login" replace />) : 
             user.roles?.includes("admin") ? (<AdminSidebare />) : (<Navigate to="/profile" replace />)}>

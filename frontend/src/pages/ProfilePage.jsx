@@ -107,6 +107,13 @@ export default function ProfilePage() {
                     <LogOut size={13} />
                     Sign out
                 </button>
+                {user.roles?.includes('admin') && (
+                    <Link to="/admin"
+                    className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-lg text-white
+                               bg-destructive/90  hover:bg-destructive hover:text-white text-xs font-medium transition">
+                        Admin Dashboard
+                    </Link>
+                )}
             </div>
 
             <div className='max-w-2xl mx-auto px-4 sm:px-6'>
@@ -147,12 +154,6 @@ export default function ProfilePage() {
                     <div className='pb-2 min-w-0 flex-1'>
                         <h2 title={user.name} className=' text-2xl font-bold truncate'>{user.name}</h2>
                         <p title={user.email} className='text-sm text-muted-foreground truncate mt-0.5'>{user.email}</p>
-                        {user.roles?.includes('admin') && (
-                            <Link to="/admin"
-                                className="inline-flex  mt-3 px-3 py-2 bg-primary text-primary-foreground rounded-lg text-xs">
-                                Admin Dashboard
-                            </Link>
-                        )}
                     </div>
 
                 </div>

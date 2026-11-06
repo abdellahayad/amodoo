@@ -11,7 +11,7 @@ import {
   getAdminTrips,
   getAdminTripMembers,
   removeAdminTripMember,
-} from '../../api/adminApi';
+} from '@/api/adminApi';
 
 import AdminNotice from '../../components/admin/AdminNotice';
 import StatusBadge from '../../components/admin/StatusBadge';
