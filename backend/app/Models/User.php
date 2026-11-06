@@ -14,7 +14,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
-
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -29,6 +29,8 @@ class User extends Authenticatable
         'bio',
         'provider',
         'provider_id',
+        'country',
+        'gender',
     ];
 
     protected $hidden = [
@@ -38,12 +40,45 @@ class User extends Authenticatable
         'two_factor_recovery_codes',
     ];
 
-    protected $appends = ['avatar_url'];
+
+    protected static function booted(): void
+    {
+        static::creating(function (User $user) {
+            if (!empty($user->username)) {
+                return;
+            }
+
+            $baseUsername = Str::lower(Str::slug($user->name ?: 'user', '_'));
+
+            $baseUsername = $baseUsername ?: 'user';
+            $username = $baseUsername;
+            $counter = 1;
+
+            while ( static::withTrashed()
+                ->where('username', $username)
+                ->exists()
+            ) {
+                $username = $baseUsername . '_' . $counter;
+                $counter++;
+            }
+
+            $user->username = $username;
+        });
+    }
+
+    protected $appends = ['avatar_url', 'has_password'];
+
+    protected function hasPassword(): Attribute
+    {
+        return Attribute::make(
+            get: fn() => ! is_null($this->password),
+        );
+    }
 
     protected function avatarUrl(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->avatar
+            get: fn() => $this->avatar
                 ? (str_starts_with($this->avatar, 'http')
                     ? $this->avatar
                     : asset('storage/' . $this->avatar))
@@ -67,6 +102,7 @@ class User extends Authenticatable
         ];
     }
 
+    // compent by yadib until we add trip
     public function trips(): HasMany
     {
         return $this->hasMany(Trip::class, "owner_id");

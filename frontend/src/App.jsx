@@ -1,9 +1,9 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import TripsPage from './features/trips/TripList';
+// import TripsPage from './features/trips/TripList';
+// import WorkSpace from './features/trips/WorkSpace';
 import DiscoverPage from './features/discover/Discover.jsx';
 import Sidebare from './components/Sidebare/Sidebare.jsx';
 import MobileNav from './components/MobileNav/MobileNav.jsx';
-import WorkSpace from './features/trips/WorkSpace';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
@@ -12,10 +12,24 @@ import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import { useAuth } from './features/auth/AuthContext';
 import NotFoundPage from './features/auth/NotFoundPage';
 import Chat from './features/chat/Chat';
+import Alerts from './features/alert/alerts';
+import LandingPage from "./pages/LandingPage";
+import TripPageNew from './features/trips/TripPageNew.jsx';
 import UsersPage from './pages/admin/UsersPage';
 import DashboardPage from "./pages/admin/DashboardPage";
 import AdminSidebare from "./components/admin/AdminSidebare";
 import AdminTripsPage from "./pages/admin/TripsPage";
+import { configureEcho } from "@laravel/echo-react";
+
+configureEcho({
+  broadcaster: "reverb",
+  key: import.meta.env.VITE_REVERB_APP_KEY,
+  wsHost: import.meta.env.VITE_REVERB_HOST,
+  wsPort: 9090,
+  wssPort: import.meta.env.VITE_REVERB_PORT,
+  forceTLS: false,
+  enabledTransports: ["ws"],
+});
 
 function App() {
   const { loading, user } = useAuth();
@@ -39,14 +53,16 @@ function App() {
             <Route path="users" element={<UsersPage />} />
             <Route path="trips" element={<AdminTripsPage />} />
           </Route>
-          <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
+          {/* <Route path="/trips/:tripId/workspace" element={<WorkSpace />} /> */}
           <Route path='/login' element={< LoginPage/>}/>
+          <Route path='/' element={< LandingPage/>}/>
           <Route path='/register' element={< RegisterPage />}/>
           <Route path='/profile' element={< ProfilePage/>}/>
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
-          <Route path='/' element={user ? <ProfilePage /> : <LoginPage/>} />
+          {/* <Route path='/' element={user ? <ProfilePage /> : <LoginPage/>} /> */}
           <Route path='*' element={<NotFoundPage />}/>
-          <Route path='/chats' element={<Chat />} />             
+          <Route path='/chats' element={<Chat />} />
+          <Route path='/alerts' element={<Alerts />} />              
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
         </Routes>
         </ErrorBoundary>

@@ -1,0 +1,91 @@
+import { useState, useEffect } from "react";
+import axios from 'axios'
+import StartTrip from "./StartTrip";
+
+function TripPageNew() {
+    const [tab, setTab] = useState("hosted");
+    const [status, setStatus] = useState("all");
+    const [trip, setTrips] = useState([]);
+    const [showForm, setShowForm] = useState(false);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const { data } = await axios.get("/api/trips", {
+                    withCredentials: true,
+                });
+                setTrips(data.data);
+                console.log(data.data);
+            } catch (err) {
+                console.log(err);
+            }
+        }
+        load();
+    }, []);
+
+    const cancelClick = () => {
+        setShowForm(false)
+    }
+
+    return (
+        <div className="m-6">
+            <div className="relative flex">
+                <p className="text-primary font-mono text-[0.6rem] tracking-[0.2rem] uppercase">Your travel workspace</p>
+                <div className="flex absolute right-6 top-2 shadow-md bg-gray-300/30 rounded-md">
+                    <button
+                        onClick={() => setTab("hosted")}
+                        className={`px-4 py-1.5 text-sm ${tab === "hosted" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
+                            }`}>
+                        Trip I Host
+                    </button>
+                    <button
+                        onClick={() => setTab("joined")}
+                        className={`px-4 py-1.5 text-sm ${tab === "joined" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
+                            }`}>
+                        Trip I Joined
+                    </button>
+                </div>
+            </div>
+            <h1 className="text-[3.5rem] mt-2">Trips</h1>
+            <p className="text-gray-600/70">Trips you started — manage who joins, plan together, keep everyone moving.</p>
+            <div className="flex justify-between mt-10 border-b-1 pb-2">
+                <h1 className="font-bold text-[2rem]">Your Trips</h1>
+                <div className="flex items-center gap-3.5 rounded-md">
+                    <div className="flex shadow-md p-1 bg-gray-300/30 rounded-md">
+                        <button
+                            onClick={() => setStatus("all")}
+                            className={`px-4 py-1.5 text-sm rounded-l-md bg ${status === "all" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
+                                }`}>
+                            All
+                        </button>
+                        <button
+                            onClick={() => setStatus("planning")}
+                            className={`px-4 py-1.5 text-sm ${status === "planning" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
+                                }`}>
+                            Planning
+                        </button>
+                        <button
+                            onClick={() => setStatus("confirmed")}
+                            className={`px-4 py-1.5 text-sm ${status === "confirmed" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
+                                }`}>
+                            Confirmed
+                        </button>
+                        <button
+                            onClick={() => setStatus("past")}
+                            className={`px-4 py-1.5 text-sm rounded-r-md  ${status === "past" ? "shadow-md rounded-md bg-primary/10 text-primary" : ""
+                                }`}>
+                            Past
+                        </button>
+                    </div>
+                    <button className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm ml-3.5" onClick={() => { setShowForm(true) }}>Start Trip</button>
+                </div>
+            </div>
+            <div>
+                {/* cards place */}
+            </div>
+            {showForm && <StartTrip cancelClick={cancelClick} />}
+        </div>
+    );
+}
+
+export default TripPageNew;

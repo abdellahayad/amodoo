@@ -140,14 +140,14 @@ export default function ForgotPasswordPage() {
                             <p className="text-slate-500 text-sm mt-1">we sent a 6-digit code to {email}</p>
                         </div>
 
-                        <form onSubmit={handleVerifyCode} className='flex flex-col'>
+                        <form onSubmit={handleVerifyCode} className='flex flex-col '>
                             <input
                                 value={code}
                                 onChange={(e) => setCode(e.target.value)}
                                 maxLength={6}
                                 placeholder='123456'
                                 required
-                                className='w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] transition-all font-mono tracking-[0.5em]'
+                                className='w-full border text-center border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] transition-all font-mono tracking-[0.5em]'
 
                             />
                             <div className="min-h-5 my-1">

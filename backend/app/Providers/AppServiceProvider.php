@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Channels;
 use App\Models\User;
+use App\Observers\ChannelObserver;
 use App\Policies\UserPolicy;
 use App\Policies\RolePolicy;
 use App\Models\Trip;
@@ -29,5 +31,6 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Trip::class, TripPolicy::class);
         Gate::policy(Role::class, RolePolicy::class);
+        Channels::observe(ChannelObserver::class);
     }
 }
