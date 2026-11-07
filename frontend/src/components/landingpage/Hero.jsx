@@ -1,4 +1,5 @@
 import Stats from "./Stats";
+import { Link } from 'react-router-dom'
 
 export default function Hero() {
   return (
@@ -27,12 +28,12 @@ export default function Hero() {
             </p>
 
             <div className="flex gap-3">
-              <button className="inline-flex items-center gap-2 rounded-full bg-[#2fd6a7] px-[22px] py-3 text-sm font-semibold text-[#05231c] transition hover:bg-[#17b98d]">
-                Explore Trips →
+              <button className="inline-flex items-center gap-2 rounded-full bg-[#2fd6a7] px-[22px] py-3 text-sm font-semibold  transition hover:bg-[#17b98d]">
+                <Link className="text-[#05231c]" to="/discover">Explore Trips</Link>
               </button>
 
               <button className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-transparent px-[22px] py-3 text-sm font-semibold text-white transition hover:bg-white/10">
-                Create a Trip
+                <Link  to="/trips">Create a Trip</Link>
               </button>
             </div>
           </div>

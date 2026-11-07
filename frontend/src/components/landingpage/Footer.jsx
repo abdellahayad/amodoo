@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export default function Footer() {
   return (
     <footer className="rounded-t-[32px] bg-[#00401A] px-8 py-[60px] pb-6 text-center text-[#cfd8d4]">
@@ -20,28 +22,17 @@ export default function Footer() {
           <div className="mt-5 flex justify-center gap-3">
 
             <button className="rounded-full bg-[#2fd6a7] px-[22px] py-3 text-sm font-semibold text-[#05231c]">
-              Explore Trips
+              <Link className="text-[#05231c]" to="/discover">Explore Trips</Link>
             </button>
 
             <button className="rounded-full border border-white/50 bg-transparent px-[22px] py-3 text-sm font-semibold text-white">
-              Create a Trip
+              <Link  to="/trips">Create a Trip</Link>
             </button>
 
           </div>
 
 
-          <div className="my-10 flex flex-wrap justify-center gap-[30px] text-[13px]">
-
-            <span>Home</span>
-            <span>Trips</span>
-            <span>Groups</span>
-            <span>About</span>
-            <span>Contact</span>
-
-          </div>
-
-
-          <div className="flex flex-wrap justify-between gap-2 border-t border-grey pt-[18px] text-xs">
+          <div className="mt-5 flex flex-wrap justify-between gap-2 border-t border-grey pt-[18px] text-xs">
 
             <span>
               © 2026 WanderMatch. All rights reserved.
