@@ -53,6 +53,10 @@ class SocialAuthController extends Controller
             }
                 
         }
+        
+        if ($user->isBanned()) {
+            return redirect('http://localhost:8080/login?error=banned');
+        }
 
         if ($user->two_factor_confirmed_at) {
             $request->session()->put('2fa:user:id', $user->id);

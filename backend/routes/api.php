@@ -1,8 +1,9 @@
 <?php
-
-use App\Http\Controllers\Api\ItineraryItemController;
-use App\Http\Controllers\Api\TripController;
+// compent by yadib until we add trip
+// use App\Http\Controllers\Api\ItineraryItemController;
+use App\Http\Controllers\TripController;
 use App\Http\Controllers\Api\TripMemberController;
+// use App\Models\Trip;
 use App\Http\Controllers\ChannelMembersController;
 use App\Http\Controllers\ChannelsController;
 use App\Http\Controllers\freindsController;
@@ -13,32 +14,41 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PasswordResetController;
-use App\Models\Trip;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\Api\LandingStatsController;
-
-
-Route::get('/landing-stats', [LandingStatsController::class, 'index']);
-Route::get('/admin/roles', [RoleController::class, 'index']);
-Route::get('/admin/roles/{role}', [RoleController::class, 'show']);
-Route::put('/admin/roles/{role}/permissions', [RoleController::class, 'updatePermissions']);
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminTripController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-Route::post('/token', [AuthController::class, 'token']);
 Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify']);
 
 Route::get('/ping', function () {
     return response()->json(['message' => 'Laravel is connected!']);
 });
- // ****************** Trips    
-    Route::get('/trips/stats',    [TripController::class, 'stats']);
-    Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
-    Route::apiResource('trips', TripController::class);
+// compent by yadib until we add trip
 
-Route::middleware('auth:sanctum')->group(function() {
+// ****************** Trips    
+// Route::get('/trips/stats',    [TripController::class, 'stats']);
+// Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
+// Route::apiResource('trips', TripController::class);
+
+Route::get('/trips/{trip}/members', [TripMemberController::class, 'index']);
+Route::post('/trips/{trip}/members', [TripMemberController::class, 'store']);
+Route::put('/trips/{trip}/members/{member}', [TripMemberController::class, 'update']);
+Route::delete('/trips/{trip}/members/{member}', [TripMemberController::class, 'destroy']);
+
+Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
+    
+    // admin --
+    Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
     Route::apiResource('admin/users', UserController::class);
+    Route::post('/admin/users/{user}/ban', [UserController::class, 'ban']);
+    Route::get('/admin/trips/{trip}/members', [AdminTripController::class,'members']);
+    Route::delete('/admin/trips/{trip}/members/{membership}', [AdminTripController::class,'removeMember']);
+    Route::get('/admin/trips', [AdminTripController::class, 'index']);
+    Route::delete('/admin/trips/{trip}', [AdminTripController::class, 'destroy']);
+    //----
+
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
 
@@ -52,41 +62,46 @@ Route::middleware('auth:sanctum')->group(function() {
     Route::post('/2fa/confirm', [TwoFactorController::class, 'confirm']);
     Route::post('/2fa/disable', [TwoFactorController::class, 'disable']);
 
+    // ****************** Trips
+    Route::apiResource('trips', TripController::class);
+
+
     // ****************** Messages
     Route::get('/messages/{type}/{id}', [MessagesController::class, 'index']);
     Route::post('/message', [MessagesController::class, 'store']);
-    
-    
+
+
     // ****************** channels
     Route::get('/channels', [ChannelsController::class, 'index']);
     Route::post('/channels', [ChannelsController::class, 'store']);
-    Route::delete('/channels/{id}', [ChannelsController::class, 'destroy']);       
-    
+    Route::delete('/channels/{id}', [ChannelsController::class, 'destroy']);
+
     // ****************** channels
     Route::get('/members/{channel_id}', [ChannelMembersController::class, 'index']);
     Route::post('/members', [ChannelMembersController::class, 'store']);
     Route::delete('/members/{id}', [ChannelMembersController::class, 'destroy']);
-    
+
     // ****************** freinds
     Route::get('/friends', [freindsController::class, 'index']);
     Route::post('/friends', [freindsController::class, 'store']);
     Route::delete('/friends/{id}', [freindsController::class, 'destroy']);
-    
+
     // ****************** Notifications
     Route::get('/notifications', [NotificationsController::class, 'index'])->middleware('auth');
     Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
-    Route::delete('/notifications', [NotificationsController::class, 'destroy'])->middleware('auth');
+    Route::delete('/notifications/{id}', [NotificationsController::class, 'destroy'])->middleware('auth');
 
-   
 
-    // ****************** Trip Itinirary
-    Route::apiResource('trips.itinerary', ItineraryItemController::class)->except(['show']);
+    // compent by yadib until we add trip
 
-    // ****************** Trip Members
-    Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
+    // // ****************** Trip Itinirary
+    // Route::apiResource('trips.itinerary', ItineraryItemController::class)->except(['show']);
+
+    // // ****************** Trip Members
+    // Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
 });
+Route::get('/users/{id}', [ProfileController::class, 'publicProfile']);
 
-Route::get('/users/{user}', [ProfileController::class, 'publicProfile']);
 
 Route::middleware('throttle:5,1')->group(function () {
     Route::post('/forgot-password', [PasswordResetController::class, 'sendCode']);
