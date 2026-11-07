@@ -12,8 +12,6 @@ run: build up
 
 up:
 	$(DC) up -d
-	$(DC) exec -itd backend php artisan queue:work
-	$(DC) exec -itd backend php artisan reverb:start 
 
 # setup: build up
 # 	$(DC) exec backend chmod -R 775 storage bootstrap/cache
