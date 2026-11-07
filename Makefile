@@ -10,6 +10,8 @@ up:
 	$(DC) exec backend chmod -R 775 storage bootstrap/cache
 	$(MAKE) artisan cmd="storage:link --force"
 	$(MAKE) artisan cmd="migrate --force --seed"
+	docker exec -it wandermatch_backend artisan cmd="queue:work &"
+	docker exec -it wandermatch_backend artisan cmd="reverb:start &"
 
 # setup: build up
 # 	$(DC) exec backend chmod -R 775 storage bootstrap/cache
