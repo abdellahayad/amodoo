@@ -7,6 +7,8 @@ use App\Models\User;
 use App\Observers\ChannelObserver;
 use App\Policies\UserPolicy;
 use App\Policies\RolePolicy;
+use App\Models\Trip;
+use App\Policies\TripPolicy;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use Spatie\Permission\Models\Role;
@@ -27,6 +29,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(Trip::class, TripPolicy::class);
         Gate::policy(Role::class, RolePolicy::class);
         Channels::observe(ChannelObserver::class);
     }

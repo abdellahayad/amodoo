@@ -37,4 +37,17 @@ class UserPolicy
     {
         return $authUser->hasRole('admin') && $authUser->id !== $targetUser->id;
     }
+    
+    public function ban(User $authUser, User $targetUser): bool
+    {
+        if ($authUser->id === $targetUser->id) {
+            return false;
+        }
+
+        if ($targetUser->hasRole('admin')) {
+            return false;
+        }
+
+        return $authUser->hasAnyRole(['admin', 'moderator']);
+    }
 }

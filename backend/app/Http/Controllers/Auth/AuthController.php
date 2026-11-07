@@ -32,7 +32,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return response()->json([
-            'user' => $user,
+            'user' => $this->formatUser($user),
         ], 201);
     }
 
@@ -51,6 +51,17 @@ class AuthController extends Controller
 
         $user = Auth::user();
 
+        if ($user->isBanned()) {
+            $message = $user->banMessage();
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                'email' => [$message],
+            ]);
+        }
+
         if ($user->two_factor_confirmed_at) {
             Auth::guard('web')->logout();
 
@@ -64,7 +75,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return response()->json([
-            'user' => Auth::user(),
+            'user' => $this->formatUser($user),
         ]);
     }
 
@@ -82,9 +93,20 @@ class AuthController extends Controller
 
     public function me(Request $request)
     {
+        $user = $request->user();
+
         return response()->json([
-            'user' => $request->user(),
-            
+            'user' => $this->formatUser($user),
         ]);
+    }
+
+    private function formatUser(User $user)
+    {
+        return array_merge(
+            $user->toArray(),
+            [
+                'roles' => $user->getRoleNames(),
+            ]
+        );
     }
 }

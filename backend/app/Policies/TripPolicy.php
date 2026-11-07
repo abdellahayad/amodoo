@@ -8,6 +8,20 @@ use App\Models\User;
 
 class TripPolicy
 {
+    public function viewAny(User $user): bool
+    {
+        return $user->hasAnyRole(['admin', 'moderator']);
+    }
+
+    public function moderate(User $user, Trip $trip): bool
+    {
+        return $user->hasAnyRole(['admin', 'moderator']);
+    }
+
+    public function adminDelete(User $user, Trip $trip): bool
+    {
+        return $user->hasRole('admin');
+    }
     public function view(User $user, Trip $trip): bool
     {
         // return TripMember::where('trip_id', $trip->id)

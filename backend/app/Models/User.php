@@ -107,4 +107,20 @@ class User extends Authenticatable
     {
         return $this->hasMany(Trip::class, "owner_id");
     }
+    
+    public function isBanned(): bool
+    {
+        if (! $this->banned_at) {
+            return false;
+        }
+
+        return $this->banned_until === null || $this->banned_until->isFuture();
+    }
+
+    public function banMessage(): string
+    {
+        return $this->banned_until
+            ? 'Your account is suspended until ' . $this->banned_until->toDayDateTimeString() . '.'
+            : 'Your account has been permanently banned.';
+    }
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../features/auth/AuthContext';
 import ChangePasswordForm from '../Forms/ChangePasswordForm';
@@ -131,6 +131,13 @@ export default function ProfilePage() {
                     <LogOut size={13} />
                     Sign out
                 </button>
+                {user.roles?.includes('admin') && (
+                    <Link to="/admin"
+                    className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-lg text-white
+                               bg-destructive/90  hover:bg-destructive hover:text-white text-xs font-medium transition">
+                        Admin Dashboard
+                    </Link>
+                )}
             </div>
 
             <div className='max-w-2xl mx-auto px-4 sm:px-6'>

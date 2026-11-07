@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 // import TripsPage from './features/trips/TripList';
 // import WorkSpace from './features/trips/WorkSpace';
 import DiscoverPage from './features/discover/Discover.jsx';
@@ -15,6 +15,10 @@ import Chat from './features/chat/Chat';
 import Alerts from './features/alert/alerts';
 import LandingPage from "./pages/LandingPage";
 import TripPageNew from './features/trips/TripPageNew.jsx';
+import UsersPage from './pages/admin/UsersPage';
+import DashboardPage from "./pages/admin/DashboardPage";
+import AdminSidebare from "./components/admin/AdminSidebare";
+import AdminTripsPage from "./pages/admin/TripsPage";
 import { configureEcho } from "@laravel/echo-react";
 import TermsOfService from './pages/TermsOfService.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
@@ -31,18 +35,26 @@ configureEcho({
 
 function App() {
   const { loading, user } = useAuth();
+  const location = useLocation();
+  const isAdminArea = location.pathname.startsWith("/admin");
   if (loading) {
     return <div className="p-8 text-center">Loading...</div>;
   }
 
   return (
     <div className="flex min-h-screen">
-      {user && <Sidebare />}
+      {user && !isAdminArea && <Sidebare />}
       <div className="min-w-0 flex-1">
         <ErrorBoundary>
         <Routes>
           <Route path="/trips" element={<TripPageNew />} />
           <Route path="/discover" element={<DiscoverPage />} />
+          <Route path="/admin" element={ !user ? (<Navigate to="/login" replace />) : 
+            user.roles?.includes("admin") ? (<AdminSidebare />) : (<Navigate to="/profile" replace />)}>
+            <Route index element={<DashboardPage />} />
+            <Route path="users" element={<UsersPage />} />
+            <Route path="trips" element={<AdminTripsPage />} />
+          </Route>
           {/* <Route path="/trips/:tripId/workspace" element={<WorkSpace />} /> */}
           <Route path='/login' element={< LoginPage/>}/>
           <Route path='/register' element={< RegisterPage />}/>
@@ -58,7 +70,7 @@ function App() {
         </Routes>
         </ErrorBoundary>
       </div>
-      {user && <MobileNav />}
+      {user && !isAdminArea && <MobileNav />}
     </div>
   )
 }
