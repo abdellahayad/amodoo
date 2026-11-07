@@ -39,6 +39,7 @@ function StartTrip(props){
         formData.append("start_date", startDay.toLocaleDateString("en-CA"));
         formData.append("end_date", new Date(endDay).toLocaleDateString("en-CA"));
         formData.append("cover", cover);
+        formData.append("stat", "planning");
 
         try {
             const { data } = await axios.post("/api/trips", formData, {
@@ -46,6 +47,7 @@ function StartTrip(props){
             });
 
             console.log("Trip created:", data.data);
+            props.onCreate();
         } catch (err) {
             console.log(err.response?.data || err.message);
         }
@@ -136,7 +138,8 @@ function StartTrip(props){
                     />
                 </div>
                 <div className="px-2 my-4 flex justify-center items-center">
-                    <button 
+                    <button
+                        type='button'
                         onClick={props.cancelClick}
                         className="w-1/5 shadow-md transition-colors hover:bg-gray-400/50 rounded-md bg-gray-400/80 text-card py-2 text-sm"
                     >Cancel</button>

@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 
 class ProfileController extends Controller
 {
@@ -20,7 +21,7 @@ class ProfileController extends Controller
     {
         $validated = $request->validate([
             'name' => ['sometimes', 'required', 'string', 'max:25', 'min:2', 'regex:/^[\pL\s\-.\']+$/u'],
-            'bio' => ['sometimes', 'nullable', 'string', 'max:1000'],
+            'bio' => ['sometimes', 'nullable', 'string', 'max:500'],
             'country' => ['sometimes', 'nullable', 'string', 'max:30'],
             'gender' => ['sometimes', 'nullable', 'in:male,female'],
         ]);
@@ -53,19 +54,22 @@ class ProfileController extends Controller
         ]);
     }
 
-    public function publicProfile(User $user)
+    public function publicProfile($id)
     {
+        $user = User::findOrFail($id); // 404 automatically if not found
+
         return response()->json([
             'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'bio' => $user->bio,
+                'id'         => $user->id,
+                'name'       => $user->name,
+                'username'   => $user->username,
+                'bio'        => $user->bio,
                 'avatar_url' => $user->avatar_url,
+                'country'    => $user->country,
+                'gender'     => $user->gender,
                 'created_at' => $user->created_at,
-                'country' => $user->country,
-                'gender' => $user->gender,
-            ]
-        ]); 
+            ],
+        ]);
     }
 
     public function changePassword(Request $request)
@@ -80,7 +84,8 @@ class ProfileController extends Controller
 
         $request->validate([
             'current_password' => ['required', 'string'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', 'confirmed', Password::min(12)->letters()->mixedCase()->numbers()->symbols()],
+
         ]);
 
         if (! Hash::check($request->current_password, $user->password)) {
