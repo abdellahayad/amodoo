@@ -51,9 +51,10 @@ function HalfTwoView(props) {
             key={v.id}
             className={`flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}
           >
+            <img src="../../../public/images/image1.jpg" alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2`}/>
             <div
               className={`max-w-xs md:max-w-md rounded-2xl
-                            ${Number(v.sender_id) === Number(user?.id) ? "rounded-br-none" : "rounded-bl-none"}
+                            ${Number(v.sender_id) === Number(user?.id) ? "rounded-br-none order-1" : "rounded-bl-none order-2"}
                             bg-card px-4 py-2`}
             >
               {v.body}
