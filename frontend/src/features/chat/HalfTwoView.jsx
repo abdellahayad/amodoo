@@ -14,7 +14,8 @@ function HalfTwoView(props) {
   const [messageInput, setMessageInput] = useState("");
   const messagesEndRef = useRef(null);
   const { user } = useAuth();
-  const [img, setImg] = useState(user?.avatar);
+  // const [img, setImg] = useState(user?.avatar);
+  // const [selectedUser, setSelectedUser] = useState(null);
 
   function webSocket() {
     const { user } = useAuth();
@@ -58,8 +59,9 @@ function HalfTwoView(props) {
                   v.avatar.startsWith("https")?
                     v.avatar 
                     : "http://localhost:8080/storage/" + v.avatar 
-                  : "../../../public/images/default-avatar.png"}
+                  : v.sender_id == user?.id ? "http://localhost:8080/storage/" + user?.avatar : "../../../public/images/default-avatar.png"}
               `}
+              // onClick={() => setSelectedUser(v)}
               alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2`}
             />
             <div className={`${Number(v.sender_id) === Number(user?.id) ? "order-1": "order-2"}`}>
@@ -127,3 +129,78 @@ function HalfTwoView(props) {
 }
 
 export default HalfTwoView;
+
+
+
+// {selectedUser && (
+//               <div
+//                   className="fixed inset-0 z-40"
+//                   onClick={() => setSelectedUser(null)}
+//               >
+//                   <div
+//                       className="absolute top-1/2 left-1/2 -translate-x-1/2
+//                                 -translate-y-1/2 w-72 rounded-xl
+//                                 bg-[#202225] text-white shadow-2xl
+//                                 border border-[#3F4147] overflow-hidden"
+//                       onClick={(e) => e.stopPropagation()}
+//                   >
+//                       {/* Cover */}
+//                       <div className="h-20 bg-[#5865F2] relative">
+
+//                           {/* Avatar centered */}
+//                           <img
+//                               src={
+//                                   selectedUser.avatar
+//                                       ? (selectedUser.avatar.startsWith("https")
+//                                           ? selectedUser.avatar
+//                                           : `http://localhost:8080/storage/${selectedUser.avatar}`)
+//                                       : "/images/default-avatar.png"
+//                               }
+//                               className="absolute left-1/2 -bottom-10
+//                                         -translate-x-1/2 w-20 h-20
+//                                         rounded-full border-4 border-[#202225]
+//                                         object-cover"
+//                           />
+
+//                       </div>
+
+//                       <div className="pt-12 px-5 pb-5 text-center">
+
+//                           {/* Username */}
+//                           <h3 className="font-bold text-xl">
+//                               {selectedUser.username}
+//                           </h3>
+
+//                           <p className="text-xs text-gray-400 mt-1">
+//                               {selectedUser.status || "Offline"}
+//                           </p>
+
+//                           <hr className="border-gray-600 my-4" />
+
+//                           {/* About */}
+//                           <div className="text-left">
+//                               <p className="text-xs text-gray-400 mb-2">
+//                                   ABOUT ME
+//                               </p>
+
+//                               <p className="text-sm text-gray-200">
+//                                   {selectedUser.bio || "No description available."}
+//                               </p>
+//                           </div>
+
+//                           <hr className="border-gray-600 my-4" />
+
+//                           {/* Close */}
+//                           <button
+//                               onClick={() => setSelectedUser(null)}
+//                               className="w-full bg-[#5865F2] hover:bg-[#4752C4]
+//                                         rounded-lg py-2 text-sm font-medium
+//                                         transition-colors"
+//                           >
+//                               Close
+//                           </button>
+
+//                       </div>
+//                   </div>
+//               </div>
+//           )}
