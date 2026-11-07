@@ -8,15 +8,16 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255', 'min:2', 'regex:/^[\pL\s\-.\']+$/u'],
-            'email' => ['required','email:rfc', 'string', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'name' => ['required', 'string', 'max:25', 'min:2', 'regex:/^[\pL\s\-.\']+$/u'],
+            'email' => ['required','email:rfc', 'string', 'max:40', 'unique:users,email'],
+            'password' => ['required', 'string', 'confirmed', Password::min(12)->letters()->mixedCase()->numbers()->symbols()],
         ]);
 
         $user = User::create([

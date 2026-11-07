@@ -1,0 +1,770 @@
+[
+    {
+        "id": "0",
+        "country": "Afghanistan 🇦🇫"
+    },
+    {
+        "id": "1",
+        "country": "Albania 🇦🇱"
+    },
+    {
+        "id": "2",
+        "country": "Algeria 🇩🇿"
+    },
+    {
+        "id": "3",
+        "country": "Andorra 🇦🇩"
+    },
+    {
+        "id": "4",
+        "country": "Angola 🇦🇴"
+    },
+    {
+        "id": "5",
+        "country": "Antigua and Barbuda 🇦🇬"
+    },
+    {
+        "id": "6",
+        "country": "Argentina 🇦🇷"
+    },
+    {
+        "id": "7",
+        "country": "Armenia 🇦🇲"
+    },
+    {
+        "id": "8",
+        "country": "Australia 🇦🇺"
+    },
+    {
+        "id": "9",
+        "country": "Austria 🇦🇹"
+    },
+    {
+        "id": "10",
+        "country": "Azerbaijan 🇦🇿"
+    },
+    {
+        "id": "11",
+        "country": "Bahamas 🇧🇸"
+    },
+    {
+        "id": "12",
+        "country": "Bahrain 🇧🇭"
+    },
+    {
+        "id": "13",
+        "country": "Bangladesh 🇧🇩"
+    },
+    {
+        "id": "14",
+        "country": "Barbados 🇧🇧"
+    },
+    {
+        "id": "15",
+        "country": "Belarus 🇧🇾"
+    },
+    {
+        "id": "16",
+        "country": "Belgium 🇧🇪"
+    },
+    {
+        "id": "17",
+        "country": "Belize 🇧🇿"
+    },
+    {
+        "id": "18",
+        "country": "Benin 🇧🇯"
+    },
+    {
+        "id": "19",
+        "country": "Bhutan 🇧🇹"
+    },
+    {
+        "id": "20",
+        "country": "Bolivia 🇧🇴"
+    },
+    {
+        "id": "21",
+        "country": "Bosnia and Herzegovina 🇧🇦"
+    },
+    {
+        "id": "22",
+        "country": "Botswana 🇧🇼"
+    },
+    {
+        "id": "23",
+        "country": "Brazil 🇧🇷"
+    },
+    {
+        "id": "24",
+        "country": "Brunei 🇧🇳"
+    },
+    {
+        "id": "25",
+        "country": "Bulgaria 🇧🇬"
+    },
+    {
+        "id": "26",
+        "country": "Burkina Faso 🇧🇫"
+    },
+    {
+        "id": "27",
+        "country": "Burundi 🇧🇮"
+    },
+    {
+        "id": "28",
+        "country": "Cabo Verde 🇨🇻"
+    },
+    {
+        "id": "29",
+        "country": "Cambodia 🇰🇭"
+    },
+    {
+        "id": "30",
+        "country": "Cameroon 🇨🇲"
+    },
+    {
+        "id": "31",
+        "country": "Canada 🇨🇦"
+    },
+    {
+        "id": "32",
+        "country": "Central African Republic 🇨🇫"
+    },
+    {
+        "id": "33",
+        "country": "Chad 🇹🇩"
+    },
+    {
+        "id": "34",
+        "country": "Chile 🇨🇱"
+    },
+    {
+        "id": "35",
+        "country": "China 🇨🇳"
+    },
+    {
+        "id": "36",
+        "country": "Colombia 🇨🇴"
+    },
+    {
+        "id": "37",
+        "country": "Comoros 🇰🇲"
+    },
+    {
+        "id": "38",
+        "country": "Costa Rica 🇨🇷"
+    },
+    {
+        "id": "39",
+        "country": "Côte d'Ivoire 🇨🇮"
+    },
+    {
+        "id": "40",
+        "country": "Croatia 🇭🇷"
+    },
+    {
+        "id": "41",
+        "country": "Cuba 🇨🇺"
+    },
+    {
+        "id": "42",
+        "country": "Cyprus 🇨🇾"
+    },
+    {
+        "id": "43",
+        "country": "Czech Republic (Czechia) 🇨🇿"
+    },
+    {
+        "id": "44",
+        "country": "Denmark 🇩🇰"
+    },
+    {
+        "id": "45",
+        "country": "Djibouti 🇩🇯"
+    },
+    {
+        "id": "46",
+        "country": "Dominica 🇩🇲"
+    },
+    {
+        "id": "47",
+        "country": "Dominican Republic 🇩🇴"
+    },
+    {
+        "id": "48",
+        "country": "Ecuador 🇪🇨"
+    },
+    {
+        "id": "49",
+        "country": "Egypt 🇪🇬"
+    },
+    {
+        "id": "50",
+        "country": "El Salvador 🇸🇻"
+    },
+    {
+        "id": "51",
+        "country": "Equatorial Guinea 🇬🇶"
+    },
+    {
+        "id": "52",
+        "country": "Eritrea 🇪🇷"
+    },
+    {
+        "id": "53",
+        "country": "Estonia 🇪🇪"
+    },
+    {
+        "id": "54",
+        "country": "Eswatini 🇸🇿"
+    },
+    {
+        "id": "55",
+        "country": "Ethiopia 🇪🇹"
+    },
+    {
+        "id": "56",
+        "country": "Fiji 🇫🇯"
+    },
+    {
+        "id": "57",
+        "country": "Finland 🇫🇮"
+    },
+    {
+        "id": "58",
+        "country": "France 🇫🇷"
+    },
+    {
+        "id": "59",
+        "country": "Gabon 🇬🇦"
+    },
+    {
+        "id": "60",
+        "country": "Gambia 🇬🇲"
+    },
+    {
+        "id": "61",
+        "country": "Georgia 🇬🇪"
+    },
+    {
+        "id": "62",
+        "country": "Germany 🇩🇪"
+    },
+    {
+        "id": "63",
+        "country": "Ghana 🇬🇭"
+    },
+    {
+        "id": "64",
+        "country": "Greece 🇬🇷"
+    },
+    {
+        "id": "65",
+        "country": "Grenada 🇬🇩"
+    },
+    {
+        "id": "66",
+        "country": "Guatemala 🇬🇹"
+    },
+    {
+        "id": "67",
+        "country": "Guinea 🇬🇳"
+    },
+    {
+        "id": "68",
+        "country": "Guinea-Bissau 🇬🇼"
+    },
+    {
+        "id": "69",
+        "country": "Guyana 🇬🇾"
+    },
+    {
+        "id": "70",
+        "country": "Haiti 🇭🇹"
+    },
+    {
+        "id": "71",
+        "country": "Holy See (Vatican City) 🇻🇦"
+    },
+    {
+        "id": "72",
+        "country": "Honduras 🇭🇳"
+    },
+    {
+        "id": "73",
+        "country": "Hungary 🇭🇺"
+    },
+    {
+        "id": "74",
+        "country": "Iceland 🇮🇸"
+    },
+    {
+        "id": "75",
+        "country": "India 🇮🇳"
+    },
+    {
+        "id": "76",
+        "country": "Indonesia 🇮🇩"
+    },
+    {
+        "id": "77",
+        "country": "Iran 🇮🇷"
+    },
+    {
+        "id": "78",
+        "country": "Iraq 🇮🇶"
+    },
+    {
+        "id": "79",
+        "country": "Ireland 🇮🇪"
+    },
+    {
+        "id": "80",
+        "country": "Italy 🇮🇹"
+    },
+    {
+        "id": "81",
+        "country": "Jamaica 🇯🇲"
+    },
+    {
+        "id": "82",
+        "country": "Japan 🇯🇵"
+    },
+    {
+        "id": "83",
+        "country": "Jordan 🇯🇴"
+    },
+    {
+        "id": "84",
+        "country": "Kazakhstan 🇰🇿"
+    },
+    {
+        "id": "85",
+        "country": "Kenya 🇰🇪"
+    },
+    {
+        "id": "86",
+        "country": "Kiribati 🇰🇮"
+    },
+    {
+        "id": "87",
+        "country": "Kuwait 🇰🇼"
+    },
+    {
+        "id": "88",
+        "country": "Kyrgyzstan 🇰🇬"
+    },
+    {
+        "id": "89",
+        "country": "Laos 🇱🇦"
+    },
+    {
+        "id": "90",
+        "country": "Latvia 🇱🇻"
+    },
+    {
+        "id": "91",
+        "country": "Lebanon 🇱🇧"
+    },
+    {
+        "id": "92",
+        "country": "Lesotho 🇱🇸"
+    },
+    {
+        "id": "93",
+        "country": "Liberia 🇱🇷"
+    },
+    {
+        "id": "94",
+        "country": "Libya 🇱🇾"
+    },
+    {
+        "id": "95",
+        "country": "Liechtenstein 🇱🇮"
+    },
+    {
+        "id": "96",
+        "country": "Lithuania 🇱🇹"
+    },
+    {
+        "id": "97",
+        "country": "Luxembourg 🇱🇺"
+    },
+    {
+        "id": "98",
+        "country": "Madagascar 🇲🇬"
+    },
+    {
+        "id": "99",
+        "country": "Malawi 🇲🇼"
+    },
+    {
+        "id": "100",
+        "country": "Malaysia 🇲🇾"
+    },
+    {
+        "id": "101",
+        "country": "Maldives 🇲🇻"
+    },
+    {
+        "id": "102",
+        "country": "Mali 🇲🇱"
+    },
+    {
+        "id": "103",
+        "country": "Malta 🇲🇹"
+    },
+    {
+        "id": "104",
+        "country": "Marshall Islands 🇲🇭"
+    },
+    {
+        "id": "105",
+        "country": "Mauritania 🇲🇷"
+    },
+    {
+        "id": "106",
+        "country": "Mauritius 🇲🇺"
+    },
+    {
+        "id": "107",
+        "country": "Mexico 🇲🇽"
+    },
+    {
+        "id": "108",
+        "country": "Micronesia 🇫🇲"
+    },
+    {
+        "id": "109",
+        "country": "Moldova 🇲🇩"
+    },
+    {
+        "id": "110",
+        "country": "Monaco 🇲🇨"
+    },
+    {
+        "id": "111",
+        "country": "Mongolia 🇲🇳"
+    },
+    {
+        "id": "112",
+        "country": "Montenegro 🇲🇪"
+    },
+    {
+        "id": "113",
+        "country": "Morocco 🇲🇦"
+    },
+    {
+        "id": "114",
+        "country": "Mozambique 🇲🇿"
+    },
+    {
+        "id": "115",
+        "country": "Myanmar 🇲🇲"
+    },
+    {
+        "id": "116",
+        "country": "Namibia 🇳🇦"
+    },
+    {
+        "id": "117",
+        "country": "Nauru (Naoero) 🇳🇷"
+    },
+    {
+        "id": "118",
+        "country": "Nepal 🇳🇵"
+    },
+    {
+        "id": "119",
+        "country": "Netherlands 🇳🇱"
+    },
+    {
+        "id": "120",
+        "country": "New Zealand 🇳🇿"
+    },
+    {
+        "id": "121",
+        "country": "Nicaragua 🇳🇮"
+    },
+    {
+        "id": "122",
+        "country": "Niger 🇳🇪"
+    },
+    {
+        "id": "123",
+        "country": "Nigeria 🇳🇬"
+    },
+    {
+        "id": "124",
+        "country": "North Korea 🇰🇵"
+    },
+    {
+        "id": "125",
+        "country": "North Macedonia 🇲🇰"
+    },
+    {
+        "id": "126",
+        "country": "Norway 🇳🇴"
+    },
+    {
+        "id": "127",
+        "country": "Oman 🇴🇲"
+    },
+    {
+        "id": "128",
+        "country": "Pakistan 🇵🇰"
+    },
+    {
+        "id": "129",
+        "country": "Palau 🇵🇼"
+    },
+    {
+        "id": "130",
+        "country": "Panama 🇵🇦"
+    },
+    {
+        "id": "131",
+        "country": "Papua New Guinea 🇵🇬"
+    },
+    {
+        "id": "132",
+        "country": "Paraguay 🇵🇾"
+    },
+    {
+        "id": "133",
+        "country": "Peru 🇵🇪"
+    },
+    {
+        "id": "134",
+        "country": "Philippines 🇵🇭"
+    },
+    {
+        "id": "135",
+        "country": "Poland 🇵🇱"
+    },
+    {
+        "id": "136",
+        "country": "Portugal 🇵🇹"
+    },
+    {
+        "id": "137",
+        "country": "Qatar 🇶🇦"
+    },
+    {
+        "id": "138",
+        "country": "Republic of the Congo 🇨🇬"
+    },
+    {
+        "id": "139",
+        "country": "Romania 🇷🇴"
+    },
+    {
+        "id": "140",
+        "country": "Russia 🇷🇺"
+    },
+    {
+        "id": "141",
+        "country": "Rwanda 🇷🇼"
+    },
+    {
+        "id": "142",
+        "country": "Saint Kitts and Nevis 🇰🇳"
+    },
+    {
+        "id": "143",
+        "country": "Saint Lucia 🇱🇨"
+    },
+    {
+        "id": "144",
+        "country": "Samoa 🇼🇸"
+    },
+    {
+        "id": "145",
+        "country": "San Marino 🇸🇲"
+    },
+    {
+        "id": "146",
+        "country": "São Tomé and Príncipe 🇸🇹"
+    },
+    {
+        "id": "147",
+        "country": "Saudi Arabia 🇸🇦"
+    },
+    {
+        "id": "148",
+        "country": "Senegal 🇸🇳"
+    },
+    {
+        "id": "149",
+        "country": "Serbia 🇷🇸"
+    },
+    {
+        "id": "150",
+        "country": "Seychelles 🇸🇨"
+    },
+    {
+        "id": "151",
+        "country": "Sierra Leone 🇸🇱"
+    },
+    {
+        "id": "152",
+        "country": "Singapore 🇸🇬"
+    },
+    {
+        "id": "153",
+        "country": "Slovakia 🇸🇰"
+    },
+    {
+        "id": "154",
+        "country": "Slovenia 🇸🇮"
+    },
+    {
+        "id": "155",
+        "country": "Solomon Islands 🇸🇧"
+    },
+    {
+        "id": "156",
+        "country": "Somalia 🇸🇴"
+    },
+    {
+        "id": "157",
+        "country": "South Africa 🇿🇦"
+    },
+    {
+        "id": "158",
+        "country": "South Korea 🇰🇷"
+    },
+    {
+        "id": "159",
+        "country": "South Sudan 🇸🇸"
+    },
+    {
+        "id": "160",
+        "country": "Spain 🇪🇸"
+    },
+    {
+        "id": "161",
+        "country": "Sri Lanka 🇱🇰"
+    },
+    {
+        "id": "162",
+        "country": "State of Palestine 🇵🇸"
+    },
+    {
+        "id": "163",
+        "country": "Sudan 🇸🇩"
+    },
+    {
+        "id": "164",
+        "country": "Suriname 🇸🇷"
+    },
+    {
+        "id": "165",
+        "country": "Sweden 🇸🇪"
+    },
+    {
+        "id": "166",
+        "country": "Switzerland 🇨🇭"
+    },
+    {
+        "id": "167",
+        "country": "Syria 🇸🇾"
+    },
+    {
+        "id": "168",
+        "country": "Tajikistan 🇹🇯"
+    },
+    {
+        "id": "169",
+        "country": "Tanzania 🇹🇿"
+    },
+    {
+        "id": "170",
+        "country": "Thailand 🇹🇭"
+    },
+    {
+        "id": "171",
+        "country": "Timor-Leste 🇹🇱"
+    },
+    {
+        "id": "172",
+        "country": "Togo 🇹🇬"
+    },
+    {
+        "id": "173",
+        "country": "Tonga 🇹🇴"
+    },
+    {
+        "id": "174",
+        "country": "Trinidad and Tobago 🇹🇹"
+    },
+    {
+        "id": "175",
+        "country": "Tunisia 🇹🇳"
+    },
+    {
+        "id": "176",
+        "country": "Turkey (Türkiye) 🇹🇷"
+    },
+    {
+        "id": "177",
+        "country": "Turkmenistan 🇹🇲"
+    },
+    {
+        "id": "178",
+        "country": "Tuvalu 🇹🇻"
+    },
+    {
+        "id": "179",
+        "country": "Uganda 🇺🇬"
+    },
+    {
+        "id": "180",
+        "country": "Ukraine 🇺🇦"
+    },
+    {
+        "id": "181",
+        "country": "United Arab Emirates 🇦🇪"
+    },
+    {
+        "id": "182",
+        "country": "United Kingdom 🇬🇧"
+    },
+    {
+        "id": "183",
+        "country": "United States 🇺🇸"
+    },
+    {
+        "id": "184",
+        "country": "Uruguay 🇺🇾"
+    },
+    {
+        "id": "185",
+        "country": "Uzbekistan 🇺🇿"
+    },
+    {
+        "id": "186",
+        "country": "Vanuatu 🇻🇺"
+    },
+    {
+        "id": "187",
+        "country": "Venezuela 🇻🇪"
+    },
+    {
+        "id": "188",
+        "country": "Vietnam 🇻🇳"
+    },
+    {
+        "id": "189",
+        "country": "Yemen 🇾🇪"
+    },
+    {
+        "id": "190",
+        "country": "Zambia 🇿🇲"
+    },
+    {
+        "id": "191",
+        "country": "Zimbabwe 🇿🇼"
+    }
+]

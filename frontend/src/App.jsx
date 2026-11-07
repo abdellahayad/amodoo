@@ -20,6 +20,8 @@ import DashboardPage from "./pages/admin/DashboardPage";
 import AdminSidebare from "./components/admin/AdminSidebare";
 import AdminTripsPage from "./pages/admin/TripsPage";
 import { configureEcho } from "@laravel/echo-react";
+import TermsOfService from './pages/TermsOfService.jsx';
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 
 configureEcho({
   broadcaster: "reverb",
@@ -55,14 +57,15 @@ function App() {
           </Route>
           {/* <Route path="/trips/:tripId/workspace" element={<WorkSpace />} /> */}
           <Route path='/login' element={< LoginPage/>}/>
-          <Route path='/' element={< LandingPage/>}/>
           <Route path='/register' element={< RegisterPage />}/>
           <Route path='/profile' element={< ProfilePage/>}/>
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
-          {/* <Route path='/' element={user ? <ProfilePage /> : <LoginPage/>} /> */}
+          <Route path='/' element={user ? <ProfilePage /> : <LandingPage/>} />
           <Route path='*' element={<NotFoundPage />}/>
-          <Route path='/chats' element={<Chat />} />
-          <Route path='/alerts' element={<Alerts />} />              
+          <Route path='/chats' element={<Chat />} />         
+          <Route path='/alerts' element={<Alerts />} />       
+          <Route path='/terms-of-service' element={<TermsOfService />} />     
+          <Route path='/privacy-policy' element={< PrivacyPolicy/>} />     
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
         </Routes>
         </ErrorBoundary>

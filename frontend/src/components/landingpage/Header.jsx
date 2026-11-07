@@ -14,7 +14,8 @@ export default function Header() {
               href="/"
               className="flex items-center font-serif text-[20px] font-bold text-[black]"
               >
-              <span className="text-[#EB001B]">Wander</span><span className="text-[#F79E1B]">Match</span>
+              <span className="text-[#EB001B]">Wander</span>
+              <span className="text-[#F79E1B]">Match</span>
             </a>
 
             </div>

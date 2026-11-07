@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getLandingStats } from "../../api/Stats";
+import { getLandingStats } from "@/api/Stats";
 
 export default function Stats() {
   const [stats, setStats] = useState(null);

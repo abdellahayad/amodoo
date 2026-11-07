@@ -1,6 +1,7 @@
 import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../features/auth/AuthContext";
 import LoginForm from "../Forms/LoginForm";
+import LegalFooter from "../components/LegalFooter"
 
 
 
@@ -27,7 +28,8 @@ export default function LoginPage() {
 
             {/* <button onClick={() => window.location.href = 'http://localhost:8080/auth/google/redirect'}>
                 Continue with Google
-            </button> */}
+                </button> */}
+            <LegalFooter />
         </div>
     );
 }

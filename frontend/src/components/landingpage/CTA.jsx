@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom'
+
+
 export default function CTA() {
   return (
     <section className="px-8 py-[70px]">
@@ -21,8 +24,8 @@ export default function CTA() {
               travelers and make it happen.
             </p>
 
-            <button className="mt-2.5 rounded-full bg-[#2fd6a7] px-[22px] py-3 text-sm font-semibold text-[#05231c]">
-              Create a Trip
+            <button className="mt-2.5 rounded-full bg-[#2fd6a7] px-[22px] py-3 text-sm font-semibold">
+              <Link className=" text-[#05231c]"  to="/trips">Create a Trip</Link>
             </button>
 
           </div>
@@ -38,7 +41,6 @@ export default function CTA() {
               className="mb-2.5 w-full rounded-lg border border-[#e4e1d8] px-2 py-2 text-[13px] outline-none focus:border-[#17b98d]"
             />
 
-            {/* tal mnb3d on bdlha */}
             <label className="mb-1 block text-[11px] text-[#5c6b66]">
               Start date
             </label>
@@ -50,7 +52,7 @@ export default function CTA() {
             />
 
             <button className="flex w-full justify-center rounded-full bg-[#2fd6a7] px-4 py-2.5 text-sm font-semibold text-[#05231c]">
-              Create Trip
+              <Link className=" text-[#05231c]"  to="/trips">Create a Trip</Link>
             </button>
 
           </div>

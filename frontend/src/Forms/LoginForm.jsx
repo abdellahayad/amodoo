@@ -100,10 +100,15 @@ export default function LoginForm({ onLoginSuccess }) {
 
             <form onSubmit={handleVerifyCode} className="flex flex-col gap-4">
               <input
+                type="text"
+                inputMode='numeric'
+                maxLength={6}
+                minLength={6}
+                pattern='[0-9]{6}'
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="000000"
-                maxLength={6}
+                required
                 className="w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] text-center text-lg tracking-widest"
               />
 
@@ -187,6 +192,7 @@ export default function LoginForm({ onLoginSuccess }) {
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 required
+                maxLength={12}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password"
                 className='w-full border border-slate-200 rounded-lg ps-4 pe-11 py-3
@@ -238,9 +244,9 @@ export default function LoginForm({ onLoginSuccess }) {
           <div className='border-t border-slate-200 mt-6 pt-6'>
             <p className='text-xs text-slate-400'>
               By signing in you agree to WanderMatch's
-              <a href="#" className="underline hover:text-[#19B69F] transition-colors">
+              <a href="/terms-of-service" className="underline hover:text-[#19B69F] transition-colors">
                 Terms of Service</a> and {' '}
-              <a href="#" className="underline hover:text-[#19B69F] transition-colors">
+              <a href="/privacy-policy" className="underline hover:text-[#19B69F] transition-colors">
                 Privacy Policy</a>
             </p>
           </div>

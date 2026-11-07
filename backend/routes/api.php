@@ -94,8 +94,8 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     // // ****************** Trip Members
     // Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
 });
+Route::get('/users/{id}', [ProfileController::class, 'publicProfile']);
 
-Route::get('/users/{user}', [ProfileController::class, 'publicProfile']);
 
 Route::middleware('throttle:5,1')->group(function () {
     Route::post('/forgot-password', [PasswordResetController::class, 'sendCode']);

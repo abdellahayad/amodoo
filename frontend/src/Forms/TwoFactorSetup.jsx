@@ -147,10 +147,13 @@ export default function TwoFactorSetup({ onSuccess }) {
 
                     <input
                         type="text"
+                        inputMode='numeric'
+                        maxLength={6}
+                        minLength={6}
+                        pattern='[0-9]{6}'
                         value={code}
                         onChange={(e) => setCode(e.target.value)}
                         placeholder="Enter 6-digit code"
-                        maxLength={6}
                         required
                         className='w-full border border-slate-200 rounded-lg text-center px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-primary transition-all font-mono tracking-[0.5em]'
 
