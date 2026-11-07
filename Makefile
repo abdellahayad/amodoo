@@ -12,8 +12,8 @@ run: build up
 
 up:
 	$(DC) up -d
-	docker exec -it wandermatch_backend php artisan queue:work &
-	docker exec -it wandermatch_backend php artisan reverb:start &
+	$(DC) exec -itd backend php artisan queue:work
+	$(DC) exec -itd backend php artisan reverb:start 
 
 # setup: build up
 # 	$(DC) exec backend chmod -R 775 storage bootstrap/cache
@@ -41,6 +41,6 @@ clean:
 fclean:
 	$(DC) down -v --rmi local
 
-re: fclean build up
+re: fclean run
 
 .PHONY: build up setup down restart logs ps artisan clean fclean re
