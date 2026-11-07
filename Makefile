@@ -1,17 +1,19 @@
 DC = docker compose
 
-.DEFAULT_GOAL := up
+.DEFAULT_GOAL := run
 
 build:
 	$(DC) build
 
-up:
-	$(DC) up -d
-	$(DC) exec backend chmod -R 775 storage bootstrap/cache
+run: build up
 	$(MAKE) artisan cmd="storage:link --force"
 	$(MAKE) artisan cmd="migrate --force --seed"
-	docker exec -it wandermatch_backend artisan cmd="queue:work &"
-	docker exec -it wandermatch_backend artisan cmd="reverb:start &"
+	$(DC) exec backend chmod -R 775 storage bootstrap/cache
+
+up:
+	$(DC) up -d
+	docker exec -it wandermatch_backend php artisan queue:work &
+	docker exec -it wandermatch_backend php artisan reverb:start &
 
 # setup: build up
 # 	$(DC) exec backend chmod -R 775 storage bootstrap/cache

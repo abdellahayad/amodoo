@@ -7,9 +7,9 @@ use App\Models\ChannelMembers;
 Broadcast::channel('channel.{id}', function ($user, $id) {
 
     try {
-        return Channel::findOrFail($id)->
+        return Channels::findOrFail($id)->
             channelMembers()->
-            where("channel_id", auth()->id())
+            where("user_id", auth()->id())
             ->exists();
     } catch (Exception $e) {
 

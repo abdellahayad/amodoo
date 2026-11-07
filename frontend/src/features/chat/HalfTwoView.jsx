@@ -10,22 +10,21 @@ function ConnectionIndicator() {
 }
 
 function HalfTwoView(props) {
-  function webSocket() {
-    const { leaveChannel, leave, stopListening, listen } = useEcho(
-      `channel.${props.target}`,
-      "broadcastMessage",
-      (e) => {
-        console.log(user?.id);
-        console.log(e.sender_id);
-        if (e.sender_id !== user?.id) setData((prev) => [...prev, e]);
-      },
-    );
-  }
-
   const [data, setData] = useState(props.data || []);
   const [messageInput, setMessageInput] = useState("");
   const messagesEndRef = useRef(null);
   const { user } = useAuth();
+
+  function webSocket() {
+    const { user } = useAuth();
+    const { leaveChannel, leave, stopListening, listen } = useEcho(
+      `channel.${props.target}`,
+      "broadcastMessage",
+      (e) => {
+        if (e.sender_id !== user?.id) setData((prev) => [...prev, e]);
+      },
+    );
+  }
 
   webSocket();
 
