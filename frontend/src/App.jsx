@@ -43,11 +43,10 @@ function App() {
           <Route path="/discover" element={<DiscoverPage />} />
           {/* <Route path="/trips/:tripId/workspace" element={<WorkSpace />} /> */}
           <Route path='/login' element={< LoginPage/>}/>
-          <Route path='/' element={< LandingPage/>}/>
           <Route path='/register' element={< RegisterPage />}/>
           <Route path='/profile' element={< ProfilePage/>}/>
           <Route path='/forgot-password' element={<ForgotPasswordPage />} />
-          {/* <Route path='/' element={user ? <ProfilePage /> : <LoginPage/>} /> */}
+          <Route path='/' element={user ? <ProfilePage /> : <LandingPage/>} />
           <Route path='*' element={<NotFoundPage />}/>
           <Route path='/chats' element={<Chat />} />         
           <Route path='/alerts' element={<Alerts />} />         
