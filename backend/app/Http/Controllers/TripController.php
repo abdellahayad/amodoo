@@ -12,7 +12,7 @@ class TripController extends Controller
 {
     public function index(Request $request)
     {
-        $trips = $request->user()->trips()->orderBy('start_date')->paginate(12);
+        $trips = $request->user()->trips()->orderBy('start_date')->paginate(120);
         return response()->json($trips);
     }
 

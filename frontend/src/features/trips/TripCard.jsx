@@ -1,11 +1,33 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { EarthLock, Earth } from "lucide-react";
+import axios from 'axios'
 
 
 
-export default function TripCard({ trip, onStatChange, onDelete, canManage = true }) {
 
+export default function TripCard({ trip, onRefresh, canManage = true }) {
+
+
+  const handleStatChange = async (id, stat) => {
+    try{
+        await axios.put(`/api/trips/${id}`, {stat}, { withCredentials: true});
+        onRefresh();
+    }catch(err){
+
+    }
+  }
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Delete this trip?")) return;
+    try{
+      await axios.delete(`/api/trips/${id}`, { withCredentials: true});
+        onRefresh();
+    }catch(err){
+
+    }
+  }
+  
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const markUi = 'w-full px-4 py-2 text-left transition hover:bg-primary/10';
   function getTripStatus(startDate, endDate) {
@@ -76,16 +98,16 @@ export default function TripCard({ trip, onStatChange, onDelete, canManage = tru
         </p>
 
         <div className="border-t  border-border pt-3">
-          <p className="text-xs font-semibold"> {trip.crew} travellers</p>
+          <p className="text-xs font-semibold">Max Travellers {trip.crew}</p>
         </div>
 
         <div className="flex items-center gap-2 pt-1 ">
           <NavLink to={`/trips/${trip.id}/workspace`}
-            className='flex-1 bg-primary rounded-lg py-2 z-30 text-center text-primary-foreground text-sm font-medium transition hover:opacity-90'>
+            className='flex-1 bg-primary rounded-lg py-2  text-center text-primary-foreground text-sm font-medium transition hover:opacity-90'>
             Open Workspace
           </NavLink>
 
-          <button className=" z-30 rounded-lg border border-border py-2  px-4 text-sm font-medium transition hover:bg-muted">
+          <button className="  rounded-lg border border-border py-2  px-4 text-sm font-medium transition hover:bg-muted">
             Group Chat
           </button>
 
@@ -104,24 +126,20 @@ export default function TripCard({ trip, onStatChange, onDelete, canManage = tru
 
                   <div className="absolute bottom-full right-0 z-20 mb-2 w-44 border border-border bg-card py-1 text-sm shadow-lg ">
 
-                    <button className={markUi} onClick={() =>  { onStatChange(trip.id, 'planning'); setDropdownOpen(false);}}>
+                    <button className={markUi} onClick={() =>  { handleStatChange(trip.id, 'planning'); setDropdownOpen(false);}}>
                         Mark as planning 
                     </button>
 
-                    <button className={markUi} onClick={() =>  { onStatChange(trip.id, 'confirmed'); setDropdownOpen(false);}}>
+                    <button className={markUi} onClick={() =>  { handleStatChange(trip.id, 'confirmed'); setDropdownOpen(false);}}>
                         Mark as confirmed
                     </button >
 
-                    <button className={markUi} onClick={() =>  { onStatChange(trip.id, 'past'); setDropdownOpen(false);}}>
+                    <button className={markUi} onClick={() =>  { handleStatChange(trip.id, 'past'); setDropdownOpen(false);}}>
                         Mark as past
                     </button>
 
-                    <button className={markUi} onClick={() =>  { onStatChange(trip.id, 'finished'); setDropdownOpen(false);}}>
-                        Mark as finished
-                    </button>
-
                     <button className='w-full px-4 py-2 text-left transition hover:bg-destructive/20 ' 
-                    onClick={() =>  { onDelete(trip.id) ; setDropdownOpen(false);}}>
+                    onClick={() =>  { handleDelete(trip.id) ; setDropdownOpen(false);}}>
                         Delete trip
                     </button>
 

@@ -20,6 +20,12 @@ export default function RegisterForm({ onRegisterSuccess }) {
         e.preventDefault();
         setError('');
 
+        if (passwordConfirmation !== password)
+        {
+            setError('The password field confirmation does not match.');
+            return;
+        }
+
         try {
             await axios.get('/sanctum/csrf-cookie', {
                 withCredentials: true,
@@ -108,6 +114,9 @@ export default function RegisterForm({ onRegisterSuccess }) {
                             <input
                                 type={showPassword ? 'text' : 'password'}
                                 value={password}
+                                 minLength={12}
+                                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{12,}"
+                                title="At least 12 characters, including uppercase, lowercase, a number, and a symbol."
                                 required
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Password"
@@ -148,8 +157,8 @@ export default function RegisterForm({ onRegisterSuccess }) {
                                 className="rounded border-slate-300 text-primary h-4 w-4 accent-primary"
                             />
                             <span className="text-xs text-slate-500">
-                                I agree to the <a href="#" className="text-[#19B69F] hover:underline">
-                                    Terms of Service</a> & <a href="#" className="text-[#19B69F] hover:underline">
+                                I agree to the <a href="/terms-of-service" className="text-[#19B69F] hover:underline">
+                                    Terms of Service</a> & <a href="/privacy-policy" className="text-[#19B69F] hover:underline">
                                     Privacy Policy</a>
                             </span>
                         </label>

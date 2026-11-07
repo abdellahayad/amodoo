@@ -5,6 +5,8 @@ import { useAuth } from '../features/auth/AuthContext';
 import ChangePasswordForm from '../Forms/ChangePasswordForm';
 import TwoFactorSetup from '../Forms/TwoFactorSetup';
 import { Camera, LogOut, Pencil, Lock, ShieldCheck, X, User, Shield, Loader2 } from 'lucide-react';
+import countries from '../../public/data/country-by-name.json'
+import { AlertCircle } from 'lucide-react';
 
 function getCsrfToken() {
     const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
@@ -23,6 +25,7 @@ export default function ProfilePage() {
     const [tab, setTab] = useState('profile');
     const [isPasswordModalOpen, setIsPasswordModalOpen] = useState();
     const [isTwoFactorModelOpen, setIsTwoFactorModelOpen] = useState();
+    const [avatarError, setAvatarError] = useState();
 
 
     if (!user)
@@ -60,7 +63,26 @@ export default function ProfilePage() {
         const file = e.target.files[0];
         if (!file)
             return;
+        const allowedTypes = [
+            'image/jpeg',
+            'image/png',
+            'image/webp'
+        ];
 
+        if (!allowedTypes.includes(file.type)) {
+            setAvatarError('Only JPEG, PNG, JPG and WEBP images are allowed.');
+            e.target.value = '';
+            setTimeout(() => setAvatarError(''), 2500);
+            return;
+        }
+
+        if (file.size > 2048 * 1024) {
+            setAvatarError('Image size must not exceed 2 MB.');
+            e.target.value = '';
+            setTimeout(() => setAvatarError(''), 2500);
+
+            return;
+        }
         setUploading(true);
 
         try {
@@ -87,7 +109,8 @@ export default function ProfilePage() {
             setUser(res.data.user);
         }
         catch (err) {
-            setError(err.response?.data?.message || 'Avatar upload failed.');
+            setAvatarError(err.response?.data?.message || 'Avatar upload failed.');
+            setTimeout(() => setAvatarError(''), 2500);
         }
         finally {
             setUploading(false);
@@ -95,8 +118,9 @@ export default function ProfilePage() {
     }
 
     return (
-
+        
         <div className='min-h-screen bg-background'>
+           
 
             <div className='relative h-52 w-full bg-gradient-to-br from-primary via-primary/80 to-primary/60'>
                 <button
@@ -119,7 +143,7 @@ export default function ProfilePage() {
                             <img
                                 src={user.avatar_url}
                                 alt="avatar"
-                                referrerpolicy='no-referrer'
+                                referrerPolicy="no-referrer"
                                 className='w-full h-full object-cover'
 
                             />
@@ -141,17 +165,20 @@ export default function ProfilePage() {
                             disabled={uploading}
                             className="hidden"
                         />
-
                     </label>
 
                     <div className='pb-2 min-w-0 flex-1'>
                         <h2 title={user.name} className=' text-2xl font-bold truncate'>{user.name}</h2>
                         <p title={user.email} className='text-sm text-muted-foreground truncate mt-0.5'>{user.email}</p>
                     </div>
-
+                            
                 </div>
-
-
+                 {avatarError && (
+                               <div className="mt-3 mb-3 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                                   <AlertCircle size={18} className="shrink-0" />
+                                   <span>{avatarError}</span>
+                               </div>
+                           )}
                 <div className='flex gap-1 p-1 bg-muted/50 rounded-xl mb-6 w-fit'>
                     <button
                         onClick={() => setTab('profile')}
@@ -196,8 +223,12 @@ export default function ProfilePage() {
                                     <label className='block text-xs text-muted-foreground mb-1.5'>Name</label>
                                     <input
                                         value={name}
+                                        type='text'
                                         onChange={(e) => setName(e.target.value)}
                                         placeholder="Name"
+                                        maxLength={25}
+                                        minLength={2}
+                                        required
                                         className='w-full p-2 bg-input border border-border rounded-lg text-sm transition'
                                     />
                                 </div>
@@ -208,19 +239,30 @@ export default function ProfilePage() {
                                         value={bio}
                                         onChange={(e) => setBio(e.target.value)}
                                         placeholder="Bio"
+                                        maxLength={500}
                                         rows={3}
                                         className='w-full p-2 bg-input border border-border rounded-lg text-sm resize-none'
                                     />
                                 </div>
                                 <div>
                                     <label className='block text-xs text-muted-foreground mb-1'>Country</label>
-                                    <input
+                                    {/* <input
                                         value={country}
                                         onChange={(e) => setCountry(e.target.value)}
                                         placeholder="Country"
                                         maxLength={30}
                                         className='w-full p-2 bg-input border border-border rounded-lg text-sm'
-                                    />
+                                    /> */}
+                                    <select onChange={(e) => setCountry(e.target.value)}
+                                        placeholder="Country"
+                                        value={country}
+                                        maxLength={30}
+                                        className='w-full p-2 bg-input border border-border rounded-lg text-sm'
+                                    >
+                                        <option value="">Select your Country</option>
+                                        {countries.map((c) => <option key={c.id} value={c.country} >{c.country}</option>)}
+                                    </select>
+
                                 </div>
 
                                 <div>

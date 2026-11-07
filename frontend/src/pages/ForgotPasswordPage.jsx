@@ -96,13 +96,16 @@ export default function ForgotPasswordPage() {
                                     <Lock className='w-6 h-6' />
                                 </div>
                                 <h2 className='text-2xl font-bold text-slate-800'>Set new password</h2>
-                                <p className="text-slate-500 text-sm mt-1">Your new password must be at least 8 characters.</p>
+                                <p className="text-slate-500 text-sm mt-1">Your new password must be at least 12 characters.</p>
                             </div>
                             <form onSubmit={handleResetPassword} className='flex flex-col gap-3'>
                                 <input
                                     type="password"
                                     value={password}
                                     required
+                                    minLength={12}
+                                    pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{12,}"
+                                    title="At least 12 characters, including uppercase, lowercase, a number, and a symbol."
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder='***********'
                                     className='w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] transition-all'
@@ -142,9 +145,13 @@ export default function ForgotPasswordPage() {
 
                         <form onSubmit={handleVerifyCode} className='flex flex-col '>
                             <input
+                                type='text'
                                 value={code}
                                 onChange={(e) => setCode(e.target.value)}
                                 maxLength={6}
+                                minLength={6}
+                                inputMode='numeric'
+                                pattern='[0-9]{6}'
                                 placeholder='123456'
                                 required
                                 className='w-full border text-center border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] transition-all font-mono tracking-[0.5em]'
