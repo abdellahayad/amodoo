@@ -1,6 +1,6 @@
 #!/bin/sh
 
 # beta solution for runing the broadcasting system 
-php artisan queue:work &
-php artisan reverb:start --debug &
+chown -R www-data:www-data /var/www/html/storage
+chmod -R 775 /var/www/html/storage
 exec "$@"

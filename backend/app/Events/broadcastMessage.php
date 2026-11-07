@@ -6,14 +6,14 @@ use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;
 use Illuminate\Broadcasting\PrivateChannel;
-use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class joinTrip implements ShouldBroadcastNow
+class broadcastMessage implements ShouldBroadcast
 {
-    use Dispatchable, InteractsWithSockets, SerializesModels; // i should understand
+    use Dispatchable, InteractsWithSockets, SerializesModels;
 
     /**
      * Create a new event instance.
@@ -24,10 +24,10 @@ class joinTrip implements ShouldBroadcastNow
     public $sender_id;
     // public $updated_at;
     // public $created_at;
-    public $id;
+    public int $id;
 
-    public function __construct($messageObj, $id)
-    {        
+    public function __construct($messageObj, int $id)
+    {
         $this->body = $messageObj["body"];
         $this->type_of_chat = $messageObj["type_of_chat"];
         $this->receiver_channel_id = $messageObj["receiver_channel_id"];
@@ -36,7 +36,6 @@ class joinTrip implements ShouldBroadcastNow
         // $this->created_at = $messageObj["created_at"];
         $this->id = $id;
     }
-
     /**
      * Get the channels the event should broadcast on.
      *
@@ -45,9 +44,7 @@ class joinTrip implements ShouldBroadcastNow
     public function broadcastOn(): array
     {
         return [
-            new Channel('id'),
-            
+            new PrivateChannel("channel.$this->receiver_channel_id"),
         ];
-        // new PrivateChannel('channel-name'),
     }
 }
