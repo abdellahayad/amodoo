@@ -14,6 +14,7 @@ function HalfTwoView(props) {
   const [messageInput, setMessageInput] = useState("");
   const messagesEndRef = useRef(null);
   const { user } = useAuth();
+  const [img, setImg] = useState(user?.avatar);
 
   function webSocket() {
     const { user } = useAuth();
@@ -45,18 +46,31 @@ function HalfTwoView(props) {
       </div>
       <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2 ">
         {" "}
+        {console.log("jdsajlkdsajlkdsajlkdsajlkdsajlkdsaj " + user?.avatar)}
         {/*bg-[url('../../../public/images/chat.jpeg')]  bg-cover bg-center opacity-50*/}
         {data.map((v) => (
           <div
             key={v.id}
             className={`flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}
           >
-            <div
-              className={`max-w-xs md:max-w-md rounded-2xl
-                            ${Number(v.sender_id) === Number(user?.id) ? "rounded-br-none" : "rounded-bl-none"}
-                            bg-card px-4 py-2`}
-            >
-              {v.body}
+            <img src={`
+                ${v.avatar ? 
+                  v.avatar.startsWith("https")?
+                    v.avatar 
+                    : "http://localhost:8080/storage/" + v.avatar 
+                  : "../../../public/images/default-avatar.png"}
+              `}
+              alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2`}
+            />
+            <div className={`${Number(v.sender_id) === Number(user?.id) ? "order-1": "order-2"}`}>
+              <p className={`text-xs px-2 mt-3 mb-1 flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}><span>{v.sender_id == user?.id? "Me" : v.username}</span></p>
+              <div
+                className={`max-w-xs md:max-w-md rounded-2xl
+                              ${Number(v.sender_id) === Number(user?.id) ? "rounded-tr-none" : "rounded-tl-none"}
+                              bg-card px-4 py-2`}
+              >
+                {v.body}
+              </div>
             </div>
           </div>
         ))}
