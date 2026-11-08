@@ -1,6 +1,7 @@
 import WorkspaceHeader from "@/components/Workspace/WorkspaceHeader";
 import Detailcard from "@/components/Workspace/Detailcard";
 import Crewcard from "@/components/Workspace/Crewcard";
+import ItenaryCard from "@/components/Workspace/ItenaryCard";
 
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -13,7 +14,7 @@ export default function WorkSpace() {
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [members, setMember] = useState([]);
-    const [error, setError] = useState("");
+  const [error, setError] = useState("");
 
   const loadCrew = () => {
     return Promise.all([
@@ -51,7 +52,12 @@ export default function WorkSpace() {
           error={error}
           setError={setError}
           />
+        
       </div>
+      {}
+      <ItenaryCard
+          // day={1}
+        />
     </main>
   );
 }
