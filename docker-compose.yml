@@ -40,6 +40,7 @@ services:
       DB_DATABASE: ${DB_DATABASE:-wandermatch}
       DB_USERNAME: ${DB_USERNAME:-wandermatch}
       DB_PASSWORD: ${DB_PASSWORD:-secret}
+    restart: on-failure
     networks:
       - app_network
 
