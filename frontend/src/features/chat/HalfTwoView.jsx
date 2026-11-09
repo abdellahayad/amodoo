@@ -3,9 +3,8 @@ import axios from "axios";
 import { useAuth } from "../auth/AuthContext";
 import { useEcho, useConnectionStatus } from "@laravel/echo-react";
 
-// debug function
 function ConnectionIndicator() {
-  const status = useConnectionStatus(); // Automatically updates when status changes
+  const status = useConnectionStatus();
   console.log(`Connection: ${status}`);
 }
 
@@ -14,7 +13,6 @@ function HalfTwoView(props) {
   const [messageInput, setMessageInput] = useState("");
   const messagesEndRef = useRef(null);
   const { user } = useAuth();
-  const [img, setImg] = useState(user?.avatar);
 
   function webSocket() {
     const { user } = useAuth();
@@ -45,9 +43,6 @@ function HalfTwoView(props) {
         Message
       </div>
       <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2 ">
-        {" "}
-        {console.log("jdsajlkdsajlkdsajlkdsajlkdsajlkdsaj " + user?.avatar)}
-        {/*bg-[url('../../../public/images/chat.jpeg')]  bg-cover bg-center opacity-50*/}
         {data.map((v) => (
           <div
             key={v.id}
@@ -58,7 +53,9 @@ function HalfTwoView(props) {
                   v.avatar.startsWith("https")?
                     v.avatar 
                     : "http://localhost:8080/storage/" + v.avatar 
-                  : "../../../public/images/default-avatar.png"}
+                  : v.sender_id == user?.id && user?.avatar ?
+                    "http://localhost:8080/storage/" + user?.avatar 
+                    : "../../../public/images/default-avatar.png"}
               `}
               alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2`}
             />
