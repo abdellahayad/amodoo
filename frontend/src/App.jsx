@@ -35,6 +35,7 @@ configureEcho({
 });
 
 function App() {
+  
   const { loading, user } = useAuth();
   const location = useLocation();
   const isAdminArea = location.pathname.startsWith("/admin");
