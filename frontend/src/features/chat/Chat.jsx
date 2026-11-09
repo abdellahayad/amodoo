@@ -16,7 +16,7 @@ function Chat(){
     const [chatType, setChatType] = useState('user');
     const [fetchChat, setFetchChat] = useState(false);
     const [target, setTarget] = useState();
-    const [responsive, setResponsive] = useState("list"); // list chat
+    const [responsive, setResponsive] = useState("list");
 
 
     
