@@ -10,7 +10,7 @@ import { Navigate } from 'react-router-dom';
 
 function Chat(){
     const [channels, setChannels] = useState(null);
-    const [Freinds, setFreinds] = useState(null);
+    const [Friends, setFriends] = useState(null);
     const [Messages, setMessages] = useState(null);
     const [search, setSearch] = useState(null);
     const [chatType, setChatType] = useState('user');
@@ -44,7 +44,7 @@ function Chat(){
                 const { data } = await axios.get("/api/friends", {
                     withCredentials: true,
                 });
-                setFreinds(data);
+                setFriends(data);
                 console.log("user ",  + token);
                 console.log(data);
             } catch (err) {
@@ -108,10 +108,10 @@ function Chat(){
                     .map((v) => <HalfOneView data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.id); setResponsive("chat")}}/>)
                 }
                 {
-                    chatType == "user" && Freinds &&
-                    Freinds
-                    .filter((v) => !search || v.freind_name.toLowerCase().includes(search.toLowerCase()))
-                    .map((v) => <HalfOneViewUser data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.freind_id); setResponsive("chat")}}/>)
+                    chatType == "user" && Friends &&
+                    Friends
+                    .filter((v) => !search || v.friend_name.toLowerCase().includes(search.toLowerCase()))
+                    .map((v) => <HalfOneViewUser data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.friend_id); setResponsive("chat")}}/>)
                 }
                 {/* <button  onClick={() => {setResponsive("chat")}}>click</button> */}
             </div>

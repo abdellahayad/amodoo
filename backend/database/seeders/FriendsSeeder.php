@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Models\Freinds;
+use App\Models\Friends;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-class FreindsSeeder extends Seeder
+class FriendsSeeder extends Seeder
 {
     public function run(): void
     {
@@ -14,7 +14,7 @@ class FreindsSeeder extends Seeder
             ->take(10)
             ->get();
 
-        Freinds::withoutEvents(function () use ($users) {
+        Friends::withoutEvents(function () use ($users) {
 
             foreach ($users as $user) {
                 foreach ($users as $friend) {
@@ -23,9 +23,9 @@ class FreindsSeeder extends Seeder
                         continue;
                     }
 
-                    Freinds::firstOrCreate([
+                    Friends::firstOrCreate([
                         'user_id' => $user->id,
-                        'freind_id' => $friend->id,
+                        'friend_id' => $friend->id,
                     ]);
                 }
             }
