@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
             ChannelsSeeder::class,
             NotificationsSeeder::class,
             AdminUserSeeder::class,
-            FreindsSeeder::class
+            FriendsSeeder::class
         ]);
     }
 }

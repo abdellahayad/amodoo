@@ -6,7 +6,7 @@ use App\Http\Controllers\TripController;
 // use App\Models\Trip;
 use App\Http\Controllers\ChannelMembersController;
 use App\Http\Controllers\ChannelsController;
-use App\Http\Controllers\freindsController;
+use App\Http\Controllers\friendsController;
 use App\Http\Controllers\MessagesController;
 use App\Http\Controllers\NotificationsController;
 use Illuminate\Support\Facades\Route;
@@ -75,10 +75,10 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     Route::post('/members', [ChannelMembersController::class, 'store']);
     Route::delete('/members/{id}', [ChannelMembersController::class, 'destroy']);
 
-    // ****************** freinds
-    Route::get('/friends', [freindsController::class, 'index']);
-    Route::post('/friends', [freindsController::class, 'store']);
-    Route::delete('/friends/{id}', [freindsController::class, 'destroy']);
+    // ****************** friends
+    Route::get('/friends', [friendsController::class, 'index']);
+    Route::post('/friends', [friendsController::class, 'store']);
+    Route::delete('/friends/{id}', [friendsController::class, 'destroy']);
 
     // ****************** Notifications
     Route::get('/notifications', [NotificationsController::class, 'index'])->middleware('auth');
