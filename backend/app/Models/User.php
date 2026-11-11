@@ -107,7 +107,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Trip::class, "owner_id");
     }
-    
+    public function friends_requests() : HasMany
+    {
+        return $this->hasMany(FriendsRequest::class);
+    }
     public function isBanned(): bool
     {
         if (! $this->banned_at) {

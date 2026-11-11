@@ -12,9 +12,10 @@ class FriendsRequestController extends Controller
      */
     public function index()
     {
-        return response()->json(FriendsRequest::all(), 200);
+        return response()->json(FriendsRequest::where("user_id", "=", auth()->id())
+            ->select("users.name as friend_name", "users.avatar", "avatar")
+            ->join("users", "users.id", "friend_id")->get());
     }
-
     /**
      * Store a newly created resource in storage.
      */
