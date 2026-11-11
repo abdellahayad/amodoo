@@ -12,9 +12,9 @@ class FriendsRequestController extends Controller
      */
     public function index()
     {
-        return response()->json(FriendsRequest::where("user_id", "=", auth()->id())
-            ->select("users.name as friend_name", "users.avatar", "avatar")
-            ->join("users", "users.id", "friend_id")->get());
+        return response()->json(FriendsRequest::where("friend_id", "=", auth()->id())
+            ->select("users.name as friend_name", "users.avatar as avatar", "user_id as friend_id")
+            ->join("users", "user_id", "=", "users.id")->get());
     }
     /**
      * Store a newly created resource in storage.
@@ -43,8 +43,11 @@ class FriendsRequestController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(FriendsRequest $friendsRequest)
+
+    public function destroy(int $friend_id)
     {
-        //
+        FriendsRequest::where("friend_id", "=", auth()->id())
+            ->where("user_id", "=", $friend_id)->delete();
+        return $this->index();
     }
 }
