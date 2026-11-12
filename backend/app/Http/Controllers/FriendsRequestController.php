@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\FriendsRequest;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class FriendsRequestController extends Controller
@@ -21,24 +22,27 @@ class FriendsRequestController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+        $validated = $request->validate([
+            'username' => ['required', 'string', 'max:255'],
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(FriendsRequest $friendsRequest)
-    {
-        //
-    }
+        $user = User::where("username", $validated["username"])->first();
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, FriendsRequest $friendsRequest)
-    {
-        //
-    }
+        if (!$user)
+            return response()->json(['success' => false, 'message' => 'User not found'], 404);
+        
+        if ($user->id === auth()->id())
+            return response()->json(['success' => false, 'message' => 'you cant send request to yourself'], 409);
+        else if (FriendsRequest::where("user_id", auth()->id())->where("friend_id", $user->id)->exists())
+            return response()->json(['success' => false, 'message' => 'already request sent'], 409);
+
+        $friendReq = new FriendsRequest();
+        $friendReq->friend_id = $user->id;
+        $friendReq->user_id = auth()->id();
+
+        $friendReq->save();
+        return (response()->json(['success' => true, 'message' => 'request send by success'], 201));
+        }
 
     /**
      * Remove the specified resource from storage.
