@@ -1,187 +1,205 @@
-import {
-  addTripMember,
-  updateTripMember,
-  removeTripMember,
-} from "@/api/Trips";
-import {  useState } from "react";
+import { useState } from "react";
+import { addTripMember, updateTripMember, removeTripMember } from "@/api/Trips";
+import { UserPlus, ShieldCheck, UserRound, X, LogOut } from "lucide-react";
 
-export default function Crewcard({tripId, user, members, trip, loadCrew, loading, error, setError}) {
-  console.log(members)
-    const [email, setEmail] = useState("");
-    const [role, setRole] = useState("member");
+function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onLeave }) {
+  const name = member.owner_user?.name || `User #${member.user_id}`;
+  const avatar = member.owner_user?.avatar_url || member.owner_user?.avatar;
+  const isMe = Number(member.user_id) === Number(user?.id);
+  const isOwnerRow = member.role === "owner";
+
+  let roleView;
+  if (isOwnerRow) {
+    roleView = (
+      <span className="rounded-full bg-[#fff7e5] px-2 py-1 text-[10px] text-[#a87922]">
+        Owner
+      </span>
+    );
+  } else if (canManageMembers) {
+    roleView = (
+      <select
+        aria-label={`Role for ${name}`}
+        value={member.role}
+        onChange={(e) => onChangeRole(member, e.target.value)}
+        className="max-w-[112px] rounded-lg border border-[#e4ece6] bg-white px-2 py-1.5 text-[10px] capitalize text-slate-600 outline-none focus:border-[#54b88d]"
+      >
+        <option value="member">Member</option>
+        <option value="moderator">Moderator</option>
+      </select>
+    );
+  } else {
+    roleView = (
+      <span className="inline-flex items-center gap-1 text-[10px] capitalize text-slate-500">
+        {member.role === "moderator" ? <ShieldCheck size={12} /> : <UserRound size={12} />}
+        {member.role}
+      </span>
+    );
+  }
+
+  return (
+    <div className="flex items-center gap-2.5 rounded-xl px-2 py-2">
+      {avatar ? (
+        <img src={avatar} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
+      ) : (
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8f4ec] text-xs font-bold text-[#398365]">
+          {name.charAt(0).toUpperCase()}
+        </div>
+      )}
+
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-xs font-semibold text-slate-700">
+          {name}
+        </p>
+        <p className="mt-0.5 text-[10px] capitalize text-slate-400">{member.status || "member"}</p>
+      </div>
+
+      {roleView}
+
+      {!isOwnerRow && isMe && (
+        <button
+          title="Leave trip"
+          onClick={() => onLeave(member)}
+          className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+        >
+          <LogOut size={14} />
+        </button>
+      )}
+
+      {canManageMembers && !isOwnerRow && !isMe && (
+        <button
+          title="Remove member"
+          onClick={() => onRemove(member)}
+          className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+        >
+          <X size={14} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+export default function Crewcard({ tripId, user, members = [], trip, loadCrew, loading, error, setError }) {
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("member");
+  const [submitting, setSubmitting] = useState(false);
+
   if (loading) {
-    return <p className="p-4">Loading crew...</p>;
+    return <div className="rounded-2xl border border-[#e1ebe5] bg-white p-5 text-sm text-slate-500">Loading crew…</div>;
   }
-
-  if (!trip) {
-    return <p className="p-4 text-destructive">{error || "Trip not found."}</p>;
-  }
+  if (!trip) return null;
 
   const isOwner = Number(trip.owner_id) === Number(user?.id);
-
   const myMembership = members.find(
-    (member) =>
-      Number(member.user_id) === Number(user?.id) &&
-      member.status === "accepted"
+    (m) => Number(m.user_id) === Number(user?.id) && m.status === "accepted"
   );
-
-  const canInvite = isOwner || myMembership?.role === "editor";
+  const canInvite = isOwner || myMembership?.role === "moderator";
   const canManageMembers = isOwner;
 
-  const add = (e) => {
-    e.preventDefault();
+  const run = async (action, fallbackMessage) => {
     setError("");
-
-    addTripMember(tripId, { email: email.trim(), role })
-      .then(() => {
-        setEmail("");
-        setRole("member");
-        return loadCrew();
-      })
-      .catch((err) => setError(err.message));
+    try {
+      await action();
+    } catch (err) {
+      setError(err.response?.data?.message || err.message || fallbackMessage);
+    }
   };
 
-  const changeRole = (member, newRole) => {
-    setError("");
-
-    updateTripMember(tripId, member.id, { role: newRole })
-      .then(loadCrew)
-      .catch((err) => setError(err.message));
+  const handleInvite = async (event) => {
+    event.preventDefault();
+    setSubmitting(true);
+    await run(async () => {
+      await addTripMember(tripId, { email: email.trim(), role });
+      setEmail("");
+      setRole("member");
+      await loadCrew();
+    }, "Could not add this member.");
+    setSubmitting(false);
   };
 
-  const remove = (member) => {
-    setError("");
+  const handleChangeRole = (member, newRole) =>
+    run(async () => {
+      await updateTripMember(tripId, member.id, { role: newRole });
+      await loadCrew();
+    }, "Could not update this role.");
 
-    removeTripMember(tripId, member.id)
-      .then(loadCrew)
-      .catch((err) => setError(err.message));
+  const handleRemove = (member) => {
+    if (!window.confirm(`Remove ${member.owner_user?.name || "this member"} from the trip?`)) return;
+    return run(async () => {
+      await removeTripMember(tripId, member.id);
+      await loadCrew();
+    }, "Could not remove this member.");
   };
 
-  const leave = (member) => {
-    setError("");
-
-    removeTripMember(tripId, member.id)
-      .then(() => {
-        window.location.href = "/trips";
-      })
-      .catch((err) => setError(err.message));
+  const handleLeave = (member) => {
+    if (!window.confirm("Leave this trip? You will lose access to its workspace.")) return;
+    return run(async () => {
+      await removeTripMember(tripId, member.id);
+      window.location.assign("/trips");
+    }, "Could not leave this trip.");
   };
 
   return (
-    <section className="rounded-3xl border border-border bg-card p-5">
-      <h2 className="mb-5 text-xl font-semibold">
-        Crew ({members.length})
-      </h2>
+    <section className="rounded-2xl border border-[#e1ebe5] bg-white p-5 shadow-[0_3px_14px_rgba(31,69,51,0.035)]">
+      <div className="mb-4 flex items-center justify-between">
+        <div>
+          <h3 className="text-lg font-semibold text-slate-800">Your crew</h3>
+          <p className="mt-0.5 text-xs text-slate-500">The people sharing this trip</p>
+        </div>
+        <span className="rounded-full bg-[#eaf6ef] px-2.5 py-1 text-xs font-semibold text-[#27845f]">
+          {members.length}
+        </span>
+      </div>
 
       {canInvite && (
-        <form onSubmit={add} className="mb-5 flex flex-wrap gap-2">
+        <form onSubmit={handleInvite} className="mb-5 rounded-xl bg-[#f5faf6] p-3">
+          <label className="mb-1.5 block text-[11px] font-semibold text-slate-600">Invite someone by email</label>
           <input
             type="email"
+            required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="member@email.com"
-            required
-            className="min-w-0 flex-1 rounded-xl border border-border bg-background px-3 py-2 text-sm"
+            placeholder="friend@email.com"
+            className="w-full rounded-lg border border-[#dce8df] bg-white px-3 py-2.5 text-xs outline-none transition focus:border-[#54b88d]"
           />
-
-          <select
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-            className="rounded-xl border border-border bg-background px-3 py-2 text-sm"
-          >
-            <option value="member">Member</option>
-            <option value="moderator">Moderator</option>
-          </select>
-
-          <button
-            type="submit"
-            className="rounded-xl bg-primary px-4 py-2 text-sm text-primary-foreground"
-          >
-            Add member
-          </button>
+          <div className="mt-2 flex gap-2">
+            <select
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className="min-w-0 flex-1 rounded-lg border border-[#dce8df] bg-white px-2 py-2 text-xs text-slate-600 outline-none focus:border-[#54b88d]"
+            >
+              <option value="member">Member</option>
+              <option value="moderator">Moderator</option>
+            </select>
+            <button
+              disabled={submitting}
+              type="submit"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#20966d] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#187b58] disabled:opacity-60"
+            >
+              <UserPlus size={14} />
+              {submitting ? "Adding…" : "Invite"}
+            </button>
+          </div>
         </form>
       )}
 
-      {members.length === 0 && (
-        <p className="py-4 text-sm text-muted-foreground">
-          No members yet.
-        </p>
-      )}
-
-      <div className="space-y-3">
+      <div className="space-y-2.5">
+        {members.length === 0 && (
+          <p className="rounded-xl bg-[#f8fbf9] px-3 py-5 text-center text-xs text-slate-500">No crew members yet.</p>
+        )}
         {members.map((member) => (
-          <div
+          <MemberRow
             key={member.id}
-            className="flex flex-wrap items-center gap-3 rounded-xl bg-secondary/50 p-3"
-          >
-            {member.owner_user?.avatar_url ? (
-              <img
-                src={member.owner_user.avatar_url}
-                alt=""
-                className="h-10 w-10 rounded-full object-cover"
-              />
-            ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary font-semibold">
-                {(member.owner_user?.name || "?")
-                  .charAt(0)
-                  .toUpperCase()}
-              </div>
-            )}
-
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-medium">
-                {member.owner_user?.name || `User #${member.user_id}`}
-              </p>
-
-              <p className="text-xs text-muted-foreground">
-                {member.status}
-              </p>
-            </div>
-
-            {canManageMembers && member.role !== "owner" ? (
-              <select
-                value={member.role}
-                onChange={(e) => changeRole(member, e.target.value)}
-                className="rounded-lg border border-border bg-background px-2 py-1 text-sm"
-              >
-                <option value="member">Member</option>
-                <option value="moderator">Moderator</option>
-              </select>
-            ) : (
-              <span className="text-sm text-muted-foreground">
-                {member.role}
-              </span>
-            )}
-
-            {member.role !== "owner" &&
-              Number(member.user_id) === Number(user?.id) && (
-                <button
-                  type="button"
-                  onClick={() => leave(member)}
-                  className="rounded-lg border border-border px-3 py-1 text-sm hover:bg-secondary"
-                >
-                  Leave
-                </button>
-              )}
-
-            {canManageMembers &&
-              member.role !== "owner" &&
-              Number(member.user_id) !== Number(user?.id) && (
-                <button
-                  type="button"
-                  onClick={() => remove(member)}
-                  className="rounded-lg border border-border px-3 py-1 text-sm hover:bg-secondary"
-                >
-                  Remove
-                </button>
-              )}
-          </div>
+            member={member}
+            user={user}
+            canManageMembers={canManageMembers}
+            onChangeRole={handleChangeRole}
+            onRemove={handleRemove}
+            onLeave={handleLeave}
+          />
         ))}
       </div>
 
-      {error && (
-        <p className="mt-4 text-sm text-destructive">{error}</p>
-      )}
+      {error && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">{error}</p>}
     </section>
   );
 }
