@@ -11,29 +11,42 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
   function ButtonFriends() {
     return (<div className="my-auto ml-auto flex">
       <button className={`${classValue}  bg-primary mr-2`}>
+        {/* i must add the nave change when he click at the chat */}
         <MessageCircleMore
           color="white"
           className="inline-block md:mr-2"
         />
         <span className="hidden md:inline-block">Chat</span>
+
+
       </button>
-      <button className={`${classValue} bg-red-100`}>
+      <button className={`${classValue} bg-red-100`} onClick={() => removeFriend()}>
         <Trash
           color="var(--destructive)"
           className="inline-block  md:mr-2"
         />
         <span className="hidden md:inline-block">Remove</span>
       </button>
-    </div>)
+    </div >)
   }
 
   async function acceptFriend() {
+    // change freind to friend when naji change it
     await axios.post("api/friends", { freind_id: friendData.friend_id })
+    removeFriend(pending);
   }
 
-  async function removePendingFriend() {
-    let { data } = await axios.delete(`api/friends/requests/${friendData.friend_id}`)
-    setFriends(data);
+  async function removeFriend(isPending) {
+    console.log(friendData);
+    if (isPending) {
+      let { data } = await axios.delete(`api/friends/requests/${friendData.friend_id}`)
+      setFriends(data);
+    }
+    else {
+      // i need to change the var freind to friend if naji change it
+      let { data } = await axios.delete(`api/friends/${friendData.freind_id}`)
+      setFriends((prev) => prev.filter((friend) => friend.freind_id !== friendData.freind_id));
+    }
   }
 
   function ButtonPending() {
@@ -45,7 +58,7 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
         />
         <span className="hidden md:inline-block">Accept</span>
       </button>
-      <button className={`${classValue} bg-red-100`} onClick={removePendingFriend}>
+      <button className={`${classValue} bg-red-100`} onClick={() => removeFriend(true)}>
         <UserX
           color="var(--destructive)"
           className="inline-block  md:mr-2"
@@ -68,7 +81,7 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
             <p className="text-start font-bold text-md">{friendData.friend_name}</p>
             <p className="text-start">
               <span className="inline-block w-[4px] h-[4px] md:w-[7px] md:h-[7px] select-none rounded-full object-cover bg-green-400 mr-1"></span>
-              Online
+              (online not implement)
             </p>
           </div>
           {pending === true ? ButtonPending() : ButtonFriends()}
