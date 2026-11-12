@@ -1,31 +1,29 @@
 import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { useAuth } from "../auth/AuthContext";
-import { useEchoPublic, useConnectionStatus } from "@laravel/echo-react";
+import { useEcho, useConnectionStatus } from "@laravel/echo-react";
 
-// debug function
 function ConnectionIndicator() {
-  const status = useConnectionStatus(); // Automatically updates when status changes
+  const status = useConnectionStatus();
   console.log(`Connection: ${status}`);
 }
 
 function HalfTwoView(props) {
-  function webSocket() {
-    const { leaveChannel, leave, stopListening, listen } = useEchoPublic(
-      "chatgroup",
-      "joinTrip", // ==new message
-      (e) => {
-        console.log(user?.id);
-        console.log(e.sender_id);
-        if (e.sender_id !== user?.id) setData((prev) => [...prev, e]);
-      },
-    );
-  }
-
   const [data, setData] = useState(props.data || []);
   const [messageInput, setMessageInput] = useState("");
   const messagesEndRef = useRef(null);
   const { user } = useAuth();
+
+  function webSocket() {
+    const { user } = useAuth();
+    const { leaveChannel, leave, stopListening, listen } = useEcho(
+      `channel.${props.target}`,
+      "broadcastMessage",
+      (e) => {
+        if (e.sender_id !== user?.id) setData((prev) => [...prev, e]);
+      },
+    );
+  }
 
   webSocket();
 
@@ -45,25 +43,37 @@ function HalfTwoView(props) {
         Message
       </div>
       <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2 ">
-        {" "}
-        {/*bg-[url('../../../public/images/chat.jpeg')]  bg-cover bg-center opacity-50*/}
         {data.map((v) => (
           <div
             key={v.id}
             className={`flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}
           >
-            <div
-              className={`max-w-xs md:max-w-md rounded-2xl
-                            ${Number(v.sender_id) === Number(user?.id) ? "rounded-br-none" : "rounded-bl-none"}
-                            bg-card px-4 py-2`}
-            >
-              {v.body}
+            <img src={`
+                ${v.avatar ? 
+                  v.avatar.startsWith("https")?
+                    v.avatar 
+                    : "http://localhost:8080/storage/" + v.avatar 
+                  : v.sender_id == user?.id && user?.avatar ?
+                    "http://localhost:8080/storage/" + user?.avatar 
+                    : "../../../public/images/default-avatar.png"}
+              `}
+              alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2`}
+            />
+            <div className={`${Number(v.sender_id) === Number(user?.id) ? "order-1": "order-2"}`}>
+              <p className={`text-xs px-2 mt-3 mb-1 flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}><span>{v.sender_id == user?.id? "Me" : v.username}</span></p>
+              <div
+                className={`max-w-xs md:max-w-md rounded-2xl
+                              ${Number(v.sender_id) === Number(user?.id) ? "rounded-tr-none" : "rounded-tl-none"}
+                              bg-card px-4 py-2`}
+              >
+                {v.body}
+              </div>
             </div>
           </div>
         ))}
         <div ref={messagesEndRef} />
       </div>
-      <div className="flex-none border-t border-border p-4">
+      <div className="flex-none border-t border-border px-4 pt-4 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-4">
         <form
           onSubmit={async (e) => {
             e.preventDefault();

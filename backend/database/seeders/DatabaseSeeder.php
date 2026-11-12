@@ -21,7 +21,8 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
             ChannelsSeeder::class,
             NotificationsSeeder::class,
-            AdminUserSeeder::class
+            AdminUserSeeder::class,
+            FriendsSeeder::class
         ]);
     }
 }

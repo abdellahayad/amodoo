@@ -1,7 +1,6 @@
 services:
   backend:
-    ports:
-      - 9090:9090
+    image: backend:1337
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -27,6 +26,46 @@ services:
     networks:
       - app_network
 
+  queue:
+    container_name: queue
+    image: backend:1337
+    command: [ "php", "artisan", "queue:work" ]
+    depends_on:
+      - reverb
+    environment:
+      APP_ENV: local
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-wandermatch}
+      DB_USERNAME: ${DB_USERNAME:-wandermatch}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+    restart: on-failure
+    networks:
+      - app_network
+
+  reverb:
+    container_name: reverb
+    image: backend:1337
+    command: [ "php", "artisan", "reverb:start" ]
+    ports:
+      - 9090:9090
+    volumes:
+      - ./backend:/var/www/html
+      - backend_vendor:/var/www/html/vendor
+      - backend_storage:/var/www/html/storage
+      - backend_bootstrap_cache:/var/www/html/bootstrap/cache
+    environment:
+      REVERB_APP_ID: "605366"
+      REVERB_APP_KEY: "uhhn97ispchryierebri"
+      REVERB_APP_SECRET: "uzfnnfx7ubmhg6refboo"
+      REVERB_HOST: "0.0.0.0"
+      REVERB_PORT: "9090"
+      REVERB_SCHEME: "http"
+    depends_on:
+      - backend
+    networks:
+      - app_network
   frontend:
     build:
       context: ./frontend

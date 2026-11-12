@@ -6,7 +6,7 @@ use App\Http\Controllers\Workspace\TripMemberController;
 // use App\Models\Trip;
 use App\Http\Controllers\ChannelMembersController;
 use App\Http\Controllers\ChannelsController;
-use App\Http\Controllers\freindsController;
+use App\Http\Controllers\friendsController;
 use App\Http\Controllers\MessagesController;
 use App\Http\Controllers\NotificationsController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +17,7 @@ use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminTripController;
+use App\Http\Controllers\FriendsRequestController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -37,6 +38,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     // admin --
     Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
     Route::apiResource('admin/users', UserController::class);
+    Route::apiResource('friends/requests', FriendsRequestController::class);
     Route::post('/admin/users/{user}/ban', [UserController::class, 'ban']);
     Route::get('/admin/trips/{trip}/members', [AdminTripController::class,'members']);
     Route::delete('/admin/trips/{trip}/members/{membership}', [AdminTripController::class,'removeMember']);
@@ -87,16 +89,17 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     Route::post('/members', [ChannelMembersController::class, 'store']);
     Route::delete('/members/{id}', [ChannelMembersController::class, 'destroy']);
 
-    // ****************** freinds
-    Route::get('/friends', [freindsController::class, 'index']);
-    Route::post('/friends', [freindsController::class, 'store']);
-    Route::delete('/friends/{id}', [freindsController::class, 'destroy']);
+    // ****************** friends
+    Route::get('/friends', [friendsController::class, 'index']);
+    Route::post('/friends', [friendsController::class, 'store']);
+    Route::delete('/friends/{id}', [friendsController::class, 'destroy']);
 
     // ****************** Notifications
     Route::get('/notifications', [NotificationsController::class, 'index'])->middleware('auth');
     Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
     Route::delete('/notifications/{id}', [NotificationsController::class, 'destroy'])->middleware('auth');
 
+    
 
     // compent by yadib until we add trip
 

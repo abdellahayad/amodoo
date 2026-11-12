@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { addTripMember, updateTripMember, removeTripMember } from "@/api/Trips";
-import { UserPlus, ShieldCheck, UserRound, X, LogOut } from "lucide-react";
+import { UserPlus, X, LogOut } from "lucide-react";
 
 function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onLeave }) {
   const name = member.owner_user?.name || `User #${member.user_id}`;
@@ -9,13 +9,7 @@ function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onL
   const isOwnerRow = member.role === "owner";
 
   let roleView;
-  if (isOwnerRow) {
-    roleView = (
-      <span className="rounded-full bg-[#fff7e5] px-2 py-1 text-[10px] text-[#a87922]">
-        Owner
-      </span>
-    );
-  } else if (canManageMembers) {
+  if (canManageMembers) {
     roleView = (
       <select
         aria-label={`Role for ${name}`}
@@ -30,7 +24,6 @@ function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onL
   } else {
     roleView = (
       <span className="inline-flex items-center gap-1 text-[10px] capitalize text-slate-500">
-        {member.role === "moderator" ? <ShieldCheck size={12} /> : <UserRound size={12} />}
         {member.role}
       </span>
     );

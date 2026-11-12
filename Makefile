@@ -1,15 +1,22 @@
 DC = docker compose
 
-.DEFAULT_GOAL := up
+.DEFAULT_GOAL := run
 
 build:
 	$(DC) build
 
-up:
-	$(DC) up -d
+run: build up
 	$(DC) exec backend chmod -R 775 storage bootstrap/cache
 	$(MAKE) artisan cmd="storage:link --force"
 	$(MAKE) artisan cmd="migrate --force --seed"
+	
+
+up:
+	$(DC) up -d
+	$(DC) exec backend chown -R www-data:www-data storage
+	$(DC) exec backend chmod -R 775 storage bootstrap/cache
+	
+
 
 # setup: build up
 # 	$(DC) exec backend chmod -R 775 storage bootstrap/cache
@@ -37,6 +44,6 @@ clean:
 fclean:
 	$(DC) down -v --rmi local
 
-re: fclean build up
+re: fclean run
 
 .PHONY: build up setup down restart logs ps artisan clean fclean re

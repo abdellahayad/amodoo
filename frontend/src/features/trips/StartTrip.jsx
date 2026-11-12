@@ -13,6 +13,7 @@ function StartTrip(props){
     const [crew, setCrew] = useState(2);
     const [visibility, setVisibility] = useState("public");
     const [cover, setCover] = useState();
+    const [hide, setHide] = useState(false);
 
 
     const calculateDays = (e, b) => {
@@ -29,6 +30,7 @@ function StartTrip(props){
 
     async function send(e) {
         e.preventDefault();
+        setHide(true);
 
         const formData = new FormData();
         formData.append("title", title);
@@ -143,7 +145,7 @@ function StartTrip(props){
                         onClick={props.cancelClick}
                         className="w-1/5 shadow-md transition-colors hover:bg-gray-400/50 rounded-md bg-gray-400/80 text-card py-2 text-sm"
                     >Cancel</button>
-                    <button type="submit"
+                    <button type="submit" disabled={hide}
                         className="w-full shadow-md hover:bg-primary/80 rounded-md bg-primary text-card py-2 text-sm ml-3.5"
                     >Done</button>
                 </div>
