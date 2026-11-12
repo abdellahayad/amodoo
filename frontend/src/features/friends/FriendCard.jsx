@@ -1,0 +1,93 @@
+import { Trash, MessageCircleMore, UserX, UserCheck } from "lucide-react";
+import axios from "axios"
+
+
+
+function buttonPendingFriends() {
+
+}
+export default function FriendCard({ friendData, pending = false, setFriends }) {
+
+  function ButtonFriends() {
+    return (<div className="my-auto ml-auto flex">
+      <button className={`${classValue}  bg-primary mr-2`}>
+        {/* i must add the nave change when he click at the chat */}
+        <MessageCircleMore
+          color="white"
+          className="inline-block md:mr-2"
+        />
+        <span className="hidden md:inline-block">Chat</span>
+
+
+      </button>
+      <button className={`${classValue} bg-red-100`} onClick={() => removeFriend()}>
+        <Trash
+          color="var(--destructive)"
+          className="inline-block  md:mr-2"
+        />
+        <span className="hidden md:inline-block">Remove</span>
+      </button>
+    </div >)
+  }
+
+  async function acceptFriend() {
+    // change freind to friend when naji change it
+    await axios.post("api/friends", { friend_id: friendData.friend_id })
+    removeFriend(pending);
+  }
+
+  async function removeFriend(isPending) {
+    console.log(friendData);
+    if (isPending) {
+      let { data } = await axios.delete(`api/friends/requests/${friendData.friend_id}`)
+      setFriends(data);
+    }
+    else {
+      let { data } = await axios.delete(`api/friends/${friendData.friend_id}`)
+      setFriends((prev) => prev.filter((friend) => friend.friend_id !== friendData.friend_id));
+    }
+  }
+
+  function ButtonPending() {
+    return (<div className="my-auto ml-auto flex">
+      <button className={`${classValue}  bg-primary mr-2`} onClick={() => acceptFriend()}>
+        <UserCheck
+          color="white"
+          className="inline-block md:mr-2"
+        />
+        <span className="hidden md:inline-block">Accept</span>
+      </button>
+      <button className={`${classValue} bg-red-100`} onClick={() => removeFriend(true)}>
+        <UserX
+          color="var(--destructive)"
+          className="inline-block  md:mr-2"
+        />
+        <span className="hidden md:inline-block" >Reject</span>
+      </button>
+    </div>)
+  }
+
+  const classValue = "px-4 py-[0.5rem] rounded-sm";
+  return (
+    <div className="flex mt-5 box-sizing">
+      <img src={friendData.friend_avatar ? friendData.friend_avatar : "https://placehold.co/400"}
+        className="w-[40px] h-[40px] md:w-[48px] md:h-[48px] select-none
+        border border-primary self-start rounded-full object-cover"
+      ></img>
+      <div className="flex w-full flex-col">
+        <div className="flex">
+          <div className="self-start ml-5">
+            <p className="text-start font-bold text-md">{friendData.friend_name}</p>
+            <p className="text-start">
+              <span className="inline-block w-[4px] h-[4px] md:w-[7px] md:h-[7px] select-none rounded-full object-cover bg-green-400 mr-1"></span>
+              (online not implement)
+            </p>
+          </div>
+          {pending === true ? ButtonPending() : ButtonFriends()}
+
+        </div>
+        <hr className="w-full bg-black mt-3"></hr>
+      </div>
+    </div>
+  );
+}

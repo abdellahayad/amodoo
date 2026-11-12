@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, ArrowLeft } from 'lucide-react';
 
 function getCsrfToken() {
   const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
@@ -90,7 +90,7 @@ export default function LoginForm({ onLoginSuccess }) {
   }
   if (needsTwoFactor) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-sky-50 to-sky-100 relative">
+      <div className="min-h-screen bg-gradient-to-br from-sky-50 to-sky-100 relative text-center ">
         <div className="flex items-center justify-center min-h-screen px-4">
           <div className="w-full max-w-md bg-white shadow-xl p-10 rounded-lg">
             <h1 className="text-2xl font-bold text-slate-800 mb-2">Two-factor authentication</h1>
@@ -100,14 +100,19 @@ export default function LoginForm({ onLoginSuccess }) {
 
             <form onSubmit={handleVerifyCode} className="flex flex-col gap-4">
               <input
+                type="text"
+                inputMode='numeric'
+                maxLength={6}
+                minLength={6}
+                pattern='[0-9]{6}'
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder="123456"
-                maxLength={6}
+                placeholder="000000"
+                required
                 className="w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] text-center text-lg tracking-widest"
               />
 
-              <div className="min-h-5 my-1">
+              <div className="min-h-5  text-center">
                 {error ? <p className="text-red-600 text-sm">{error}</p> : null}
               </div>
 
@@ -117,6 +122,18 @@ export default function LoginForm({ onLoginSuccess }) {
               >
                 Verify
               </button>
+
+              <div className='text-center'>
+                <button
+                  type='button'
+                  onClick={() => {setNeedsTwoFactor(false); window.history.replaceState({}, '', '/login');}}
+
+                  className='inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#19B69F] transition-colors'
+                >
+                  <ArrowLeft className='w-4 h-4' />
+                  Back to login
+                </button>
+              </div>
             </form>
           </div>
         </div>
@@ -175,6 +192,7 @@ export default function LoginForm({ onLoginSuccess }) {
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 required
+                maxLength={12}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password"
                 className='w-full border border-slate-200 rounded-lg ps-4 pe-11 py-3
@@ -226,9 +244,9 @@ export default function LoginForm({ onLoginSuccess }) {
           <div className='border-t border-slate-200 mt-6 pt-6'>
             <p className='text-xs text-slate-400'>
               By signing in you agree to WanderMatch's
-              <a href="#" className="underline hover:text-[#19B69F] transition-colors">
+              <a href="/terms-of-service" className="underline hover:text-[#19B69F] transition-colors">
                 Terms of Service</a> and {' '}
-              <a href="#" className="underline hover:text-[#19B69F] transition-colors">
+              <a href="/privacy-policy" className="underline hover:text-[#19B69F] transition-colors">
                 Privacy Policy</a>
             </p>
           </div>

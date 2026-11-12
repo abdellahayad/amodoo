@@ -11,7 +11,7 @@ export default function DiscoverTrips() {
     try {
       if (pageIndex + nextPage < 1) return;
       let Fullfiled = await axios.get(
-        `/api/testApi/${pageIndex + nextPage}?oldPage=${pageIndex}`,
+        `/api/trip/cards/${pageIndex + nextPage}?oldPage=${pageIndex}`,
       );
       if (pageIndex != Fullfiled.data.page) {
         setPageIndex(Fullfiled.data.page);

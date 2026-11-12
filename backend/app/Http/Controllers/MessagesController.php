@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\broadcastMessage;
 use App\Models\ChannelMembers;
 use App\Models\Channels;
 use App\Models\Messages;
 use App\Models\User;
 use Illuminate\Http\Request;
-
+use App\Events\joinTrip;
 class MessagesController extends Controller
 {
     public function index($type, $id){
@@ -27,7 +28,16 @@ class MessagesController extends Controller
                 ], 404);
             }
             $message = Messages::where('type_of_chat', 'channel')
-            ->where('receiver_channel_id', $id)->get();
+            ->where('receiver_channel_id', $id)
+            ->join('users', 'messages.sender_id', "=", 'users.id')
+            ->select(
+                'messages.*',
+                'users.name',
+                'users.username',
+                'users.email',
+                'users.avatar',
+            )
+            ->get();
             return response()->json($message);
         }
         else if ($type == 'user') {
@@ -41,7 +51,16 @@ class MessagesController extends Controller
             ->where(function ($query) use ($current_user_id, $id){
                 $query->where('sender_id', $current_user_id)->where('receiver_user_id', $id)
                 ->orWhere('sender_id', $id)->where('receiver_user_id', $current_user_id);
-            })->get();
+            })
+            ->join('users', 'messages.sender_id', "=", 'users.id')
+            ->select(
+                'messages.*',
+                'users.name',
+                'users.username',
+                'users.email',
+                'users.avatar',
+            )
+            ->get();
             return response()->json($message);
         }
         return response()->json([
@@ -88,8 +107,11 @@ class MessagesController extends Controller
             ], 404); 
         }
 
-
+        // $user = User::findOrFail($current_user_id)->get();
+        $user = User::findOrFail($current_user_id);
+        // dd($user);
         $message = Messages::create($validated);
+        event(new broadcastMessage($validated, $message->id, $user->avatar));
         return response()->json($message, 201);
     }
 }

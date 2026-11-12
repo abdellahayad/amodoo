@@ -7,7 +7,8 @@ use Illuminate\Http\Request;
 
 class freindsController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         $current_user_id = auth()->id();
         $friends = Freinds::where('freinds.user_id', $current_user_id)
             ->join('users', 'freinds.freind_id', '=', 'users.id')
@@ -17,11 +18,12 @@ class freindsController extends Controller
                 'freinds.freind_id',
                 'users.name as freind_name',
                 'users.avatar as freind_avatar'
-            ) ->get();
+            )->get();
         return response()->json($friends, 200);
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         $current_user_id = auth()->id();
         $validated = $request->validate([
             'freind_id' => 'required|exists:users,id'
@@ -49,17 +51,18 @@ class freindsController extends Controller
         return response()->json($freinds, 201);
     }
 
-    public function destroy($id){
+    public function destroy($id)
+    {
         $current_user_id = auth()->id();
         $isfreind = Freinds::where('user_id', $current_user_id)
-        ->where('freind_id', $id)->exists();
-        if (!$isfreind){
+            ->where('freind_id', $id)->exists();
+        if (!$isfreind) {
             return response()->json([
                 'message' => 'this user are not your freind'
             ], 409);
         }
         $freind = Freinds::where('user_id', $current_user_id)
-        ->where('freind_id', $id);
+            ->where('freind_id', $id);
 
         $freind->delete();
 

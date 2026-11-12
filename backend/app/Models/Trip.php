@@ -26,10 +26,10 @@ class Trip extends Model
     protected static function booted(): void
     {
         static::created(function (Trip $trip) {
-            $trip->members()->firstOrCreate(
-                ['user_id' => $trip->owner_id],
-                ['role' => 'owner', 'status' => 'accepted'],
-            );
+            // $trip->members()->firstOrCreate(
+            //     ['user_id' => $trip->owner_id],
+            //     ['role' => 'owner', 'status' => 'accepted'],
+            // );
 
             $trip->channel()->firstOrCreate(
                 [],
