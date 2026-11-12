@@ -9,7 +9,7 @@ class friendsController extends Controller
 {
     public function index(){
         $current_user_id = auth()->id();
-        $friends = Friends::where('friends.user_id', $current_user_id)
+        $friends1 = Friends::where('friends.user_id', $current_user_id)
             ->join('users', 'friends.friend_id', '=', 'users.id')
             ->select(
                 'friends.id',
@@ -17,7 +17,18 @@ class friendsController extends Controller
                 'friends.friend_id',
                 'users.name as friend_name',
                 'users.avatar as friend_avatar'
-            ) ->get();
+            );
+
+        $friends2 = Friends::where('friends.friend_id', $current_user_id)
+            ->join('users', 'friends.user_id', '=', 'users.id')
+            ->select(
+                'friends.id',
+                'friends.user_id',
+                'friends.friend_id',
+                'users.name as friend_name',
+                'users.avatar as friend_avatar'
+            );
+        $friends = $friends1->union($friends2)->get();
         return response()->json($friends, 200);
     }
 
