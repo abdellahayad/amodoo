@@ -1,8 +1,8 @@
 <?php
-// compent by yadib until we add trip
-// use App\Http\Controllers\Api\ItineraryItemController;
+// Trip workspace APIs
+use App\Http\Controllers\Workspace\ItineraryItemController;
 use App\Http\Controllers\TripController;
-use App\Http\Controllers\Api\TripMemberController;
+use App\Http\Controllers\Workspace\TripMemberController;
 // use App\Models\Trip;
 use App\Http\Controllers\ChannelMembersController;
 use App\Http\Controllers\ChannelsController;
@@ -32,11 +32,6 @@ Route::get('/ping', function () {
 // Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
 // Route::apiResource('trips', TripController::class);
 
-Route::get('/trips/{trip}/members', [TripMemberController::class, 'index']);
-Route::post('/trips/{trip}/members', [TripMemberController::class, 'store']);
-Route::put('/trips/{trip}/members/{member}', [TripMemberController::class, 'update']);
-Route::delete('/trips/{trip}/members/{member}', [TripMemberController::class, 'destroy']);
-
 Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     
     // admin --
@@ -64,6 +59,17 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
 
     // ****************** Trips
     Route::apiResource('trips', TripController::class);
+
+    // ****************** Trip workspace: itinerary and crew
+    Route::get('/trips/{trip}/itinerary', [ItineraryItemController::class, 'index']);
+    Route::post('/trips/{trip}/itinerary', [ItineraryItemController::class, 'store']);
+    Route::put('/trips/{trip}/itinerary/{item}', [ItineraryItemController::class, 'update']);
+    Route::delete('/trips/{trip}/itinerary/{item}', [ItineraryItemController::class, 'destroy']);
+
+    Route::get('/trips/{trip}/members', [TripMemberController::class, 'index']);
+    Route::post('/trips/{trip}/members', [TripMemberController::class, 'store']);
+    Route::put('/trips/{trip}/members/{member}', [TripMemberController::class, 'update']);
+    Route::delete('/trips/{trip}/members/{member}', [TripMemberController::class, 'destroy']);
 
 
     // ****************** Messages

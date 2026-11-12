@@ -22,29 +22,20 @@ class TripPolicy
     {
         return $user->hasRole('admin');
     }
+
     public function view(User $user, Trip $trip): bool
     {
-        return  $user->id ===  $trip->owner_id ||
-            TripMember::where('trip_id', $trip->id)
-                ->where('user_id', $user->id)
-                ->where('status', 'accepted')
-                ->exists();
+        return $this->isOwner($user, $trip) || $this->isAcceptedMember($user, $trip);
     }
 
     public function update(User $user, Trip $trip): bool
     {
-        return  $user->id ===  $trip->owner_id ||
-            TripMember::where('trip_id', $trip->id)
-                ->where('user_id', $user->id)
-                ->where('role', 'editor')
-                ->where('status', 'accepted')
-                ->exists();
+        return $this->isOwner($user, $trip) || $this->isAcceptedMember($user, $trip, 'moderator');
     }
-
 
     public function delete(User $user, Trip $trip): bool
     {
-        return $user->id === $trip->owner_id;
+        return $this->isOwner($user, $trip);
     }
 
     public function invite(User $user, Trip $trip): bool
@@ -54,7 +45,24 @@ class TripPolicy
 
     public function manageMembers(User $user, Trip $trip): bool
     {
+        return $this->isOwner($user, $trip);
+    }
+
+    private function isOwner(User $user, Trip $trip): bool
+    {
         return $user->id === $trip->owner_id;
     }
-    
+
+    private function isAcceptedMember(User $user, Trip $trip, ?string $role = null): bool
+    {
+        $query = TripMember::where('trip_id', $trip->id)
+            ->where('user_id', $user->id)
+            ->where('status', 'accepted');
+
+        if ($role) {
+            $query->where('role', $role);
+        }
+
+        return $query->exists();
+    }
 }
