@@ -7,13 +7,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Trip extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'title', 'destination', 'crew', 'visibility', 'stat', 'cover', 'day_number', 'start_date', 'end_date', 'owner_id',
+        'title', 'destination', 'crew', 'visibility', 'stat',
+        'cover', 'day_number', 'start_date', 'end_date', 'owner_id',
     ];
 
     protected $casts = [
@@ -26,30 +28,26 @@ class Trip extends Model
     protected static function booted(): void
     {
         static::created(function (Trip $trip) {
-            // $trip->members()->firstOrCreate(
-            //     ['user_id' => $trip->owner_id],
-            //     ['role' => 'owner', 'status' => 'accepted'],
-            // );
+            $trip->members()->firstOrCreate(
+                ['user_id' => $trip->owner_id],
+                ['role' => 'owner', 'status' => 'accepted']
+            );
 
-            $trip->channel()->firstOrCreate(
-                [],
-                [
-                    'channel_admin_id' => $trip->owner_id,
-                    'channel_name' => $trip->title,
-                    'trip_id' => $trip->id
-                ]
-                )->channelMembers()->firstOrCreate([
-                    'user_id' => $trip->owner_id,
+            $channel = $trip->channel()->firstOrCreate([], [
+                'channel_admin_id' => $trip->owner_id,
+                'channel_name' => $trip->title,
+                'trip_id' => $trip->id,
             ]);
+
+            $channel->channelMembers()->firstOrCreate(['user_id' => $trip->owner_id]);
         });
     }
 
     protected function coverUrl(): Attribute
     {
-        return Attribute::get(function () {
-            return asset('storage/'.$this->cover);
-        });
+        return Attribute::get(fn () => asset('storage/' . $this->cover));
     }
+
 
     public function owner(): BelongsTo
     {
@@ -61,7 +59,13 @@ class Trip extends Model
         return $this->hasMany(TripMember::class, 'trip_id');
     }
 
-    public function channel() {
+    public function itineraryItems(): HasMany
+    {
+        return $this->hasMany(ItineraryItem::class, 'trip_id');
+    }
+
+    public function channel(): HasOne
+    {
         return $this->hasOne(Channels::class, 'trip_id');
     }
 }
