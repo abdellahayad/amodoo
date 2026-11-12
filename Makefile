@@ -6,12 +6,17 @@ build:
 	$(DC) build
 
 run: build up
+	$(DC) exec backend chmod -R 775 storage bootstrap/cache
 	$(MAKE) artisan cmd="storage:link --force"
 	$(MAKE) artisan cmd="migrate --force --seed"
-	$(DC) exec backend chmod -R 775 storage bootstrap/cache
+	
 
 up:
 	$(DC) up -d
+	$(DC) exec backend chown -R www-data:www-data storage
+	$(DC) exec backend chmod -R 775 storage bootstrap/cache
+	
+
 
 # setup: build up
 # 	$(DC) exec backend chmod -R 775 storage bootstrap/cache

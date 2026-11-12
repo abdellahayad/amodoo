@@ -17,6 +17,7 @@ use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminTripController;
+use App\Http\Controllers\FriendsRequestController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -36,6 +37,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
     
     Route::apiResource('admin/users', UserController::class);
+    Route::apiResource('friends/requests', FriendsRequestController::class);
     Route::post('/admin/users/{user}/ban', [UserController::class, 'ban']);
 
     Route::get('/admin/trips/{trip}/members', [AdminTripController::class,'members']);
@@ -85,6 +87,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
     Route::delete('/notifications/{id}', [NotificationsController::class, 'destroy'])->middleware('auth');
 
+    
 
     // compent by yadib until we add trip
 
