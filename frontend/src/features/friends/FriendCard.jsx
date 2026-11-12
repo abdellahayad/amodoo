@@ -32,7 +32,7 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
 
   async function acceptFriend() {
     // change freind to friend when naji change it
-    await axios.post("api/friends", { freind_id: friendData.friend_id })
+    await axios.post("api/friends", { friend_id: friendData.friend_id })
     removeFriend(pending);
   }
 
