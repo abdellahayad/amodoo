@@ -23,7 +23,7 @@ import client from './client'
 
 // itinerary (workspace)
 
-// yadib
+// mohidbel 
 export const getItinerary = (tripId) => {
     return client.get(`/trips/${tripId}/itinerary`).then((res) => res.data);
 }
@@ -36,8 +36,6 @@ export const updateItineraryItem = (tripId, itemId, payload) => {
 export const deleteItineraryItem = (tripId, itemId) => {
     return client.delete(`/trips/${tripId}/itinerary/${itemId}`).then((res) => res.data);
 }
-
-// mohidbel 
 export const getTripMembers = (tripId) => {
     return client.get(`/trips/${tripId}/members`).then((res) => res.data);
 }
