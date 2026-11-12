@@ -22,11 +22,12 @@ class broadcastMessage implements ShouldBroadcast
     public $type_of_chat;
     public $receiver_channel_id;
     public $sender_id;
+    public $avatar;
     // public $updated_at;
     // public $created_at;
     public int $id;
 
-    public function __construct($messageObj, int $id)
+    public function __construct($messageObj, int $id, string $avatar)
     {
         $this->body = $messageObj["body"];
         $this->type_of_chat = $messageObj["type_of_chat"];
@@ -35,6 +36,7 @@ class broadcastMessage implements ShouldBroadcast
         // $this->updated_at = $messageObj["updated_at"];
         // $this->created_at = $messageObj["created_at"];
         $this->id = $id;
+        $this->avatar = $avatar;
     }
     /**
      * Get the channels the event should broadcast on.
