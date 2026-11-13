@@ -9,7 +9,7 @@ class friendsController extends Controller
 {
     public function index(){
         $current_user_id = auth()->id();
-        $friends1 = Friends::where('friends.user_id', $current_user_id)
+        $friends = Friends::where('friends.user_id', $current_user_id)
             ->join('users', 'friends.friend_id', '=', 'users.id')
             ->select(
                 'friends.id',
@@ -17,22 +17,12 @@ class friendsController extends Controller
                 'friends.friend_id',
                 'users.name as friend_name',
                 'users.avatar as friend_avatar'
-            );
-
-        $friends2 = Friends::where('friends.friend_id', $current_user_id)
-            ->join('users', 'friends.user_id', '=', 'users.id')
-            ->select(
-                'friends.id',
-                'friends.user_id',
-                'friends.friend_id',
-                'users.name as friend_name',
-                'users.avatar as friend_avatar'
-            );
-        $friends = $friends1->union($friends2)->get();
+            ) ->get();
         return response()->json($friends, 200);
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         $current_user_id = auth()->id();
         $validated = $request->validate([
             'friend_id' => 'required|exists:users,id'
@@ -60,17 +50,18 @@ class friendsController extends Controller
         return response()->json($friends, 201);
     }
 
-    public function destroy($id){
+    public function destroy($id)
+    {
         $current_user_id = auth()->id();
         $isfriend = Friends::where('user_id', $current_user_id)
-        ->where('friend_id', $id)->exists();
-        if (!$isfriend){
+            ->where('friend_id', $id)->exists();
+        if (!$isfriend) {
             return response()->json([
                 'message' => 'this user are not your friend'
             ], 409);
         }
         $friend = Friends::where('user_id', $current_user_id)
-        ->where('friend_id', $id);
+            ->where('friend_id', $id);
 
         $friend->delete();
 

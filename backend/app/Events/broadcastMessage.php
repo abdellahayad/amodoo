@@ -38,7 +38,6 @@ class broadcastMessage implements ShouldBroadcast
         // $this->created_at = $messageObj["created_at"];
         $this->id = $id;
         $this->avatar = $avatar;
-        $this->avatar = $avatar;
         $this->username = $username;
     }
     /**

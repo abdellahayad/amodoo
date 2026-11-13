@@ -11,6 +11,8 @@ function TripPageNew() {
     const [tab, setTab] = useState("hosted");
     const [status, setStatus] = useState("all");
     const [trip, setTrips] = useState([]);
+    const [ownedTrips, setOwnedTrips] = useState([]);
+    const [joinedTrips, setJoinedTrips] = useState([]);
     const [showForm, setShowForm] = useState(false);
     const { user } = useAuth();
 
@@ -19,11 +21,17 @@ function TripPageNew() {
 
     async function load() {
         try {
-            const { data } = await axios.get("/api/trips", {
+            const { data: hosted } = await axios.get("/api/trips", {
                 withCredentials: true,
             });
-            setTrips(data.data);
-            console.log(data.data);
+            const { data: joined } = await axios.get("/api/trips/joined", {
+                withCredentials: true,
+            });
+            setTrips(hosted.data);
+            setOwnedTrips(hosted.data);
+            setJoinedTrips(joined);
+            console.log(hosted.data);
+            console.log(joined);
         } catch (err) {
             console.log(err);
         }
