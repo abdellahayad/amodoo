@@ -60,6 +60,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     Route::post('/2fa/disable', [TwoFactorController::class, 'disable']);
 
     // ****************** Trips
+    Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
     Route::apiResource('trips', TripController::class);
 
     // ****************** Trip workspace: itinerary and crew
