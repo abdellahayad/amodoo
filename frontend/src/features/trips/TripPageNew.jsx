@@ -63,13 +63,13 @@ function TripPageNew() {
                         onClick={() => setTab("hosted")}
                         className={`px-4 py-1.5 text-sm ${tab === "hosted" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
                             }`}>
-                        Trip I Host
+                        Trip I Host ({ownedTrips.length})
                     </button>
                     <button
                         onClick={() => setTab("joined")}
                         className={`px-4 py-1.5 text-sm ${tab === "joined" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
                             }`}>
-                        Trip I Joined
+                        Trip I Joined ({joinedTrips.length})
                     </button>
                 </div>
             </div>
@@ -108,7 +108,7 @@ function TripPageNew() {
                 </div>
             </div>
             <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-6">
-               {visible.length === 0 ? (
+               {ownedTrips.length === 0? (
                 <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center">
                     <MapPinCheck />
                     <h2>No trips here yet</h2>
@@ -118,8 +118,11 @@ function TripPageNew() {
                         Start a trip
                     </button>
                 </div>
-            ) : (
-                visible.map((t) => (
+            ) : ( tab == "hosted" ?
+                ownedTrips.map((t) => (
+                    <TripCard key={t.id} trip={t} onRefresh={load} canManage={tab === "hosted"} />
+                ))
+                : joinedTrips.map((t) => (
                     <TripCard key={t.id} trip={t} onRefresh={load} canManage={tab === "hosted"} />
                 ))
             )}
