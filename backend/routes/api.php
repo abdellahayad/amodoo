@@ -1,6 +1,9 @@
 <?php
-
+// Trip workspace APIs
+use App\Http\Controllers\Workspace\ItineraryItemController;
 use App\Http\Controllers\TripController;
+use App\Http\Controllers\Workspace\TripMemberController;
+// use App\Models\Trip;
 use App\Http\Controllers\ChannelMembersController;
 use App\Http\Controllers\ChannelsController;
 use App\Http\Controllers\friendsController;
@@ -33,8 +36,9 @@ Route::get('/ping', function () {
 // Route::apiResource('trips', TripController::class);
 
 Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
-    Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
     
+    // admin --
+    Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
     Route::apiResource('admin/users', UserController::class);
 
     Route::apiResource('trip/cards', TripCards::class);
@@ -43,12 +47,12 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
 
     Route::apiResource('friends/requests', FriendsRequestController::class);
     Route::post('/admin/users/{user}/ban', [UserController::class, 'ban']);
-
     Route::get('/admin/trips/{trip}/members', [AdminTripController::class,'members']);
     Route::delete('/admin/trips/{trip}/members/{membership}', [AdminTripController::class,'removeMember']);
-    
     Route::get('/admin/trips', [AdminTripController::class, 'index']);
     Route::delete('/admin/trips/{trip}', [AdminTripController::class, 'destroy']);
+    //----
+
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
 
@@ -64,6 +68,17 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
 
     // ****************** Trips
     Route::apiResource('trips', TripController::class);
+
+    // ****************** Trip workspace: itinerary and crew
+    Route::get('/trips/{trip}/itinerary', [ItineraryItemController::class, 'index']);
+    Route::post('/trips/{trip}/itinerary', [ItineraryItemController::class, 'store']);
+    Route::put('/trips/{trip}/itinerary/{item}', [ItineraryItemController::class, 'update']);
+    Route::delete('/trips/{trip}/itinerary/{item}', [ItineraryItemController::class, 'destroy']);
+
+    Route::get('/trips/{trip}/members', [TripMemberController::class, 'index']);
+    Route::post('/trips/{trip}/members', [TripMemberController::class, 'store']);
+    Route::put('/trips/{trip}/members/{member}', [TripMemberController::class, 'update']);
+    Route::delete('/trips/{trip}/members/{member}', [TripMemberController::class, 'destroy']);
 
 
     // ****************** Messages

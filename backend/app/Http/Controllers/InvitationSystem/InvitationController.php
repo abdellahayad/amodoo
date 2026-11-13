@@ -40,6 +40,7 @@ class InvitationController extends Controller
         if ($this->userExist($UserInvite))
             $this->fillTripMembers($UserInvite["tripId"]);
     }
+
     private function fillRespondArray(int $status, string $message): void
     {
         $this->json["message"] = $message;
@@ -61,7 +62,7 @@ class InvitationController extends Controller
             return false;
         } else {
             $UserInvite["userId"] = $user->id;
-    
+
         }
 
         return true;
@@ -71,13 +72,12 @@ class InvitationController extends Controller
         $userId = $UserInvite["userId"];
         $temp = $this->members->firstWhere("user_id", $userId);
         if ($temp !== NULL)
-            $this->json["tripStatus"]["userStatus"] =  $temp->status;
+            $this->json["tripStatus"]["userStatus"] = $temp->status;
         return ($temp !== NULL);
     }
     private function isUserAdmin(int $userId): bool
     {
         $member = $this->members->firstWhere("user_id", $userId);
-        // dd($member);
         if (!$member) {
             $this->fillRespondArray(400, "admin not exist");
             return false;
@@ -113,7 +113,7 @@ class InvitationController extends Controller
             if ($this->isUserExistInTrip($UserInvite) == true)
                 $this->fillRespondArray(409, "confilict user is already in trip");
             else
-                $this->userJoin($UserInvite, false);
+                $this->userJoin($UserInvite, $isAdmin);
         }
         return $this->json;
     }
@@ -123,6 +123,31 @@ class InvitationController extends Controller
             return $this->userJoinProcess($UserInvite, true);
         } else
             return $this->json;
+    }
+    private function adminAcceptProcess(array &$UserInvite): bool
+    {
+        $userToAccept = $this->members->firstWhere("user_id", $UserInvite["userId"]);
+        if (!$userToAccept) {
+            $this->fillRespondArray(404, "user Not exist in trip");
+            return false;
+        }
+        if ($userToAccept->status !== "pending") {
+            $this->fillRespondArray(409, "user Already accepted or rejected");
+            return false;
+        }
+        $userToAccept->status = "accepted";
+
+        $userToAccept->save();
+        $this->json["status"] = 200;
+        $this->json["tripStatus"]["userStatus"] = "accepted";
+        return true;
+    }
+    public function adminAccept(array &$UserInvite): array
+    {
+        if ($this->json["success"] === true && $this->isUserAdmin(auth()->id())) {
+            $this->adminAcceptProcess($UserInvite);
+        }
+        return $this->json;
     }
     // private function adminAccept(int $userId)
     // {

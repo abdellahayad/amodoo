@@ -31,7 +31,7 @@ class TripInvitaion extends Controller
             'UserInvite.email' => ['required_without:UserInvite.userId', 'email', 'max:255'],
             'UserInvite.userId' => ['required_without:UserInvite.email', 'numeric', 'min:0'],
             'UserInvite.tripId' => ['required', 'numeric', 'min:0'],
-            'UserInvite.role' => ['required', 'string', "in:viewer,editor"],
+            'UserInvite.role' => ['required', 'string', "in:member,moderator"],
         ];
         Validator::make($data, $rules)->validate();
         $UserInvite = $data["UserInvite"];
@@ -58,16 +58,29 @@ class TripInvitaion extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request)
     {
-        $index = 0;
-        if (filter_var($id, FILTER_VALIDATE_INT))
-            $index = (int)$id;
-        else
-            return response()->json(["message" => "invalid degit", "success" => false], 400);
-        // $InviteCnt = new InvitationController();
-        // $json = $InviteCnt->joinTrip($index);
-        return response()->json();
+        $data = $request->all();
+        $allowedOpperation = "accept,editRole";
+        $rules = [
+            'UserInvite' => ['required', 'array', "max:4"],
+            'UserInvite.opperation' => ['required', 'string', "in:$allowedOpperation"],
+            'UserInvite.email' => ['required_without:UserInvite.userId', 'email', 'max:255'],
+            'UserInvite.userId' => ['required_without:UserInvite.email', 'numeric', 'min:0'],
+            'UserInvite.tripId' => ['required', 'numeric', 'min:0'],
+            'UserInvite.role' => ['required', 'string', "in:member,moderator"],
+        ];
+        Validator::make($data, $rules)->validate();
+        $UserInvite = $data["UserInvite"];
+        $InviteCnt = new InvitationController($UserInvite);
+        $op = $UserInvite["opperation"];
+        $respond = null;
+        if ($op === "accept") {
+            $respond = $InviteCnt->adminAccept($UserInvite);
+        } 
+        // else {
+        // }
+        return response()->json($respond, $respond["status"]);
     }
 
     /**

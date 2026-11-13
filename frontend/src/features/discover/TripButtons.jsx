@@ -7,21 +7,22 @@ export default function TripButtons({ tripId, userStatus }) {
   const { user } = useAuth();
   const [joined, setJoined] = useState(userStatus);
   const [goToTrip, setGoToTrip] = useState(false);
-  const UserInvite = { opperation: "join", userId: user.id, tripId: tripId, role: "viewer" };
+  const UserInvite = { opperation: "join", userId: user.id, tripId: tripId, role: "member" };
+  let content = "Join Trip";
+  let classValue = `text-white font-bold bg-primary p-2 rounded-lg`;
+
   async function joinTrip(e) {
     if (joined == "accepted") {
       setGoToTrip(true);
       return;
     }
-    let id = e.currentTarget.getAttribute("trip-id");
-    // console.log("tripid: ", tripId); // check in future is this solution better
+
     let endPoint = `api/trip/invite`;
     let res = await axios.post(endPoint, { UserInvite });
     let TripStatus = res.data.tripStatus;
     setJoined(TripStatus.userStatus);
   }
-  let content = "Join Trip";
-  let classValue = `text-white font-bold bg-primary p-2 rounded-lg`;
+
   if (joined === "accepted") {
     classValue = `text-white font-bold bg-[#15803D] p-2 rounded-lg`;
     content = "View Trip";

@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 // import TripsPage from './features/trips/TripList';
-// import WorkSpace from './features/trips/WorkSpace';
+import WorkSpace from './features/trips/WorkSpace';
 import DiscoverPage from "./features/discover/Discover.jsx";
 import Sidebare from "./components/Sidebare/Sidebare.jsx";
 import MobileNav from "./components/MobileNav/MobileNav.jsx";
@@ -67,7 +67,7 @@ function App() {
               <Route path="users" element={<UsersPage />} />
               <Route path="trips" element={<AdminTripsPage />} />
             </Route>
-            {/* <Route path="/trips/:tripId/workspace" element={<WorkSpace />} /> */}
+            <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/profile" element={<ProfilePage />} />

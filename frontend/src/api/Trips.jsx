@@ -1,29 +1,29 @@
 import client from "./client";
 import axios from "axios";
 // trips
-export const getTrips = () => {
-  return client.get("/trips").then((res) => res.data);
-};
-export const getTrip = (tripId) => {
-  return client.get(`/trips/${tripId}`).then((res) => res.data);
-};
-export const getTripStats = () => {
-  return client.get("/trips/stats").then((res) => res.data);
-};
-export const createTrip = (payload) => {
-  return client.post("/trips", payload).then((res) => res.data);
-};
-export const updateTrip = (tripId, payload) => {
-  return client.put(`/trips/${tripId}`, payload).then((res) => res.data);
-};
-export const deleteTrip = (tripId) => {
-  return client.delete(`/trips/${tripId}`).then((res) => res.data);
-};
-export const getJoinedTrips = () => {
-  return client.get("/trips/joined").then((res) => res.data);
-};
+// export const getTrips = () => {
+//     return client.get('/trips').then((res) => res.data);
+// }
+
+// export const getTripStats = () => {
+//     return client.get('/trips/stats').then((res) => res.data);
+// }
+// export const createTrip = (payload) => {
+//     return client.post('/trips', payload).then((res) => res.data);
+// }
+// export const updateTrip = (tripId, payload) => {
+//     return client.put(`/trips/${tripId}`, payload).then((res) => res.data);
+// }
+// export const deleteTrip = (tripId) => {
+//     return client.delete(`/trips/${tripId}`).then((res) => res.data);
+// }
+// export const getJoinedTrips = () => {
+//     return client.get('/trips/joined').then((res) => res.data);
+// }
 
 // itinerary (workspace)
+
+// mohidbel 
 export const getItinerary = (tripId) => {
   return client.get(`/trips/${tripId}/itinerary`).then((res) => res.data);
 };
@@ -47,17 +47,22 @@ export const getTripMembers = (tripId) => {
 };
 
 export const addTripMember = (tripId, payload) => {
-  const UserInvite = { opperation: "add", email: payload.email, role: payload.role, tripId: 22 };
+  const UserInvite = { opperation: "add", email: payload.email, role: payload.role, tripId: tripId };
   return axios.post(`/api/trip/invite`, { UserInvite }).then((res) => res.data);
 };
-
+export const acceptTripMember = (tripId, payload) => {
+  const UserInvite = { opperation: "add", email: payload.email, role: payload.role, tripId: tripId };
+  return axios.put(`/api/trip/invite`, { UserInvite }).then((res) => res.data);
+};
+  
 export const updateTripMember = (tripId, memberId, payload) => {
   return client
     .put(`/trips/${tripId}/members/${memberId}`, payload)
     .then((res) => res.data);
 };
 export const removeTripMember = (tripId, memberId) => {
-  return client
-    .delete(`/trips/${tripId}/members/${memberId}`)
-    .then((res) => res.data);
-};
+  return client.delete(`/trips/${tripId}/members/${memberId}`).then((res) => res.data);
+}
+export const getTrip = (tripId) => {
+  return client.get(`/trips/${tripId}`).then((res) => res.data);
+}
