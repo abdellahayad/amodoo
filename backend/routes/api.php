@@ -1,9 +1,7 @@
 <?php
-// Trip workspace APIs
 use App\Http\Controllers\Workspace\ItineraryItemController;
 use App\Http\Controllers\TripController;
 use App\Http\Controllers\Workspace\TripMemberController;
-// use App\Models\Trip;
 use App\Http\Controllers\ChannelMembersController;
 use App\Http\Controllers\ChannelsController;
 use App\Http\Controllers\friendsController;
@@ -101,13 +99,6 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
 
     
 
-    // compent by yadib until we add trip
-
-    // // ****************** Trip Itinirary
-    // Route::apiResource('trips.itinerary', ItineraryItemController::class)->except(['show']);
-
-    // // ****************** Trip Members
-    // Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
 });
 Route::get('/users/{id}', [ProfileController::class, 'publicProfile']);
 
