@@ -44,9 +44,9 @@
   --color-ring: var(--ring);
   --color-teal: #12A594;
 
-  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', monospace;
+   --font-sans: 'Inter', sans-serif;
+  --font-display: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
   --text-2xs: 0.5938rem;
   --text-xs: 0.6563rem;

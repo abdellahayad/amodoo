@@ -62,6 +62,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     // ****************** Trips
     Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
     Route::apiResource('trips', TripController::class);
+    // Route::get('trips/joined', [TripMemberController::class, 'joinedTrips']);
 
     // ****************** Trip workspace: itinerary and crew
     Route::get('/trips/{trip}/itinerary', [ItineraryItemController::class, 'index']);
@@ -109,8 +110,10 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
 
     // // ****************** Trip Members
     // Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
+
+    
+    Route::get('/users/{id}', [ProfileController::class, 'publicProfile']);
 });
-Route::get('/users/{id}', [ProfileController::class, 'publicProfile']);
 
 
 Route::middleware('throttle:5,1')->group(function () {

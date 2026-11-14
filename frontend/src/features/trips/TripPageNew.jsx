@@ -27,19 +27,19 @@ function TripPageNew() {
             const { data: joined } = await axios.get("/api/trips/joined", {
                 withCredentials: true,
             });
+
             setTrips(hosted.data);
             setOwnedTrips(hosted.data);
             setJoinedTrips(joined);
-            console.log(hosted.data);
-            console.log(joined);
+
         } catch (err) {
             console.log(err);
         }
     }
 
     useEffect(() => {
-        load();
-    }, []);
+        if (user) load();
+    }, [user]);
 
     const cancelClick = () => {
         setShowForm(false)
@@ -47,13 +47,12 @@ function TripPageNew() {
 
 
 
-    const userId = user?.id;
-    const hosted = trip.filter((t) => String(t.owner_id) === String(userId));
-    const joined = trip.filter((t) => String(t.owner_id) !== String(userId));
+    const scoped = tab === "hosted" ? ownedTrips : joinedTrips;
 
-    const scoped = tab === "hosted" ? hosted : joined;
-    const visible = scoped.filter((t) => status === "all" || t.stat === status);
-    
+    const visible = scoped.filter((t) =>
+        status === "all" || t.stat === status
+    );
+
     return (
         <div className="m-6">
             <div className="relative flex">
@@ -108,26 +107,35 @@ function TripPageNew() {
                 </div>
             </div>
             <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-6">
-               {ownedTrips.length === 0? (
-                <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center">
-                    <MapPinCheck />
-                    <h2>No trips here yet</h2>
-                    <p>Start one and it shows up here the moment you publish</p>
-                    <button onClick={() => setShowForm(true)}
-                        className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm">
-                        Start a trip
-                    </button>
-                </div>
-            ) : ( tab == "hosted" ?
-                ownedTrips.map((t) => (
-                    <TripCard key={t.id} trip={t} onRefresh={load} canManage={tab === "hosted"} />
-                ))
-                : joinedTrips.map((t) => (
-                    <TripCard key={t.id} trip={t} onRefresh={load} canManage={tab === "hosted"} />
-                ))
-            )}
+
+                {visible.length === 0 ? (
+                    <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center">
+                        <MapPinCheck />
+                        <h2>No trips here yet</h2>
+                        <p>Start one and it shows up here the moment you publish</p>
+
+                        {tab === "hosted" && status === "all" && (
+                            <button
+                                onClick={() => setShowForm(true)}
+                                className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm"
+                            >
+                                Start a trip
+                            </button>
+                        )}
+                    </div>
+                ) : (
+                    visible.map((t) => (
+                        <TripCard
+                            key={t.id}
+                            trip={t}
+                            onRefresh={load}
+                            canManage={tab === "hosted"}
+                        />
+                    ))
+                )}
+
             </div>
-            {showForm && <StartTrip cancelClick={cancelClick} onCreate={() => {load(); setShowForm(false);}}/>}
+            {showForm && <StartTrip cancelClick={cancelClick} onCreate={() => { load(); setShowForm(false); }} />}
         </div>
     );
 }
