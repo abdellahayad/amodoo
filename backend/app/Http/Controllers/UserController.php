@@ -47,6 +47,15 @@ class UserController extends Controller
         ]);
     }
 
+ public function index14()
+    {
+        $this->authorize('viewAny', User::class);
+
+        $users = User::with('roles')->paginate(15);
+
+        return response()->json($users);
+    }
+    
     public function show(User $user)
     {
         $this->authorize('view', $user);

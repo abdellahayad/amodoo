@@ -34,6 +34,7 @@ class TripPolicy
     }
 
     public function delete(User $user, Trip $trip): bool
+    
     {
         return $this->isOwner($user, $trip);
     }

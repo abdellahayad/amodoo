@@ -14,7 +14,7 @@ export default function LoginForm({ onLoginSuccess }) {
   const [error, setError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [needsTwoFactor, setNeedsTwoFactor] = useState(false);
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [code, setCode] = useState('');
 
   useEffect(() => {
@@ -45,6 +45,7 @@ export default function LoginForm({ onLoginSuccess }) {
       );
 
       if (res.data.two_factor_required) {
+        setSearchParams({'2fa': 'pending'});
         setNeedsTwoFactor(true);
         setError('');
         return;
@@ -192,7 +193,6 @@ export default function LoginForm({ onLoginSuccess }) {
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 required
-                maxLength={12}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password"
                 className='w-full border border-slate-200 rounded-lg ps-4 pe-11 py-3

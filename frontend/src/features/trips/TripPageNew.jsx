@@ -11,6 +11,8 @@ function TripPageNew() {
     const [tab, setTab] = useState("hosted");
     const [status, setStatus] = useState("all");
     const [trip, setTrips] = useState([]);
+    const [ownedTrips, setOwnedTrips] = useState([]);
+    const [joinedTrips, setJoinedTrips] = useState([]);
     const [showForm, setShowForm] = useState(false);
     const { user } = useAuth();
 
@@ -19,19 +21,25 @@ function TripPageNew() {
 
     async function load() {
         try {
-            const { data } = await axios.get("/api/trips", {
+            const { data: hosted } = await axios.get("/api/trips", {
                 withCredentials: true,
             });
-            setTrips(data.data);
-            console.log(data.data);
+            const { data: joined } = await axios.get("/api/trips/joined", {
+                withCredentials: true,
+            });
+
+            setTrips(hosted.data);
+            setOwnedTrips(hosted.data);
+            setJoinedTrips(joined);
+
         } catch (err) {
             console.log(err);
         }
     }
 
     useEffect(() => {
-        load();
-    }, []);
+        if (user) load();
+    }, [user]);
 
     const cancelClick = () => {
         setShowForm(false)
@@ -39,13 +47,12 @@ function TripPageNew() {
 
 
 
-    const userId = user?.id;
-    const hosted = trip.filter((t) => String(t.owner_id) === String(userId));
-    const joined = trip.filter((t) => String(t.owner_id) !== String(userId));
+    const scoped = tab === "hosted" ? ownedTrips : joinedTrips;
 
-    const scoped = tab === "hosted" ? hosted : joined;
-    const visible = scoped.filter((t) => status === "all" || t.stat === status);
-    
+    const visible = scoped.filter((t) =>
+        status === "all" || t.stat === status
+    );
+
     return (
         <div className="m-6">
             <div className="relative flex">
@@ -55,13 +62,13 @@ function TripPageNew() {
                         onClick={() => setTab("hosted")}
                         className={`px-4 py-1.5 text-sm ${tab === "hosted" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
                             }`}>
-                        Trip I Host
+                        Trip I Host ({ownedTrips.length})
                     </button>
                     <button
                         onClick={() => setTab("joined")}
                         className={`px-4 py-1.5 text-sm ${tab === "joined" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
                             }`}>
-                        Trip I Joined
+                        Trip I Joined ({joinedTrips.length})
                     </button>
                 </div>
             </div>
@@ -100,23 +107,35 @@ function TripPageNew() {
                 </div>
             </div>
             <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-6">
-               {visible.length === 0 ? (
-                <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center">
-                    <MapPinCheck />
-                    <h2>No trips here yet</h2>
-                    <p>Start one and it shows up here the moment you publish</p>
-                    <button onClick={() => setShowForm(true)}
-                        className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm">
-                        Start a trip
-                    </button>
-                </div>
-            ) : (
-                visible.map((t) => (
-                    <TripCard key={t.id} trip={t} onRefresh={load} canManage={tab === "hosted"} />
-                ))
-            )}
+
+                {visible.length === 0 ? (
+                    <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center">
+                        <MapPinCheck />
+                        <h2>No trips here yet</h2>
+                        <p>Start one and it shows up here the moment you publish</p>
+
+                        {tab === "hosted" && status === "all" && (
+                            <button
+                                onClick={() => setShowForm(true)}
+                                className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm"
+                            >
+                                Start a trip
+                            </button>
+                        )}
+                    </div>
+                ) : (
+                    visible.map((t) => (
+                        <TripCard
+                            key={t.id}
+                            trip={t}
+                            onRefresh={load}
+                            canManage={tab === "hosted"}
+                        />
+                    ))
+                )}
+
             </div>
-            {showForm && <StartTrip cancelClick={cancelClick} onCreate={() => {load(); setShowForm(false);}}/>}
+            {showForm && <StartTrip cancelClick={cancelClick} onCreate={() => { load(); setShowForm(false); }} />}
         </div>
     );
 }

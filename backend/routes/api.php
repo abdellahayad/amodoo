@@ -16,6 +16,8 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminTripController;
 use App\Http\Controllers\FriendsRequestController;
+use App\Http\Controllers\TripCards;
+use App\Http\Controllers\InvitationSystem\TripInvitaion;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -36,6 +38,11 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     // admin --
     Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
     Route::apiResource('admin/users', UserController::class);
+
+    Route::apiResource('trip/cards', TripCards::class);
+    Route::apiResource('trip/invite', TripInvitaion::class);
+
+
     Route::apiResource('friends/requests', FriendsRequestController::class);
     Route::post('/admin/users/{user}/ban', [UserController::class, 'ban']);
     Route::get('/admin/trips/{trip}/members', [AdminTripController::class,'members']);
@@ -58,7 +65,9 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     Route::post('/2fa/disable', [TwoFactorController::class, 'disable']);
 
     // ****************** Trips
+    Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
     Route::apiResource('trips', TripController::class);
+    // Route::get('trips/joined', [TripMemberController::class, 'joinedTrips']);
 
     // ****************** Trip workspace: itinerary and crew
     Route::get('/trips/{trip}/itinerary', [ItineraryItemController::class, 'index']);
@@ -99,8 +108,17 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
 
     
 
+    // compent by yadib until we add trip
+
+    // ****************** Trip Members
+    Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
+
+    // // ****************** Trip Members
+    // Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
+
+    
+    Route::get('/users/{id}', [ProfileController::class, 'publicProfile']);
 });
-Route::get('/users/{id}', [ProfileController::class, 'publicProfile']);
 
 
 Route::middleware('throttle:5,1')->group(function () {

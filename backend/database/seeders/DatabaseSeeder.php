@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
             // ItineraryItemsSeeder::class,
             RolesAndPermissionsSeeder::class,
             ChannelsSeeder::class,
-            NotificationsSeeder::class,
+            // NotificationsSeeder::class,
             AdminUserSeeder::class,
             FriendsSeeder::class
         ]);
