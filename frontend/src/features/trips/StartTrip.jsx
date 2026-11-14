@@ -105,7 +105,7 @@ function StartTrip(props){
                     </select>
                 </div>
                 <label className="block w-full p-2 mt-2 text-[1rem]">Trip Days</label>
-                <div className="flex">
+                <div className="md:flex pr-4 md:pr-0">
                     <input type="date" required min={new Date().toLocaleDateString("en-CA")} 
                         onChange={(e) => new Date(e.target.value).getTime() < new Date() ?
                             setStartday(new Date()):
@@ -115,7 +115,7 @@ function StartTrip(props){
                             e.target.value = new Date().toLocaleDateString("en-CA") :
                             null
                         }
-                        className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
+                        className="mt-2 w-full md:w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
                     />
                     <input type="date" required min={new Date(startDay.getTime()).toLocaleDateString("en-CA")} 
                         max={new Date(startDay.getTime() + (86400000 * 14)).toLocaleDateString("en-CA")} 
@@ -129,7 +129,7 @@ function StartTrip(props){
                             e.target.value = startDay.toLocaleDateString("en-CA"):
                             null
                         }
-                        className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
+                        className="mt-2 w-full md:w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
                     />
                 </div>
                 <p className="pt-2 px-2 text-primary">-- {Number.isNaN(days)? 0 : days} Days --</p>

@@ -6,7 +6,6 @@ import { useAuth } from "../auth/AuthContext";
 import { MapPinCheck } from "lucide-react";
 import { Navigate } from 'react-router-dom';
 
-
 function TripPageNew() {
     const [tab, setTab] = useState("hosted");
     const [status, setStatus] = useState("all");
