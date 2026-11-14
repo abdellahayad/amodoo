@@ -25,9 +25,9 @@ class SocialAuthController extends Controller
         try {
             $socialUser = Socialite::driver($provider)->user();
         } catch (InvalidStateException $e) {
-            return redirect('http://localhost:8080/login?error=invalid_state');
+            return redirect('https://localhost:8080/login?error=invalid_state');
         } catch (Exception $e) {
-            return redirect('http://localhost:8080/login?error=auth_failed');
+            return redirect('https://localhost:8080/login?error=auth_failed');
         }
 
         $user = User::where('provider', $provider)
@@ -55,18 +55,18 @@ class SocialAuthController extends Controller
         }
         
         if ($user->isBanned()) {
-            return redirect('http://localhost:8080/login?error=banned');
+            return redirect('https://localhost:8080/login?error=banned');
         }
 
         if ($user->two_factor_confirmed_at) {
             $request->session()->put('2fa:user:id', $user->id);
 
-           return redirect('http://localhost:8080/login?2fa=pending');
+           return redirect('https://localhost:8080/login?2fa=pending');
         }
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect('http://localhost:8080/profile');
+        return redirect('https://localhost:8080/profile');
     }
 }
