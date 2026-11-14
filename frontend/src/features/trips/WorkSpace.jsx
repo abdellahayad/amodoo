@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useAuth } from "@/features/auth/AuthContext";
+
 import {
   createItineraryItem,
   deleteItineraryItem,

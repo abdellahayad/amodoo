@@ -18,6 +18,8 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminTripController;
 use App\Http\Controllers\FriendsRequestController;
+use App\Http\Controllers\TripCards;
+use App\Http\Controllers\InvitationSystem\TripInvitaion;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -38,6 +40,11 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     // admin --
     Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
     Route::apiResource('admin/users', UserController::class);
+
+    Route::apiResource('trip/cards', TripCards::class);
+    Route::apiResource('trip/invite', TripInvitaion::class);
+
+
     Route::apiResource('friends/requests', FriendsRequestController::class);
     Route::post('/admin/users/{user}/ban', [UserController::class, 'ban']);
     Route::get('/admin/trips/{trip}/members', [AdminTripController::class,'members']);
@@ -105,8 +112,8 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
 
     // compent by yadib until we add trip
 
-    // // ****************** Trip Itinirary
-    // Route::apiResource('trips.itinerary', ItineraryItemController::class)->except(['show']);
+    // ****************** Trip Members
+    Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
 
     // // ****************** Trip Members
     // Route::apiResource('trips.members', TripMemberController::class)->except(['show']);

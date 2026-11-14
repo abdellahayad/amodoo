@@ -6,7 +6,7 @@ export default function Hero() {
     <section
       className="
         relative
-        bg-[url('/public/grouptravel1.jpg')]
+        bg-[url('/public/test2.jpg')]
         bg-cover
         bg-center
         pb-14
@@ -33,19 +33,19 @@ export default function Hero() {
               </button>
 
               <button className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-transparent px-[22px] py-3 text-sm font-semibold text-white transition hover:bg-white/10">
-                <Link  to="/trips">Create a Trip</Link>
+                <Link to="/trips">Create a Trip</Link>
               </button>
             </div>
           </div>
-        </div>
 
-        {/* searchbar ghankhlih bhal haka tal mn b3d
+          {/* searchbar ghankhlih bhal haka tal mn b3d
         <div className="mt-[38px] h-[100px] w-full rounded-[24px] bg-red-500">
             searchbar
         </div> */}
 
-        {/* remove state untile add the trip in the backend */}
-        {/* <Stats /> */}
+          {/* remove state untile add the trip in the backend */}
+          {/* <Stats /> */}
+        </div>
       </div>
     </section>
   );
