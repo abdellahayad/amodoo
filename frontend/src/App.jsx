@@ -44,47 +44,47 @@ function App() {
   }
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen pb-[4rem] md:p-0">
       {user && !isAdminArea && <Sidebare />}
       <div className="min-w-0 flex-1">
-        <ErrorBoundary>
-          <Routes>
-            <Route path="/trips" element={<TripPageNew />} />
-            <Route path="/discover" element={<DiscoverPage />} />
-            <Route
-              path="/admin"
-              element={
-                !user ? (
-                  <Navigate to="/login" replace />
-                ) : user.roles?.includes("admin") ? (
-                  <AdminSidebare />
-                ) : (
-                  <Navigate to="/profile" replace />
-                )
-              }
-            >
-              <Route index element={<DashboardPage />} />
-              <Route path="users" element={<UsersPage />} />
-              <Route path="trips" element={<AdminTripsPage />} />
-            </Route>
-            <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-            <Route
-              path="/"
-              element={user ? <ProfilePage /> : <LandingPage />}
-            />
-            <Route path="*" element={<NotFoundPage />} />
-            <Route path="/chats" element={<Chat />} />
-            <Route path="/friends" element={<FriendsPage />} />
-            <Route path="/alerts" element={<Alerts />} />
-            <Route path="/terms-of-service" element={<TermsOfService />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          </Routes>
-        </ErrorBoundary>
+        {/* <ErrorBoundary> */}
+        <Routes>
+          <Route path="/trips" element={<TripPageNew />} />
+          <Route path="/discover" element={<DiscoverPage />} />
+          <Route
+            path="/admin"
+            element={
+              !user ? (
+                <Navigate to="/login" replace />
+              ) : user.roles?.includes("admin") ? (
+                <AdminSidebare />
+              ) : (
+                <Navigate to="/profile" replace />
+              )
+            }
+          >
+            <Route index element={<DashboardPage />} />
+            <Route path="users" element={<UsersPage />} />
+            <Route path="trips" element={<AdminTripsPage />} />
+          </Route>
+          <Route path="/trips/:tripId/workspace" element={<WorkSpace />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route
+            path="/"
+            element={user ? <ProfilePage /> : <LandingPage />}
+          />
+          <Route path="*" element={<NotFoundPage />} />
+          <Route path="/chats" element={<Chat />} />
+          <Route path="/friends" element={<FriendsPage />} />
+          <Route path="/alerts" element={<Alerts />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        </Routes>
+        {/* </ErrorBoundary> */}
       </div>
       {user && !isAdminArea && <MobileNav />}
     </div>
