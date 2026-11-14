@@ -1,15 +1,24 @@
 import { useState } from "react";
 import { addTripMember, updateTripMember, removeTripMember } from "@/api/Trips";
-import { UserPlus, X, LogOut } from "lucide-react";
+import { UserPlus, X, LogOut, Check } from "lucide-react";
 
-function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onLeave }) {
+function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onLeave, onAccept }) {
   const name = member.owner_user?.name || `User #${member.user_id}`;
   const avatar = member.owner_user?.avatar_url || member.owner_user?.avatar;
   const isMe = Number(member.user_id) === Number(user?.id);
   const isOwnerRow = member.role === "owner";
+  const isPending = member.status === "pending"
+  // console.log(isPending)
 
   let roleView;
-  if (canManageMembers) {
+  if(isOwnerRow) {
+      roleView = (
+        <span className="inline-flex items-center gap-1 text-[10px] capitalize text-slate-500">
+          {member.role}
+        </span>
+      );
+  }
+  else if (canManageMembers) {
     roleView = (
       <select
         aria-label={`Role for ${name}`}
@@ -38,15 +47,26 @@ function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onL
           {name.charAt(0).toUpperCase()}
         </div>
       )}
-
       <div className="min-w-0 flex-1">
         <p className="truncate text-xs font-semibold text-slate-700">
           {name}
         </p>
-        <p className="mt-0.5 text-[10px] capitalize text-slate-400">{member.status || "member"}</p>
+        <p className="mt-0.5 text-[10px] capitalize text-slate-400">{member.status}</p>
       </div>
-
-      {roleView}
+      {isPending ? (
+           (
+            <button
+              onClick={() => onAccept(member)}
+              className="inline-flex items-center gap-1 rounded-lg bg-[#20966d] px-2.5 py-1.5 text-[10px] font-semibold text-white transition hover:bg-[#187b58]"
+            >
+              <Check size={12} />
+              Accept
+            </button>
+          )
+        ) : (
+          roleView
+      )}
+      
 
       {!isOwnerRow && isMe && (
         <button
@@ -96,6 +116,12 @@ export default function Crewcard({ tripId, user, members = [], trip, loadCrew, l
       setError(err.response?.data?.message || err.message || fallbackMessage);
     }
   };
+
+  const handleAccept = (member) =>
+  run(async () => {
+    await updateTripMember(tripId, member.id, { status: "accepted" });
+    await loadCrew();
+  }, "Could not accept this invitation.");
 
   const handleInvite = async (event) => {
     event.preventDefault();
@@ -188,6 +214,7 @@ export default function Crewcard({ tripId, user, members = [], trip, loadCrew, l
             onChangeRole={handleChangeRole}
             onRemove={handleRemove}
             onLeave={handleLeave}
+            onAccept={handleAccept}
           />
         ))}
       </div>

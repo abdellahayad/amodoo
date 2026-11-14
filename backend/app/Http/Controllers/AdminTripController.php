@@ -76,7 +76,7 @@ class AdminTripController extends Controller
     {
         Gate::authorize('moderate', $trip);
 
-        if ((int) $membership->trip_id !== (int) $trip->id) {
+        if ($membership->trip_id !== $trip->id) {
             return response()->json([
                 'message' => 'Membership not found for this trip.',
             ], 404);
