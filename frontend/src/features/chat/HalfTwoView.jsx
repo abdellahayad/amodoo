@@ -20,7 +20,8 @@ function HalfTwoView(props) {
       `channel.${props.target}`,
       "broadcastMessage",
       (e) => {
-        if (e.sender_id !== user?.id) setData((prev) => [...prev, e]);
+        console.log("hello worl0")
+        if (e.sender_id !== user.id) setData((prev) => [...prev, e]);
       },
     );
   }

@@ -56,12 +56,13 @@ class ProfileController extends Controller
 
     public function publicProfile($id)
     {
-        $user = User::findOrFail($id); // 404 automatically if not found
+        $user = User::findOrFail($id);
 
         return response()->json([
             'user' => [
                 'id'         => $user->id,
                 'name'       => $user->name,
+                'email'       => $user->email,
                 'username'   => $user->username,
                 'bio'        => $user->bio,
                 'avatar_url' => $user->avatar_url,
@@ -97,7 +98,6 @@ class ProfileController extends Controller
         $user->update([
             'password' => $request->password,
         ]);
-        
         return response()->json([
             'message' => 'Password updated successfully',
         ]);

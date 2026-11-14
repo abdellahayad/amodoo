@@ -78,6 +78,7 @@ class TripInvitaion extends Controller
         if ($op === "accept") {
             $respond = $InviteCnt->adminAccept($UserInvite);
         } 
+        // edit role
         // else {
         // }
         return response()->json($respond, $respond["status"]);

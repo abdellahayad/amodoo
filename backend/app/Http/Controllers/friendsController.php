@@ -7,26 +7,17 @@ use Illuminate\Http\Request;
 
 class friendsController extends Controller
 {
-    public function index()
-    {
+    public function index(){
         $current_user_id = auth()->id();
-        $friends = Friends::where('friends.user_id', $current_user_id)->orWhere('friends.friend_id', $current_user_id)
-            ->join(
-                "users",
-                function ($join) {
-                    $join->on('friends.friend_id', '=', 'users.id')
-                        ->where('friends.friend_id', '!=', auth()->id())
-                        ->orOn('friends.user_id', '=', 'users.id')
-                        ->where('friends.user_id', '!=', auth()->id());
-                }
-            )
+        $friends = Friends::where('friends.user_id', $current_user_id)
+            ->join('users', 'friends.friend_id', '=', 'users.id')
             ->select(
                 'friends.id',
                 'friends.user_id',
                 'friends.friend_id',
                 'users.name as friend_name',
                 'users.avatar as friend_avatar'
-            )->get();
+            ) ->get();
         return response()->json($friends, 200);
     }
 
