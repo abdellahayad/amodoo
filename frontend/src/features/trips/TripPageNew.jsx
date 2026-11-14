@@ -53,68 +53,77 @@ function TripPageNew() {
 
     const scoped = tab === "hosted" ? hosted : joined;
     const visible = scoped.filter((t) => status === "all" || t.stat === status);
-    
+
     return (
-        <div className="m-6">
-            <div className="relative flex">
-                <p className="text-primary font-mono text-[0.6rem] tracking-[0.2rem] uppercase">Your travel workspace</p>
-                <div className="flex absolute right-6 top-2 shadow-md bg-gray-300/30 rounded-md">
-                    <button
-                        onClick={() => setTab("hosted")}
-                        className={`px-4 py-1.5 text-sm ${tab === "hosted" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
-                            }`}>
-                        Trip I Host ({ownedTrips.length})
-                    </button>
-                    <button
-                        onClick={() => setTab("joined")}
-                        className={`px-4 py-1.5 text-sm ${tab === "joined" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
-                            }`}>
-                        Trip I Joined ({joinedTrips.length})
-                    </button>
+        <div className="w-full min-w-0 p-4 md:p-6">
+            <div className="grid">
+                <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between order-3 md:order-1">
+                    <p className="text-primary font-mono text-[0.6rem] tracking-[0.2rem] uppercase hidden md:block">Your travel workspace</p>
+                    <div className="flex w-full shadow-md bg-gray-300/30 rounded-md md:w-auto mt-3">
+                        <button
+                            onClick={() => setTab("hosted")}
+                            className={`flex-1 whitespace-nowrap px-3 py-1.5 text-xs md:flex-none md:px-4 md:text-sm ${tab === "hosted" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
+                                }`}>
+                            Trip I Host ({ownedTrips.length})
+                        </button>
+                        <button
+                            onClick={() => setTab("joined")}
+                            className={`flex-1 whitespace-nowrap px-3 py-1.5 text-xs md:flex-none md:px-4 md:text-sm ${tab === "joined" ? "shadow-md rounded-md bg-primary text-card" : "bg-card/20"
+                                }`}>
+                            Trip I Joined ({joinedTrips.length})
+                        </button>
+                    </div>
                 </div>
+
+                <h1 className="mt-3 text-4xl md:mt-2 md:text-5xl lg:text-[3.5rem] order-1 md:order-1">Trips</h1>
+                <p className="text-sm text-gray-600/70 md:text-base order-2 md:order-1">Trips you started — manage who joins, plan together, keep everyone moving.</p>
             </div>
-            <h1 className="text-[3.5rem] mt-2">Trips</h1>
-            <p className="text-gray-600/70">Trips you started — manage who joins, plan together, keep everyone moving.</p>
-            <div className="flex justify-between mt-10 border-b-1 pb-2">
-                <h1 className="font-bold text-[2rem]">Your Trips</h1>
-                <div className="flex items-center gap-3.5 rounded-md">
-                    <div className="flex shadow-md p-1 bg-gray-300/30 rounded-md">
+            <div className="mt-8 flex flex-col gap-3 border-b-1 pb-3 md:mt-10 md:flex-row md:items-center md:justify-between">
+                <h1 className="text-2xl font-bold md:text-[2rem]">Your Trips</h1>
+                <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center md:gap-3.5 rounded-md">
+                    {/* Start Trip moves above the filters on mobile, back to the end from sm */}
+                    <button
+                        className="order-first w-full shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm md:order-last md:ml-3.5 md:w-auto"
+                        onClick={() => { setShowForm(true) }}>
+                        Start Trip
+                    </button>
+                    <div className="grid w-full grid-cols-4 shadow-md p-1 bg-gray-300/30 rounded-md md:flex md:w-auto">
                         <button
                             onClick={() => setStatus("all")}
-                            className={`px-4 py-1.5 text-sm rounded-l-md bg ${status === "all" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
+                            className={`px-2 py-1.5 text-xs rounded-l-md md:px-4 md:text-sm ${status === "all" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
                                 }`}>
                             All
                         </button>
                         <button
                             onClick={() => setStatus("planning")}
-                            className={`px-4 py-1.5 text-sm ${status === "planning" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
+                            className={`px-2 py-1.5 text-xs md:px-4 md:text-sm ${status === "planning" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
                                 }`}>
                             Planning
                         </button>
                         <button
                             onClick={() => setStatus("confirmed")}
-                            className={`px-4 py-1.5 text-sm ${status === "confirmed" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
+                            className={`px-2 py-1.5 text-xs md:px-4 md:text-sm ${status === "confirmed" ? "shadow-md rounded-md bg-primary/10  text-primary" : ""
                                 }`}>
                             Confirmed
                         </button>
                         <button
                             onClick={() => setStatus("past")}
-                            className={`px-4 py-1.5 text-sm rounded-r-md  ${status === "past" ? "shadow-md rounded-md bg-primary/10 text-primary" : ""
+                            className={`px-2 py-1.5 text-xs rounded-r-md md:px-4 md:text-sm ${status === "past" ? "shadow-md rounded-md bg-primary/10 text-primary" : ""
                                 }`}>
                             Past
                         </button>
                     </div>
-                    <button className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm ml-3.5" onClick={() => { setShowForm(true) }}>Start Trip</button>
                 </div>
             </div>
-            <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-6">
+
+            <div className="mt-6 grid grid-cols-1 gap-3 md:gap-4 md:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
                {ownedTrips.length === 0? (
-                <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center">
+                <div className="col-span-full flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-6 text-center md:min-h-[300px]">
                     <MapPinCheck />
-                    <h2>No trips here yet</h2>
-                    <p>Start one and it shows up here the moment you publish</p>
+                    <h2 className="text-lg md:text-xl">No trips here yet</h2>
+                    <p className="text-sm md:text-base">Start one and it shows up here the moment you publish</p>
                     <button onClick={() => setShowForm(true)}
-                        className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm">
+                        className="w-full shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm md:w-auto">
                         Start a trip
                     </button>
                 </div>

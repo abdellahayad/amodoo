@@ -44,9 +44,9 @@ function App() {
   }
 
   return (
-    <div className="flex min-h-screen pb-[4rem] md:p-0">
+    <div className="flex min-h-screen">
       {user && !isAdminArea && <Sidebare />}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 ">
         {/* <ErrorBoundary> */}
         <Routes>
           <Route path="/trips" element={<TripPageNew />} />
