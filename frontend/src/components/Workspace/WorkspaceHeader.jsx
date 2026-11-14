@@ -1,23 +1,10 @@
-import { ArrowLeft, MessageCircle, Share2 } from "lucide-react";
+import { ArrowLeft, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { startsLabel } from "/src/lib/dates";
 
 export default function WorkspaceHeader({ trip }) {
-  if (!trip) return null;
-
-  const handleShare = async () => {
-    const url = window.location.href;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: trip.title, text: `Join my trip to ${trip.destination}`, url });
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(url);
-        window.alert("Workspace link copied!");
-      }
-    } catch (error) {
-      if (error.name !== "AbortError") window.alert("Could not share this link.");
-    }
-  };
+  if (!trip)
+    return null;
 
   return (
     <header className="flex min-h-[64px] items-center justify-between gap-3 border-b border-[#e4eee7]">
@@ -45,15 +32,6 @@ export default function WorkspaceHeader({ trip }) {
           <MessageCircle size={14} />
           <span className="hidden sm:inline">Group chat</span>
         </Link>
-
-        <button
-          type="button"
-          onClick={handleShare}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#20966d] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#187b58]"
-        >
-          <Share2 size={14} />
-          <span className="hidden sm:inline">Share</span>
-        </button>
       </div>
     </header>
   );
