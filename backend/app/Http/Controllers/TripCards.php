@@ -65,10 +65,10 @@ class TripCards extends Controller
      * Display the specified resource.
      */
 
-    private function getOnePageTrips($page)
+    private function getOnePageTrips($page, $total)
     {
-        $start = ($page - 1) * 10 + 1;
-        $end = ($page * 10) + 1;
+        $start = ($page - 1) * $total + 1;
+        $end = ($page * $total) + 1;
         return Trip::where("id", ">=", $start)
             ->where("id", "<", $end)->get();
     }
@@ -77,7 +77,7 @@ class TripCards extends Controller
     {
         $trips = array();
         $page = (int) $id;
-        $tripModel = $this->getOnePageTrips($page);
+        $tripModel = $this->getOnePageTrips($page, 10);
         $length = $tripModel->count();
 
         if ($length == 0) {
