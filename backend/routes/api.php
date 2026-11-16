@@ -1,9 +1,7 @@
 <?php
-// Trip workspace APIs
 use App\Http\Controllers\Workspace\ItineraryItemController;
 use App\Http\Controllers\TripController;
 use App\Http\Controllers\Workspace\TripMemberController;
-// use App\Models\Trip;
 use App\Http\Controllers\ChannelMembersController;
 use App\Http\Controllers\ChannelsController;
 use App\Http\Controllers\friendsController;

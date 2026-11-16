@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams,Navigate } from "react-router-dom";
 import { useAuth } from "@/features/auth/AuthContext";
-
 import {
   createItineraryItem,
   deleteItineraryItem,
@@ -33,7 +32,8 @@ export default function WorkSpace() {
 
     Promise.all([getTrip(tripId), getTripMembers(tripId), getItinerary(tripId)])
       .then(([tripRes, memberRes, itineraryRes]) => {
-        if (!active) return;
+        if (!active)
+          return;
         setTrip(tripRes.data);
         setMembers(memberRes);
         setItinerary(itineraryRes);
@@ -100,7 +100,6 @@ export default function WorkSpace() {
       </div>
     );
   }
-  if (!trip) return null;
 
   const days = Array.from({ length: dayCount }, (_, i) => i + 1);
 
@@ -152,14 +151,20 @@ export default function WorkSpace() {
               error={error}
               setError={setError}
             />
+            {canEdit &&
             <div className="rounded-2xl border border-[#dcebe3] bg-[#eaf5ef] p-4">
               <p className="text-xs leading-5 text-[#5e796b]">
                 Add places, activities and times so everyone in your crew knows the plan.
               </p>
-            </div>
+            </div>}
           </aside>
         </div>
       </div>
     </main>
   );
 }
+
+// -87 btr + 23
+// -93 res + 18
+// -43 onic + 59 
+// +0 lyon + 40
