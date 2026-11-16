@@ -1,9 +1,15 @@
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
 function handlePagination(add, setFechData, pageOption, setPageOption) {
-  if (pageOption.page + add > 0) {
-    setPageOption({ page: pageOption.page + add, total: pageOption.total, sortBy: pageOption.sortBy })
-    setFechData(true);
-  }
+  setPageOption((prev) => {
+    if (prev.page + add > 0) {
+      setFechData(true);
+      console.log(prev);
+      return { ...prev, page: prev.page + add };
+    }
+    else
+      return prev;
+  })
+
 }
 export default function PaginationList({ pageOption, setFechData, setPageOption }) {
   return (

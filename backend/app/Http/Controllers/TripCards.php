@@ -72,6 +72,7 @@ class TripCards extends Controller
             ->limit($total)
             ->where("owner_id", "!=", auth()->id());
 
+        
         if ($dest != "all")
             $trips->where("destination", $dest);
         return $trips->get();
@@ -89,7 +90,7 @@ class TripCards extends Controller
         $length = $tripModel->count();
         if ($length == 0) {
             $trips["length"] = $length;
-            $trips["page"] = $page - 1;
+            $trips["page"] = $page;
         } else {
             $trips["page"] = $page;
             $trips["length"] = $length;

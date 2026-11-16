@@ -8,21 +8,17 @@ export default function DiscoverTrips({ pageOption, setPageOption, fetchDataValu
 
   async function fetchData(pageOption) {
 
-    let pageIndex = pageOption.page;
-    let total = pageOption.total;
-    let sortBy = pageOption.sortBy;
-    let dest = pageOption.dest;
+    let { page, total, sortBy, dest } = pageOption;
     setFechData(false);
 
     try {
       let Fullfiled = await axios.get(
-        `/api/trip/cards/${pageIndex}?total=${total}&sortBy=${sortBy}&dest=${pageOption.dest}`,
+        `/api/trip/cards/${page}?total=${total}&sortBy=${sortBy}&dest=${dest}`,
       );
       console.log(Fullfiled.data.page)
-      if (Fullfiled.data.page != pageIndex) {
+      if (Fullfiled.data.page != page) {
         console.log(Fullfiled.data.page)
         setPageOption({ ...pageOption, page: Fullfiled.data.page })
-        return;
       }
       setResponse(Fullfiled);
     } catch (e) {

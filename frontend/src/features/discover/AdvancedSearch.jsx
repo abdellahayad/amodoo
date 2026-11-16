@@ -1,4 +1,5 @@
 import axios from "axios";
+import cities from '../../../public/data/cities.json'
 import { SlidersHorizontal, MapPin, ArrowDownUp, Columns3, Send } from "lucide-react"
 export default function AdvancedSearch({ setPageOption, setFechData }) {
 
@@ -7,7 +8,7 @@ export default function AdvancedSearch({ setPageOption, setFechData }) {
         let dest = e.target.destination.value;
         let sort_by = e.target.sort_by.value;
         let trip_cards = e.target.trip_cards.value;
-        setPageOption((prev) => { return { page: prev.page, total: trip_cards, sortBy: sort_by, dest} });
+        setPageOption((prev) => { return { page: prev.page, total: trip_cards, sortBy: sort_by, dest: dest } });
         setFechData(true);
     }
 
@@ -30,8 +31,9 @@ export default function AdvancedSearch({ setPageOption, setFechData }) {
                         </label>
                         <select name="destination" className="inline-block w-full rounded-md border-black/10 border px-3 py-1 md:py-2 md:px-4 bg-white block">
                             <option value="all" className="w-30 rounded-md inline-block" >all</option>
-
-                            <option value="agadir" className="w-30 rounded-md inline-block">agadir</option>
+                            {
+                                cities.map((v) => <option key={v.id} value={v.ville}>{v.ville}</option>)
+                            }
                         </select>
                     </div>
                     <div className="filter grow-1 ">
