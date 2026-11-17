@@ -14,6 +14,7 @@ function StartTrip(props){
     const [visibility, setVisibility] = useState("public");
     const [cover, setCover] = useState();
     const [hide, setHide] = useState(false);
+    const [erroCover, setErrorCover] = useState("");
 
 
     const calculateDays = (e, b) => {
@@ -54,6 +55,18 @@ function StartTrip(props){
             console.log(err.response?.data || err.message);
         }
         props.cancelClick();
+    }
+
+    const handleCoverChange = (e) => {
+        const file = e.target.files[0];
+        if (file && file.size >  2 * 1024 * 1024){
+            e.target.value = "";
+            setErrorCover("Image size must not exceed 2 MB.");
+            setCover(null);
+            return ;
+        }
+        setErrorCover("");
+        setCover(file);
     }
 
     return (
@@ -135,9 +148,10 @@ function StartTrip(props){
                 <p className="pt-2 px-2 text-primary">-- {Number.isNaN(days)? 0 : days} Days --</p>
                 <div className="p-2">
                     <label className="block my-2 text-[1rem]">Choose Trip Image</label>
-                    <input type="file" required accept=".png,.jpg,.jpeg" onChange={(e) => setCover(e.target.files[0])}
+                    <input type="file" required accept=".png,.jpg,.jpeg" onChange={(e) => handleCoverChange(e)}
                         className="w-full p-2 bg-accent/50 shadow-sm border rounded-sm h-9 px-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
                     />
+                    <p className="text-red-400 pt-1">{erroCover}</p>
                 </div>
                 <div className="px-2 my-4 flex justify-center items-center">
                     <button
