@@ -6,7 +6,6 @@ const banDurations = [
   { value: "24_hours", label: "24 hours" },
   { value: "7_days", label: "7 days" },
   { value: "30_days", label: "30 days" },
-  { value: "permanent", label: "Permanent" },
 ];
 
 function isUserBanned(user) {
@@ -75,8 +74,7 @@ export default function ManageUserModal({user, selectedRole, onRoleChange,
           {banned && (
             <p className="mt-2 text-xs text-slate-500">
               {user.banned_until
-                ? `Expires ${new Date(user.banned_until).toLocaleString()}`
-                : "Permanent ban"}
+                && `Expires ${new Date(user.banned_until).toLocaleString()}`}
             </p>
           )}
         </div>
