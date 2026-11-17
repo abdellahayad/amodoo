@@ -119,7 +119,7 @@ export default function ProfilePage() {
 
     return (
         
-        <div className='min-h-screen bg-background'>
+        <div className='min-h-screen bg-background pb-[3.5rem] md:pb-0'>
            
 
             <div className='relative h-52 w-full bg-gradient-to-br from-primary via-primary/80 to-primary/60'>

@@ -30,9 +30,9 @@ function DisplayCard(props) {
                     className="h-8 w-8 mr-1 m-2"/> */}
                 <div className="flex">
                     <h3 className="mr-8 text-md">{data.action}</h3>
-                    <p>{data.message}</p>
+                    <p className="pr-13">{data.message}</p>
                 </div>
-                <div className="absolute top-0 right-0 flex justify-center items-center hover:bg-cyan-950/5 w-13 h-full "
+                <div className="absolute top-0 right-0 flex justify-center items-center hover:bg-cyan-950/5 w-13 h-full"
                     onClick={() => handleDelete(data.id)}
                 >
                     <img src="../../../public/images/close.png" alt="close" 

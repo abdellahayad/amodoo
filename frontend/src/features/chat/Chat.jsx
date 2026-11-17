@@ -71,7 +71,7 @@ function Chat(){
     }, [fetchChat]);
 
     return (
-        <div className="max-h-svh max-w-svw  flex h-svh" >
+        <div className="h-svh max-w-svw  flex" >
             <div className={`flex-col overflow-y-auto bg-card shadow-md border-r w-full sm:w-1/3
                     ${responsive === 'list' ? 'block' : 'hidden sm:block'}`}
             >

@@ -47,7 +47,7 @@ function App() {
     <div className="flex min-h-screen">
       {user && !isAdminArea && <Sidebare />}
       <div className="min-w-0 flex-1">
-        <ErrorBoundary>
+        {/* <ErrorBoundary> */}
           <Routes>
             <Route path="/trips" element={<TripPageNew />} />
             <Route path="/discover" element={<DiscoverPage />} />
@@ -84,7 +84,7 @@ function App() {
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           </Routes>
-        </ErrorBoundary>
+        {/* </ErrorBoundary> */}
       </div>
       {user && !isAdminArea && <MobileNav />}
     </div>

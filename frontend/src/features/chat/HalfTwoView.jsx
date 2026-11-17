@@ -74,7 +74,7 @@ function HalfTwoView(props) {
         ))}
         <div ref={messagesEndRef} />
       </div>
-      <div className="flex-none border-t border-border px-4 pt-4 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-4">
+      <div className="flex-none border-t border-border px-2 pt-2 pb-[3.5rem] md:pb-3">
         <form
           onSubmit={async (e) => {
             e.preventDefault();

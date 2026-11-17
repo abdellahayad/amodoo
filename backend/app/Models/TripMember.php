@@ -23,4 +23,17 @@ class TripMember extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    // protected static function booted(): void
+    // {
+    //     static::created(function (TripMember $member) {
+    //         $channel = $member->trip->channel;
+
+    //         if ($channel) {
+    //             $channel->channelMembers()->firstOrCreate([
+    //                 'user_id' => $member->user_id,
+    //             ]);
+    //         }
+    //     });
+    // }
 }
