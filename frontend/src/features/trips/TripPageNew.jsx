@@ -114,7 +114,7 @@ function TripPageNew() {
                 </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-3 md:gap-4 md:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+            <div className="mt-6 grid grid-cols-1 gap-3 md:gap-4 md:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0 pb-[3.5rem] md:pb-0">
                {ownedTrips.length === 0? (
                 <div className="col-span-full flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-6 text-center md:min-h-[300px]">
                     <MapPinCheck />
