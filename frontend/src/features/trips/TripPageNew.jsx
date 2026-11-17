@@ -26,19 +26,19 @@ function TripPageNew() {
             const { data: joined } = await axios.get("/api/trips/joined", {
                 withCredentials: true,
             });
+
             setTrips(hosted.data);
             setOwnedTrips(hosted.data);
             setJoinedTrips(joined);
-            console.log(hosted.data);
-            console.log(joined);
+
         } catch (err) {
             console.log(err);
         }
     }
 
     useEffect(() => {
-        load();
-    }, []);
+        if (user) load();
+    }, [user]);
 
     const cancelClick = () => {
         setShowForm(false)
@@ -46,12 +46,11 @@ function TripPageNew() {
 
 
 
-    const userId = user?.id;
-    const hosted = trip.filter((t) => String(t.owner_id) === String(userId));
-    const joined = trip.filter((t) => String(t.owner_id) !== String(userId));
+    const scoped = tab === "hosted" ? ownedTrips : joinedTrips;
 
-    const scoped = tab === "hosted" ? hosted : joined;
-    const visible = scoped.filter((t) => status === "all" || t.stat === status);
+    const visible = scoped.filter((t) =>
+        status === "all" || t.stat === status
+    );
 
     return (
         <div className="w-full min-w-0 p-4 md:p-6">
@@ -135,7 +134,7 @@ function TripPageNew() {
                 ))
             )}
             </div>
-            {showForm && <StartTrip cancelClick={cancelClick} onCreate={() => {load(); setShowForm(false);}}/>}
+            {showForm && <StartTrip cancelClick={cancelClick} onCreate={() => { load(); setShowForm(false); }} />}
         </div>
     );
 }

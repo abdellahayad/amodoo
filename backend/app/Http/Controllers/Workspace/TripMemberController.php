@@ -57,11 +57,7 @@ class TripMemberController extends Controller
     public function update(Request $request, Trip $trip, TripMember $member)
     {
         Gate::authorize('manageMembers', $trip);
-        $this->ensureMemberBelongsToTrip($member, $trip);
-
-        if ($member->role === 'owner') {
-            return response()->json(['message' => 'The owner role cannot be changed.'], 422);
-        }
+        abort_unless($member->trip_id === $trip->id, 404);
 
         $data = $request->validate([
             'role' => 'sometimes|in:moderator,member',
@@ -78,7 +74,7 @@ class TripMemberController extends Controller
 
     public function destroy(Request $request, Trip $trip, TripMember $member)
     {
-        $this->ensureMemberBelongsToTrip($member, $trip);
+        abort_unless($member->trip_id === $trip->id, 404);
 
         $user = $request->user();
         $isOwner = $user->id === $trip->owner_id;
@@ -86,9 +82,6 @@ class TripMemberController extends Controller
 
         abort_unless($isOwner || $isSelf, 403);
 
-        if ($member->role === 'owner') {
-            return response()->json(['message' => 'The owner must transfer ownership before leaving.'], 422);
-        }
 
         $member->delete();
 
@@ -106,10 +99,5 @@ class TripMemberController extends Controller
             ->get();
 
         return response()->json($trips);
-    }
-
-    private function ensureMemberBelongsToTrip(TripMember $member, Trip $trip): void
-    {
-        abort_unless($member->trip_id === $trip->id, 404);
     }
 }

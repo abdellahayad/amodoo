@@ -1,0 +1,181 @@
+<?php
+
+namespace App\Http\Controllers\InvitationSystem;
+
+use Illuminate\Database\Eloquent\Collection;
+use App\Http\Controllers\Controller;
+use App\Models\TripMember;
+use App\Models\User;
+use App\Models\Trip;
+use Exception;
+use Illuminate\Http\Request;
+
+class InvitationController extends Controller
+{
+    private Trip $trip;
+    private Collection $members;
+    private bool $isTripPrivate;
+    private array $json;
+
+    private function fillTripMembers(int $id): int
+    {
+        try {
+            $this->trip = Trip::findOrFail($id);
+            $this->members = $this->trip->members;
+            if ($this->trip->visibility === "public")
+                $this->isTripPrivate = false;
+            else
+                $this->isTripPrivate = true;
+            return 200;
+        } catch (Exception $e) {
+            $this->fillRespondArray(400, "bad trip id");
+            return 400;
+        }
+    }
+
+    public function __construct(array &$UserInvite)
+    {
+
+        $this->json = ["message" => "ok", "success" => true, "status" => 200, "tripStatus" => ["userStatus" => "undefined"]];
+        if ($this->userExist($UserInvite))
+            $this->fillTripMembers($UserInvite["tripId"]);
+    }
+
+    private function fillRespondArray(int $status, string $message): void
+    {
+        $this->json["message"] = $message;
+        $this->json["status"] = $status;
+        if ($status !== 200 || $status !== 201)
+            $this->json["success"] = false;
+    }
+
+    private function userExist(array &$UserInvite)
+    {
+        $user = NULL;
+        if (empty($UserInvite["userId"])) {
+            $user = User::firstWhere("email", $UserInvite["email"]);
+        } else
+            $user = User::firstWhere("id", $UserInvite["userId"]);
+
+        if ($user === NULL) {
+            $this->fillRespondArray(400, "bad request, user not found");
+            return false;
+        } else {
+            $UserInvite["userId"] = $user->id;
+
+        }
+
+        return true;
+    }
+    private function isUserExistInTrip(array &$UserInvite): bool
+    {
+        $userId = $UserInvite["userId"];
+        $temp = $this->members->firstWhere("user_id", $userId);
+        if ($temp !== NULL)
+            $this->json["tripStatus"]["userStatus"] = $temp->status;
+        return ($temp !== NULL);
+    }
+    private function isUserAdmin(int $userId): bool
+    {
+        $member = $this->members->firstWhere("user_id", $userId);
+        if (!$member) {
+            $this->fillRespondArray(400, "admin not exist");
+            return false;
+        }
+        if ($member->role === "owner" || $member->role === "editor")
+            return true;
+        $this->fillRespondArray(401, "can't add user or edit role you must be an admin");
+        return false;
+    }
+    private function pushNewMember(array $UserInvite, string $status)
+    {
+        $newMember = TripMember::create([
+            "trip_id" => $UserInvite["tripId"],
+            "user_id" => $UserInvite["userId"],
+            "role" => $UserInvite["role"], // add role changer
+            "status" => $status
+        ]);
+    }
+    private function userJoin(array $UserInvite, bool $adminReq = false): void
+    {
+        $status = "accepted";
+
+        if ($this->isTripPrivate === true && $adminReq == false)
+            $status = "pending";
+
+        $this->pushNewMember($UserInvite, $status);
+        $this->json["status"] = 201;
+        $this->json["tripStatus"]["userStatus"] = $status;
+    }
+    public function userJoinProcess(array &$UserInvite, bool $isAdmin = false): array
+    {
+        if ($this->json["success"] === true) {
+            if ($this->isUserExistInTrip($UserInvite) == true)
+                $this->fillRespondArray(409, "confilict user is already in trip");
+            else
+                $this->userJoin($UserInvite, $isAdmin);
+        }
+        return $this->json;
+    }
+    public function adminAdd(array &$UserInvite): array
+    {
+        if ($this->json["success"] === true && $this->isUserAdmin(auth()->id())) {
+            return $this->userJoinProcess($UserInvite, true);
+        } else
+            return $this->json;
+    }
+    private function adminAcceptProcess(array &$UserInvite): bool
+    {
+        $userToAccept = $this->members->firstWhere("user_id", $UserInvite["userId"]);
+        if (!$userToAccept) {
+            $this->fillRespondArray(404, "user Not exist in trip");
+            return false;
+        }
+        if ($userToAccept->status !== "pending") {
+            $this->fillRespondArray(409, "user Already accepted or rejected");
+            return false;
+        }
+        $userToAccept->status = "accepted";
+
+        $userToAccept->save();
+        $this->json["status"] = 200;
+        $this->json["tripStatus"]["userStatus"] = "accepted";
+        return true;
+    }
+    public function adminAccept(array &$UserInvite): array
+    {
+        if ($this->json["success"] === true && $this->isUserAdmin(auth()->id())) {
+            $this->adminAcceptProcess($UserInvite);
+        }
+        return $this->json;
+    }
+    // private function adminAccept(int $userId)
+    // {
+    //     if ($this->isUserExist($userId) === false) {
+    //         $this->fillRespondArray(400, "you wanna accept unexist user .");
+    //     } else {
+    //         $this->members->firstWhere($userId)->status = "accepted";
+    //         $this->json["tripStatus"]["userStatus"] = "accepted";
+    //     }
+    // }
+    // public function joinTrip(int $id, int $userId, bool $adminReq = false)
+    // {
+    //     //  else {
+    //     //     $this->json["tripStatus"]["message"] = "user already joined";
+    //     // }
+    //     return $this->json;
+    // }
+    // public function memberJoining($reqJson)
+    // {
+    //     if ($this->fillTripMembers($reqJson->tripId) > 201) {
+    //         return $this->json;
+    //     }
+    //     if ($this->isUserAdmin(auth()->id()))
+    //     {
+    //         adminAdd($reqJson->userId);
+    //     }
+
+
+    //     return $this->json;
+    // }
+}

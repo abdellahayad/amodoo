@@ -1,26 +1,24 @@
 import DiscoverTitle from "./DiscoverTitle.jsx";
 import DiscoverSelection from "./DiscoverSelection.jsx";
+import DiscoverTrips from "./DiscoverTrips.jsx";
+import AdvancedSearch from "./AdvancedSearch.jsx"
 import { useState } from "react";
 
 export default function DescoverPage() {
-  const [ConnectPeople, setConnectPeople] = useState(true);
-  const [ConnectTrips, setConnectTrips] = useState(false);
-
+  const [pageOption, setPageOption] = useState({ page: 1, total: 10, sortBy: "asc", dest: "all" });
+  const [fetchDataValue, setFechData] = useState(true);
   return (
-    <div className=" flex  flex-wrap flex-col content-center pl-[18px] pr-[18px] pt-[24px] pb-[110px]">
-      <div className="md:min-w-md md:w-full lg:min-w-[900px] flex flex-col">
-        <div className="flex gap-3 flex-col lg:flex-row lg:items-center lg:justify-around">
+    <div className=" flex   flex-wrap flex-col items-center pl-[25px] pr-[25px] pt-[24px] pb-[110px]">
+      <div className="md:min-w-md md:w-full lg:min-w-[900px] flex flex-col gap-5">
+        <div className="flex gap-3 flex-col lg:flex-row lg:items-center lg:justify-between">
           <DiscoverTitle
-            ConnectPeople={ConnectPeople}
-            ConnectTrips={ConnectTrips}
           />
           <DiscoverSelection
-            ConnectPeople={ConnectPeople}
-            ConnectTrips={ConnectTrips}
-            setConnectPeople={setConnectPeople}
-            setConnectTrips={setConnectTrips}
-          ></DiscoverSelection>
+          />
         </div>
+
+        <AdvancedSearch setFechData={setFechData} setPageOption={setPageOption} />
+        <DiscoverTrips fetchDataValue={fetchDataValue} setFechData={setFechData} setPageOption={setPageOption} pageOption={pageOption} />
       </div>
     </div>
   );
