@@ -140,7 +140,7 @@ function TripPageNew() {
                         />
                     ))
                 )}
-
+                
             </div>
             {showForm && <StartTrip cancelClick={cancelClick} onCreate={() => { load(); setShowForm(false); }} />}
         </div>

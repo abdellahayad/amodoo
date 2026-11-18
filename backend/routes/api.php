@@ -20,6 +20,7 @@ use App\Http\Controllers\TripCards;
 use App\Http\Controllers\InvitationSystem\TripInvitaion;
 
 Route::post('/register', [AuthController::class, 'register']);
+Route::get('/me', [AuthController::class, 'me']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify']);
 
@@ -52,7 +53,6 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     //----
 
     Route::post('/logout', [AuthController::class, 'logout']);
-    Route::get('/me', [AuthController::class, 'me']);
 
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::put('/profile', [ProfileController::class, 'update']);
