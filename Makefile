@@ -21,6 +21,9 @@ certs:
 		echo "TLS certificates already exist."; \
 	fi
 
+clean-certs:
+	@rm -rf $(CERT_DIR)
+
 build: certs
 	$(DC) build
 
@@ -60,7 +63,7 @@ artisan:
 clean:
 	$(DC) down
 
-fclean:
+fclean: clean-certs
 	$(DC) down -v --rmi local
 
 re: fclean run

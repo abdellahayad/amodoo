@@ -79,7 +79,7 @@ class User extends Authenticatable
     {
         return Attribute::make(
             get: fn() => $this->avatar
-                ? (str_starts_with($this->avatar, 'http')
+                ? (str_starts_with($this->avatar, 'https')
                     ? $this->avatar
                     : asset('storage/' . $this->avatar))
                 : asset('images/default-avatar.png'),
@@ -126,4 +126,5 @@ class User extends Authenticatable
             ? 'Your account is suspended until ' . $this->banned_until->toDayDateTimeString() . '.'
             : 'Your account has been permanently banned.';
     }
+    
 }

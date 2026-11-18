@@ -4,9 +4,17 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class TripMember extends Model
 {
+
+    protected $appends = ['cover_url'];
+    protected function coverUrl(): Attribute
+    {
+        return Attribute::get(fn () => asset('storage/' . $this->cover));
+    }
+
     protected $fillable = [
         'trip_id',
         'user_id',
