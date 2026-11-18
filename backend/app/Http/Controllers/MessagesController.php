@@ -72,7 +72,7 @@ class MessagesController extends Controller
 
         $current_user_id = auth()->id();
         $validated = $request->validate([
-            'body' => 'required|string',
+            'body' => 'required|string|max:250',
             'type_of_chat' => 'required|in:user,channel',
 
             'receiver_user_id' => [

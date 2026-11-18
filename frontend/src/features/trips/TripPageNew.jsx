@@ -113,7 +113,7 @@ function TripPageNew() {
                 </div>
             </div>
 
-            <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-6">
+            <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-6 pb-[3.5rem] md:pb-0">
 
                 {visible.length === 0 ? (
                     <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center">

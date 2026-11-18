@@ -35,7 +35,7 @@ function DisplayCard(props) {
                 <div className="absolute top-0 right-0 flex justify-center items-center hover:bg-cyan-950/5 w-13 h-full"
                     onClick={() => handleDelete(data.id)}
                 >
-                    <img src="../../../public/images/close.png" alt="close" 
+                    <img src="../../../public/images/close.png" alt="close"
                         className="w-3.5 h-3.5 cursor-pointer" // hover:w-3.5 hover:h-3.5
                     />
                 </div>
