@@ -15,6 +15,7 @@ function StartTrip(props){
     const [cover, setCover] = useState();
     const [hide, setHide] = useState(false);
     const [erroCover, setErrorCover] = useState("");
+    const [disabled, setDisabled] = useState(true);
 
 
     const calculateDays = (e, b) => {
@@ -70,8 +71,8 @@ function StartTrip(props){
     }
 
     return (
-        <div className="fixed inset-0 bg-foreground/50 flex justify-center items-center">
-            <form action="" className="bg-accent w-2/3 max-h-[90vh] rounded-xl shadow-xl p-4 overflow-y-auto"
+        <div className="fixed inset-0 bg-foreground/50 flex justify-center items-center pb-[3rem] md:pb-0">
+            <form action="" className="bg-accent  w-2/3 max-h-[90vh] rounded-xl shadow-xl p-4 overflow-y-auto"
                 onSubmit={send}
             >
                 <h1>Create Trip</h1>
@@ -124,10 +125,14 @@ function StartTrip(props){
                             setStartday(new Date()):
                             setStartday(new Date(e.target.value))
                         }
-                        onBlur={(e) => new Date(e.target.value).getTime() < new Date() ?
+                        onBlur={(e) => {
+                            setDisabled(false);
+                            return (
+                            new Date(e.target.value).getTime() < new Date() ?
                             e.target.value = new Date().toLocaleDateString("en-CA") :
-                            null
-                        }
+                            null)
+                        }}
+                        disabled = {!disabled}
                         className="mt-2 w-full md:w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
                     />
                     <input type="date" required min={new Date(startDay.getTime()).toLocaleDateString("en-CA")} 
@@ -142,6 +147,7 @@ function StartTrip(props){
                             e.target.value = startDay.toLocaleDateString("en-CA"):
                             null
                         }
+                        disabled = {disabled}
                         className="mt-2 w-full md:w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
                     />
                 </div>
@@ -157,7 +163,7 @@ function StartTrip(props){
                     <button
                         type='button'
                         onClick={props.cancelClick}
-                        className="w-1/5 shadow-md transition-colors hover:bg-gray-400/50 rounded-md bg-gray-400/80 text-card py-2 text-sm"
+                        className="w-2/5 md:w-1/5 shadow-md transition-colors hover:bg-gray-400/50 rounded-md bg-gray-400/80 text-card py-2 text-sm"
                     >Cancel</button>
                     <button type="submit" disabled={hide}
                         className="w-full shadow-md hover:bg-primary/80 rounded-md bg-primary text-card py-2 text-sm ml-3.5"

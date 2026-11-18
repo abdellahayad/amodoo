@@ -53,9 +53,9 @@ function HalfTwoView(props) {
                 ${v.avatar ? 
                   v.avatar.startsWith("https")?
                     v.avatar 
-                    : "http://localhost:8080/storage/" + v.avatar 
+                    : "https://localhost:8080/storage/" + v.avatar 
                   : v.sender_id == user?.id && user?.avatar ?
-                    "http://localhost:8080/storage/" + user?.avatar 
+                    "https://localhost:8080/storage/" + user?.avatar 
                     : "../../../public/images/default-avatar.png"}
               `}
               alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2`}
@@ -63,7 +63,7 @@ function HalfTwoView(props) {
             <div className={`${Number(v.sender_id) === Number(user?.id) ? "order-1": "order-2"}`}>
               <p className={`text-xs px-2 mt-3 mb-1 flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}><span>{v.sender_id == user?.id? "Me" : v.username}</span></p>
               <div
-                className={`max-w-xs md:max-w-md rounded-2xl
+                className={`max-w-xs md:max-w-md rounded-2xl wrap-anywhere
                               ${Number(v.sender_id) === Number(user?.id) ? "rounded-tr-none" : "rounded-tl-none"}
                               bg-card px-4 py-2`}
               >
@@ -81,7 +81,7 @@ function HalfTwoView(props) {
             if (!messageInput.trim()) return;
             try {
               const { data } = await axios.post(
-                `http://localhost:8080/api/message`,
+                `https://localhost:8080/api/message`,
                 {
                   body: messageInput,
                   type_of_chat: props.chatType,
@@ -105,6 +105,7 @@ function HalfTwoView(props) {
             className="min-w-0 flex-1 bg-transparent px-3 py-2
                         text-sm text-foreground placeholder:text-muted-foreground
                         outline-none"
+            maxLength="250"
             onChange={(e) => setMessageInput(e.target.value)}
             value={messageInput}
           />
