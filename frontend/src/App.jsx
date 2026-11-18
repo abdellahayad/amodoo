@@ -23,6 +23,7 @@ import AdminTripsPage from "./pages/admin/TripsPage";
 import { configureEcho } from "@laravel/echo-react";
 import TermsOfService from "./pages/TermsOfService.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
+import PublicProfilePage from "./pages/PublicProfilePage";
 
 configureEcho({
   broadcaster: "reverb",
@@ -71,6 +72,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/profile/:id" element={<PublicProfilePage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route
               path="/"

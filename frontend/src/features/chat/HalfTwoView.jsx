@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { useAuth } from "../auth/AuthContext";
 import { useEcho, useConnectionStatus } from "@laravel/echo-react";
+import { Link } from "react-router-dom";
 
 function ConnectionIndicator() {
   const status = useConnectionStatus();
@@ -49,17 +50,19 @@ function HalfTwoView(props) {
             key={v.id}
             className={`flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}
           >
-            <img src={`
-                ${v.avatar ? 
-                  v.avatar.startsWith("https")?
-                    v.avatar 
-                    : "https://localhost:8080/storage/" + v.avatar 
-                  : v.sender_id == user?.id && user?.avatar ?
-                    "https://localhost:8080/storage/" + user?.avatar 
-                    : "../../../public/images/default-avatar.png"}
-              `}
-              alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2`}
-            />
+            <Link to={`https://localhost:8080/profile/${v.sender_id}`} className="order-2">
+              <img src={`
+                  ${v.avatar ? 
+                    v.avatar.startsWith("https")?
+                      v.avatar 
+                      : "https://localhost:8080/storage/" + v.avatar 
+                    : v.sender_id == user?.id && user?.avatar ?
+                      "https://localhost:8080/storage/" + user?.avatar 
+                      : "../../../public/images/default-avatar.png"}
+                `}
+                alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2 hover:w-8 hover:h-8`}
+              />
+            </Link>
             <div className={`${Number(v.sender_id) === Number(user?.id) ? "order-1": "order-2"}`}>
               <p className={`text-xs px-2 mt-3 mb-1 flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}><span>{v.sender_id == user?.id? "Me" : v.username}</span></p>
               <div
