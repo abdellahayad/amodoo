@@ -25,26 +25,27 @@ class friendsController extends Controller
     {
         $current_user_id = auth()->id();
         $validated = $request->validate([
+            'user_id' => 'required|exists:users,id',
             'friend_id' => 'required|exists:users,id'
         ]);
 
-        if ($validated['friend_id'] == $current_user_id) {
+        if (!($validated['friend_id'] == $current_user_id || $validated['user_id'] == $current_user_id)) {
             return response()->json([
-                'message' => 'You cannot add yourself as a friend'
+                'message' => 'Error detected when you try adding a friend'
             ], 400);
         }
 
-        $isFriend = Friends::where('user_id', $current_user_id)
+        $isFriend = Friends::where('user_id', $validated['user_id'])
             ->where('friend_id', $validated['friend_id'])
             ->exists();
 
         if ($isFriend) {
             return response()->json([
-                'message' => 'This user is already your friend'
+                'message' => 'This user is already friend of you'
             ], 409);
         }
 
-        $validated['user_id'] = $current_user_id;
+        // $validated['user_id'] = $current_user_id;
 
         $friends = Friends::create($validated);
         return response()->json($friends, 201);
