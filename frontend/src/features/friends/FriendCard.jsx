@@ -47,9 +47,14 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
       setFriends(data);
     }
     else {
-      let { data } = await axios.delete(`api/friends/${friendData.friend_id}`);
+      await axios.delete(`api/friends/${friendData.friend_id}`);
 
-      setFriends((prev) => prev.filter((friend) => friend.friend_id !== friendData.friend_id));
+      setFriends((prev) => prev.filter((friend) => {
+        console.log(friend.friend_id);
+        console.log("test");
+        return friend.friend_id !== friendData.friend_id
+      })
+      );
     }
   }
 

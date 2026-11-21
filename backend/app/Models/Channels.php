@@ -9,8 +9,8 @@ class Channels extends Model
     protected $fillable = [
         'channel_name',
         'channel_admin_id',
+        'trip_id'
         // compent by yadib until we add trip
-        // 'trip_id'
     ];
 
     public function channelMembers()
