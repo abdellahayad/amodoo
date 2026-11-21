@@ -8,7 +8,7 @@ export default function AdvancedSearch({ setPageOption, setFechData }) {
         let dest = e.target.destination.value;
         let sort_by = e.target.sort_by.value;
         let trip_cards = e.target.trip_cards.value;
-        setPageOption((prev) => { return { page: prev.page, total: trip_cards, sortBy: sort_by, dest: dest } });
+        setPageOption((prev) => { return { page: 1, total: trip_cards, sortBy: sort_by, dest: dest } });
         setFechData(true);
     }
 

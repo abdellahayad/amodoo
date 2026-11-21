@@ -4,7 +4,7 @@ function handlePagination(add, setFechData, pageOption, setPageOption) {
     if (prev.page + add > 0) {
       setFechData(true);
       console.log(prev);
-      return { ...prev, page: prev.page + add };
+      return { ...prev, page: prev.page + add, op: "change"};
     }
     else
       return prev;
