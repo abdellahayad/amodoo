@@ -1,5 +1,6 @@
 import { Trash, MessageCircleMore, UserX, UserCheck } from "lucide-react";
 import axios from "axios"
+import { useAuth } from "../auth/AuthContext";
 
 
 
@@ -7,6 +8,7 @@ function buttonPendingFriends() {
 
 }
 export default function FriendCard({ friendData, pending = false, setFriends }) {
+  const { user } = useAuth();
 
   function ButtonFriends() {
     return (<div className="my-auto ml-auto flex">
@@ -32,7 +34,9 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
 
   async function acceptFriend() {
     // change freind to friend when naji change it
-    await axios.post("api/friends", { friend_id: friendData.friend_id })
+
+    await axios.post("api/friends", { user_id: user.id, friend_id: friendData.friend_id });
+    await axios.post("api/friends", { user_id: friendData.friend_id, friend_id: user.id });
     removeFriend(pending);
   }
 
@@ -43,7 +47,8 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
       setFriends(data);
     }
     else {
-      let { data } = await axios.delete(`api/friends/${friendData.friend_id}`)
+      let { data } = await axios.delete(`api/friends/${friendData.friend_id}`);
+
       setFriends((prev) => prev.filter((friend) => friend.friend_id !== friendData.friend_id));
     }
   }
