@@ -8,19 +8,20 @@ export default function DiscoverTrips({ pageOption, setPageOption, fetchDataValu
 
   async function fetchData(pageOption) {
 
-    let { page, total, sortBy, dest } = pageOption;
+    let { page, total, sortBy, dest, op } = pageOption;
     setFechData(false);
 
     try {
       let Fullfiled = await axios.get(
         `/api/trip/cards/${page}?total=${total}&sortBy=${sortBy}&dest=${dest}`,
       );
-      console.log(Fullfiled.data.page)
-      if (Fullfiled.data.page != page) {
-        console.log(Fullfiled.data.page)
-        setPageOption({ ...pageOption, page: Fullfiled.data.page })
+
+      if (Fullfiled.data.length === 0 && op !== undefined) {
+        setPageOption({ ...pageOption, page: (pageOption.page - 1) > 1 ? pageOption.page - 1 : 1, })
       }
-      setResponse(Fullfiled);
+      else
+        setResponse(Fullfiled);
+
     } catch (e) {
       console.log(e);
     }
@@ -34,16 +35,23 @@ export default function DiscoverTrips({ pageOption, setPageOption, fetchDataValu
 
   let place = "morocco";
 
-  if (Response === undefined) return;
+
+
+
+
+
+  if (Response === undefined) return <PaginationList
+    pageOption={pageOption}
+    setFechData={setFechData}
+    setPageOption={setPageOption}
+  />;
+
   let Trips = Response.data;
   let array = [];
-
   for (const key in Trips) {
     if (key === "page" || key === "length") continue;
     array.push(<TripCard key={Trips[key].id} Trip={Trips[key]}></TripCard>);
   }
-
-  if (Response === undefined) return <div></div>;
   return (
 
     <>
