@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
         ]);
         
-        User::factory(200)->create();
+        User::factory(100)->create()->each->assignRole('user');
 
         $this->call([
             TripSeeder::class,
