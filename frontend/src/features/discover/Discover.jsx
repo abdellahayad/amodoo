@@ -5,7 +5,7 @@ import AdvancedSearch from "./AdvancedSearch.jsx"
 import { useState } from "react";
 
 export default function DescoverPage() {
-  const [pageOption, setPageOption] = useState({ page: 1, total: 10, sortBy: "asc", dest: "all" });
+  const [pageOption, setPageOption] = useState({ page: 1, total: 10, sortBy: "asc", dest: "all"});
   const [fetchDataValue, setFechData] = useState(true);
   return (
     <div className=" flex   flex-wrap flex-col items-center pl-[25px] pr-[25px] pt-[24px] pb-[110px]">
