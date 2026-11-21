@@ -66,6 +66,7 @@ services:
       - backend
     networks:
       - app_network
+      
   frontend:
     build:
       context: ./frontend

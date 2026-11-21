@@ -12,13 +12,17 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        User::factory(200)->create();
+        $this->call([
+            RolesAndPermissionsSeeder::class,
+        ]);
+        
+        User::factory(100)->create()->each->assignRole('user');
 
         $this->call([
             TripSeeder::class,
             // TripMemberSeeder::class,
             // ItineraryItemsSeeder::class,
-            RolesAndPermissionsSeeder::class,
+            // RolesAndPermissionsSeeder::class,
             ChannelsSeeder::class,
             // NotificationsSeeder::class,
             AdminUserSeeder::class,

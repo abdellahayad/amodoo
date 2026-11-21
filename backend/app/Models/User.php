@@ -102,15 +102,16 @@ class User extends Authenticatable
         ];
     }
 
-    // compent by yadib until we add trip
     public function trips(): HasMany
     {
         return $this->hasMany(Trip::class, "owner_id");
     }
+    
     public function friends_requests() : HasMany
     {
         return $this->hasMany(FriendsRequest::class);
     }
+
     public function isBanned(): bool
     {
         if (! $this->banned_at) {
@@ -122,9 +123,7 @@ class User extends Authenticatable
 
     public function banMessage(): string
     {
-        return $this->banned_until
-            ? 'Your account is suspended until ' . $this->banned_until->toDayDateTimeString() . '.'
-            : 'Your account has been permanently banned.';
+        return 'Your account is suspended until ' . $this->banned_until->toDayDateTimeString() . '.';
     }
     
 }

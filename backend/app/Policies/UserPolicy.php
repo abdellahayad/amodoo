@@ -30,7 +30,7 @@ class UserPolicy
 
     public function changeRole(User $authUser, User $targetUser): bool
     {
-        return $authUser->hasRole('admin');
+        return $authUser->hasRole('admin') && $authUser->id !== $targetUser->id;
     }
 
     public function delete(User $authUser, User $targetUser): bool

@@ -37,7 +37,6 @@ up:
 	$(DC) up -d
 	$(DC) exec backend chown -R www-data:www-data storage
 	$(DC) exec backend chmod -R 775 storage bootstrap/cache
-	
 
 
 # setup: build up
