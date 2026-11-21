@@ -1,14 +1,12 @@
 import { NavLink } from "react-router-dom";
-import { Compass } from "lucide-react";
+import Logo from "../landingpage/Logo"
 import { items, profileItem } from "@/lib/navItems";
 import "./Sidebare.css";
 
 export default function Sidebare() {
   return (
     <aside className="sidebar">
-      <div className="sidebar__logo">
-        <Compass className="sidebar__icon" />
-      </div>
+      <Logo color='text-black' textSize="text-base"/>
 
       <nav className="sidebar__nav">
         {items.map(({ to, label, icon: Icon }) => (
