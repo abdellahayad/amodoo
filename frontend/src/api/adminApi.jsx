@@ -8,6 +8,9 @@ export const getAdminStats = () =>
 export const getAdminUsers = (params = {}) =>
   client.get('/admin/users', { ...requestConfig, params }).then((res) => res.data);
 
+export const deleteAdminUsers = (id) =>
+  client.delete(`/admin/users/${id}`).then((res) => res.data);
+
 export const updateAdminUser = (id, payload) =>
   client.put(`/admin/users/${id}`, payload, requestConfig).then((res) => res.data);
 
