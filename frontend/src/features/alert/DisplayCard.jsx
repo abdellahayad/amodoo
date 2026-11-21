@@ -17,7 +17,7 @@ function DisplayCard(props) {
     }
     return (
         // rounded-sm
-        <div className={`h-13 bg-card/20 shadow-sm border-l-2 flex items-center relative pl-4 hover:bg-cyan-950/5
+        <div className={`min-h-13 py-3 bg-card/20 shadow-sm border-l-2 flex items-center relative pl-4 hover:bg-cyan-950/5
             ${data.action == 'created' ? "border-l-emerald-400" :
             data.action == 'updated' ? "border-l-sky-400" :
             data.action == 'deleted' ? "border-l-rose-400" : "border-l-slate-400"}`}

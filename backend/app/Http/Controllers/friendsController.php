@@ -62,7 +62,7 @@ class friendsController extends Controller
             ], 409);
         }
         $friend = Friends::where('user_id', $current_user_id)
-            ->where('friend_id', $id);
+            ->where('friend_id', $id)->first();
 
         $friend->delete();
 
@@ -71,3 +71,5 @@ class friendsController extends Controller
         ], 200);
     }
 }
+
+// first : return one eloquent model | but get : return and array of eloquent model 
