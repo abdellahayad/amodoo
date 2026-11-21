@@ -19,16 +19,6 @@ class FriendsObserver
             'channel_id' => null,
             'trip_id' => null,
         ]);
-
-        $userName = User::findOrFail($friends->user_id)->name;
-        Notifications::create([
-            'sender_id' => $friends->user_id,
-            'receiver_id' => $friends->friend_id,
-            'action' => 'created',
-            'message' => 'You have new friend ' . $userName,
-            'channel_id' => null,
-            'trip_id' => null,
-        ]);
     }
 
     public function deleted(Friends $friends): void
@@ -37,16 +27,6 @@ class FriendsObserver
         Notifications::create([
             'sender_id' => $friends->friend_id,
             'receiver_id' => $friends->user_id,
-            'action' => 'deleted',
-            'message' => 'The user ' . $userName . ' deleted from your friend list',
-            'channel_id' => null,
-            'trip_id' => null
-        ]);
-
-        $userName = User::findOrFail($friends->user_id)->name;
-        Notifications::create([
-            'sender_id' => $friends->user_id,
-            'receiver_id' => $friends->friend_id,
             'action' => 'deleted',
             'message' => 'The user ' . $userName . ' deleted from your friend list',
             'channel_id' => null,
