@@ -65,7 +65,7 @@ export default function TripCard({ trip, onRefresh, canManage = true }) {
 
         {trip.cover_url ? (
           <img src={trip.cover_url} alt={trip.title} className="h-full w-full " />) // object-cover
-          : (< div className='h-full w-full bg-muted' />)
+          : (< div className='h-full w-full bg-muted' referrerPolicy="no-referrer"/>)
         }
 
         <div className="absolute right-3 top-3 flex items-center gap-2">

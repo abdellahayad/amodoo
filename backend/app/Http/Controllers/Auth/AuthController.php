@@ -95,6 +95,11 @@ class AuthController extends Controller
     {
         $user = $request->user();
 
+        if (! $user) {
+            return response()->json([
+                'user' => null,
+        ]);
+    }
         return response()->json([
             'user' => $this->formatUser($user),
         ]);

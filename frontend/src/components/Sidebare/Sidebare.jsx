@@ -5,13 +5,13 @@ import "./Sidebare.css";
 
 export default function Sidebare() {
   return (
-    <aside className="sidebar">
+    <div className="sidebar">
       <div className="sidebar__logo">
         <Compass className="sidebar__icon" />
       </div>
 
       <nav className="sidebar__nav">
-        {items.map(({ to, label, icon: Icon }) => (
+        {items.map(({ to, label, icon: Icon }) => ( // Why uppercase Icon? Because React uses uppercase names for components.
           <NavLink
             key={to}
             to={to}
@@ -19,7 +19,7 @@ export default function Sidebare() {
               isActive ? "sidebar__link sidebar__link--active" : "sidebar__link"
             }
           >
-            <Icon className="sidebar__icon" />
+            <Icon className="sidebar__icon" /> {/*her */}
             {label}
           </NavLink>
         ))}
@@ -32,6 +32,7 @@ export default function Sidebare() {
         <profileItem.icon className="sidebar__icon" />
         {profileItem.label}
       </NavLink>
-    </aside>
+    </div>
   );
 }
+// link explained this code : https://chatgpt.com/s/t_6af85666787c819186e6a333b09e84d2

@@ -23,6 +23,7 @@ import AdminTripsPage from "./pages/admin/TripsPage";
 import { configureEcho } from "@laravel/echo-react";
 import TermsOfService from "./pages/TermsOfService.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
+import PublicProfilePage from "./pages/PublicProfilePage";
 
 configureEcho({
   broadcaster: "reverb",
@@ -47,7 +48,7 @@ function App() {
     <div className="flex min-h-screen">
       {user && !isAdminArea && <Sidebare />}
       <div className="min-w-0 flex-1">
-        <ErrorBoundary>
+        {/* <ErrorBoundary> */}
           <Routes>
             <Route path="/trips" element={<TripPageNew />} />
             <Route path="/discover" element={<DiscoverPage />} />
@@ -71,6 +72,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/profile/:id" element={<PublicProfilePage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route
               path="/"
@@ -84,7 +86,7 @@ function App() {
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           </Routes>
-        </ErrorBoundary>
+        {/* </ErrorBoundary> */}
       </div>
       {user && !isAdminArea && <MobileNav />}
     </div>

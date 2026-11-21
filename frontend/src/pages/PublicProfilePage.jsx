@@ -45,7 +45,7 @@ export default function PublicProfilePage() {
     }
 
     return (
-        <div className="min-h-screen bg-background">
+        <div className="min-h-screen bg-background pb-[3.5rem] md:pb-0">
             <div className="relative h-52 w-full bg-gradient-to-br from-primary via-primary/80 to-primary/60">
                 <Link to={-1} className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-lg text-white bg-black/30 hover:bg-black/50 text-xs font-medium transition">
                     <ArrowLeft size={14} /> Back
