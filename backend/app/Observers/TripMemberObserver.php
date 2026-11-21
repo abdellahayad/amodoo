@@ -11,11 +11,13 @@ class TripMemberObserver
     public function created(TripMember $tripMember): void
     {
         $trip = Trip::findOrFail($tripMember->trip_id);
+        if ($trip->owner_id == $tripMember->user_id)
+            return ;
         Notifications::create([
             'sender_id' => $trip->owner_id,
             'receiver_id' => $tripMember->user_id,
             'action' => 'created',
-            'message' => 'You are added to the trip ' . $trip->title,
+            'message' => 'You are added to a trip and channel ' . $trip->title,
             'channel_id' => null,
             'trip_id' => $trip->id,
         ]);
@@ -37,11 +39,13 @@ class TripMemberObserver
     public function deleted(TripMember $tripMember): void
     {
         $trip = Trip::findOrFail($tripMember->trip_id);
+        if ($trip->owner_id == $tripMember->user_id)
+            return ;
         Notifications::create([
             'sender_id' => $trip->owner_id,
             'receiver_id' => $tripMember->user_id,
             'action' => 'deleted',
-            'message' => 'The owner deleted you from the Trip ' . $trip->title,
+            'message' => 'You are out from the Trip and channel ' . $trip->title,
             'channel_id' => null,
             'trip_id' => $trip->id,
         ]);
