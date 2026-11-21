@@ -59,7 +59,7 @@ class TripController extends Controller
             'start_date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:today'],
             'end_date' => ['sometimes', 'date_format:Y-m-d', 'after:start_date'],
         ]);
-
+        
         if ($request->hasFile('cover')) {
             $validated['cover'] = $request->file('cover')->store('photos', 'public');
         }

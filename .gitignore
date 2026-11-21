@@ -1,3 +1,2 @@
+certs/*
 test/*
-test
-certs/*.key

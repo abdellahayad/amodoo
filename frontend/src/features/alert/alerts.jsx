@@ -29,9 +29,9 @@ function Alerts(){
     }, [])
 
     return (
-        <div className="flex flex-col h-svh min-h-0">
+        <div className="flex flex-col max-h-svh min-h-0">
             <h1 className=" m-2 p-4 border-b-2 shrink-0">Alerts</h1>
-            <div className="flex-1 overflow-y-auto m-2 px-2 pt-2 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-4">
+            <div className="flex-1 overflow-y-auto m-2 px-2 pt-2 pb-[3.5rem] md:pb-2">
                 {
                     notifications.map((v) => {
                         return (

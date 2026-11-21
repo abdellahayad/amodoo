@@ -63,6 +63,7 @@ class SocialAuthController extends Controller
 
            return redirect('https://localhost:8080/login?2fa=pending');
         }
+        $user->assignRole('user');
 
         Auth::login($user);
         $request->session()->regenerate();

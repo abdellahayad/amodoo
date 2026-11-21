@@ -11,7 +11,7 @@ export default function FriendsPage() {
   // test = useContext(choiceContext);
 
   return (
-    <div className="m-3 md:mt-7 md:ml-7">
+    <div className="m-3 md:mt-7 md:ml-7 pb-[3.5rem] md:pb-0">
       <FriendSearch />
       <FriendHeader />
       <ChoiceContext value={{ choice, setChoice }}>

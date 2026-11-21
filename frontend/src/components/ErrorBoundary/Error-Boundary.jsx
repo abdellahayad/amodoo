@@ -17,12 +17,12 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.error) {
       return (
-        <div role="alert" className="error-boundary">
+        <div role="alert" className="p-6">
           <h2>Something went wrong</h2>
-          <pre className="error-boundary__message">
+          <pre className="my-2 text-xs whitespace-pre-wrap">
             {this.state.error.message}
           </pre>
-          <button className="error-boundary__button" onClick={this.reset}>
+          <button className="cursor-pointer rounded-xl border border-border bg-card px-3 py-1.5 text-card-foreground hover:bg-accent" onClick={this.reset}>
             Try again
           </button>
         </div>

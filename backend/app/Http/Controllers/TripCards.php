@@ -40,7 +40,7 @@ class TripInfo
         else
             $this->avatar = $trip->owner->avatar;
         $member = $trip->members->firstWhere("user_id", auth()->id());
-        $this->userStatus = ($member !== NULL) ? $member->status : "unjoined"; 
+        $this->userStatus = ($member !== NULL) ? $member->status : "unjoined";
         // $this->userName = $userModel->name;
 
         // $this->userName = $trip->; 
@@ -48,7 +48,8 @@ class TripInfo
         // $this->description = $data["description"];
         // $this->link = $data["link"];
     }
-};
+}
+;
 
 class TripCards extends Controller
 {
@@ -65,24 +66,31 @@ class TripCards extends Controller
      * Display the specified resource.
      */
 
-    private function getOnePageTrips($page)
+    private function getOnePageTrips($page, $total, $sortBy, $dest)
     {
-        $start = ($page - 1) * 10 + 1;
-        $end = ($page * 10) + 1;
-        return Trip::where("id", ">=", $start)
-            ->where("id", "<", $end)->get();
+        $trips = Trip::orderBy('created_at', $sortBy)->skip(($page - 1) * $total)
+            ->limit($total)
+            ->where("owner_id", "!=", auth()->id());
+
+        
+        if ($dest != "all")
+            $trips->where("destination", $dest);
+        return $trips->get();
     }
 
     public function show(Request $request, string $id)
     {
+        // add a filter here
         $trips = array();
         $page = (int) $id;
-        $tripModel = $this->getOnePageTrips($page);
+        $totalCards = $request->query("total");
+        $dest = $request->query("dest");
+        $sortBy = $request->query("sortBy");
+        $tripModel = $this->getOnePageTrips($page, $totalCards, $sortBy, $dest);
         $length = $tripModel->count();
-
         if ($length == 0) {
             $trips["length"] = $length;
-            $trips["page"] = $request->query("oldPage");
+            $trips["page"] = $page;
         } else {
             $trips["page"] = $page;
             $trips["length"] = $length;
