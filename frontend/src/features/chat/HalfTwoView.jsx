@@ -18,10 +18,9 @@ function HalfTwoView(props) {
   function webSocket() {
     const { user } = useAuth();
     const { leaveChannel, leave, stopListening, listen } = useEcho(
-      `channel.${props.target}`,
+      `group_chat.${props.target}`,
       "broadcastMessage",
       (e) => {
-        console.log("hello worl0")
         if (e.sender_id !== user.id) setData((prev) => [...prev, e]);
       },
     );
