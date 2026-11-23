@@ -96,6 +96,9 @@ export default function Crewcard({ tripId, user, members = [], trip, loadCrew, l
   const [role, setRole] = useState("member");
   const [submitting, setSubmitting] = useState(false);
 
+  const acceptedCount = members.filter((m) => m.status === "accepted").length;
+  const isFull = acceptedCount >= trip.crew;
+
   if (loading) {
     return <div className="rounded-2xl border border-[#e1ebe5] bg-white p-5 text-sm text-slate-500">Loading crew…</div>;
   }
@@ -165,7 +168,7 @@ export default function Crewcard({ tripId, user, members = [], trip, loadCrew, l
           <p className="mt-0.5 text-xs text-slate-500">The people sharing this trip</p>
         </div>
         <span className="rounded-full bg-[#eaf6ef] px-2.5 py-1 text-xs font-semibold text-[#27845f]">
-          {members.length}
+          {acceptedCount}/{trip.crew}
         </span>
       </div>
 

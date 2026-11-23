@@ -68,4 +68,13 @@ class Trip extends Model
     {
         return $this->hasOne(Channels::class, 'trip_id');
     }
+    public function acceptedMembersCount(): int
+    {
+        return $this->members()->where('status', 'accepted')->count();
+    }
+
+    public function isFull(): bool
+    {
+        return $this->acceptedMembersCount() >= $this->crew;
+    }
 }
