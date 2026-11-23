@@ -61,7 +61,7 @@ class broadcastMessage implements ShouldBroadcast
                 $this->receiver_user_id = $max;
             }
             return [
-                new PrivateChannel("chat.1")
+                new PrivateChannel("chat.$this->userId.$this->receiver_user_id")
             ];
         }
     }

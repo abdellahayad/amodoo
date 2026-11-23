@@ -21,11 +21,11 @@ function HalfTwoView(props) {
     let channel = `group_chat.${props.target}`;
     if (data[0].type_of_chat === "user") {
       let arr = [user.id, props.target].sort();
-      channel = `chat.${arr[0]}${arr[1]}`;
+      channel = `chat.${arr[0]}.${arr[1]}`;
     }
   
     const { leaveChannel, leave, stopListening, listen } = useEcho(
-      "chat.1",
+      channel,
       "broadcastMessage",
       (e) => {
         if (e.sender_id !== user.id) setData((prev) => [...prev, e]);

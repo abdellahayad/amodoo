@@ -17,7 +17,7 @@ Broadcast::channel('group_chat.{id}', function ($user, $id) {
     }
 });
 
-Broadcast::channel('chat.1', function ($user) {
+Broadcast::channel('chat.{id1}.{id2}', function ($user, $id1, $id2) {
     try {
         return true;
     } catch (Exception $e) {
