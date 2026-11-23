@@ -9,10 +9,10 @@ import { Navigate } from 'react-router-dom';
 
 
 function Chat(){
-    const [channels, setChannels] = useState(null);
-    const [Friends, setFriends] = useState(null);
+    const [channels, setChannels] = useState([]);
+    const [Friends, setFriends] = useState([]);
     const [Messages, setMessages] = useState(null);
-    const [search, setSearch] = useState(null);
+    const [search, setSearch] = useState('');
     const [chatType, setChatType] = useState('user');
     const [fetchChat, setFetchChat] = useState(false);
     const [target, setTarget] = useState();
@@ -23,6 +23,7 @@ function Chat(){
     const { user } = useAuth();
     if (!user)
         return <Navigate to="/login" replace />;
+
 
     useEffect(() => {
         async function load() {
@@ -70,11 +71,27 @@ function Chat(){
         setFetchChat(false);
     }, [fetchChat]);
 
+    
+    const q = search.toLowerCase();
+    const channelList = (channels || []).filter((v) => !q || v.channel_name.toLowerCase().includes(q));
+    const friendList = (Friends || []).filter((v) => !q || v.friend_name.toLowerCase().includes(q));
+
+    const isLoaded =
+        (chatType === "channel" && channels !== null) ||
+        (chatType === "user" && Friends !== null);
+    const currentList = chatType === "channel" ? channelList : friendList;
+
     return (
         <div className="h-svh max-w-svw  flex" >
             <div className={`flex-col overflow-y-auto bg-card shadow-md border-r w-full sm:w-1/3
                     ${responsive === 'list' ? 'block' : 'hidden sm:block'}`}
             >
+                <div className="px-5 pt-5 pb-3">
+                    <h1 className="text-xl">Messages</h1>
+                    <p className="mt-0.5 text-sm text-muted-foreground">
+                        {chatType === 'user' ? 'Talk with your friends' : 'Join the conversation in channels'}
+                    </p>
+                </div>
                 <div className="p-3">
                     <input
                         type="text"
@@ -101,18 +118,32 @@ function Chat(){
                         Channel Chat
                     </button>
                 </div>
+                {chatType === "channel" &&
+                    channelList.map((v) => (
+                        <HalfOneView data={v} key={v.id}
+                            onClick={() => { setFetchChat(true); setTarget(v.id); setResponsive("chat") }} />
+                    ))}
+
+                {chatType === "user" &&
+                    friendList.map((v) => (
+                        <HalfOneViewUser data={v} key={v.id}
+                            onClick={() => { setFetchChat(true); setTarget(v.friend_id); setResponsive("chat") }} />
+                    ))}
                 {
-                    chatType == "channel" && channels &&
-                    channels
-                    .filter((v) => !search || v.channel_name.toLowerCase().includes(search.toLowerCase()))
-                    .map((v) => <HalfOneView data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.id); setResponsive("chat")}}/>)
-                }
-                {
-                    chatType == "user" && Friends &&
-                    Friends
-                    .filter((v) => !search || v.friend_name.toLowerCase().includes(search.toLowerCase()))
-                    .map((v) => <HalfOneViewUser data={v} key={v.id} onClick={() => {setFetchChat(true); setTarget(v.friend_id); setResponsive("chat")}}/>)
-                }
+                    isLoaded && currentList.length === 0 &&
+                (
+                    <div className="flex flex-col items-center px-6 py-14 text-center">
+                        <div className="mb-3 grid size-12 place-items-center rounded-full bg-accent text-accent-foreground">
+                            <img src="../../../public/images/search.png" className="size-6" />
+                        </div>
+                        <p className="text-md font-medium text-foreground">
+                            {search ? 'No results found' : chatType === 'user' ? 'No friends yet' : 'No channels yet'}
+                        </p>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                            {search ? 'Try a different name.' : 'Your conversations will show up here.'}
+                        </p>
+                    </div>
+                )}
                 {/* <button  onClick={() => {setResponsive("chat")}}>click</button> */}
             </div>
 
@@ -123,10 +154,19 @@ function Chat(){
                 <img src="../../../public/images/menu1.png" className='absolute top-2 right-2 w-9 h-9 p-1 shadow-md  bg-primary/70 rounded-md sm:hidden' alt="menu" 
                     onClick={() => {responsive == 'chat'? setResponsive("list") : setResponsive('chat')}}
                 />
-                {
-                    Messages  && 
-                    <HalfTwoView data={Messages} chatType={chatType} target={target}/>
-                }
+                {Messages ? (
+                    <HalfTwoView data={Messages} chatType={chatType} target={target} />
+                ) : (
+                    <div className="hidden sm:flex flex-1 flex-col items-center justify-center px-8 text-center h-full">
+                        <div className="mb-5 grid size-20 place-items-center rounded-xl from-primary bg-primary text-primary-foreground shadow-xl shadow-primary/50">
+                            <img src="../../../public/images/chat.png" className="size-9" />
+                        </div>
+                        <h2 className="text-lg">Select a conversation</h2>
+                        <p className="mt-1 max-w-xs text-sm text-muted-foreground">
+                            Pick a friend or a channel from the left to start chatting.
+                        </p>
+                    </div>
+                )}
 
                     {/* <HalfTwoView data={Messages} chatType={chatType} target={target}/>  */}
             </div>
