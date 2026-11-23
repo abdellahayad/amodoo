@@ -110,7 +110,6 @@ class MessagesController extends Controller
 
         // $user = User::findOrFail($current_user_id)->get();
         $user = User::findOrFail($current_user_id);
-        // dd($user);
         $message = Messages::create($validated);
         event(new broadcastMessage($validated, $message->id, $user->avatar, $user->username, $user->id));
         return response()->json($message, 201);

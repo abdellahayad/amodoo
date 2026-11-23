@@ -38,8 +38,6 @@ class broadcastMessage implements ShouldBroadcast
         $this->type_of_chat === "user" ? $this->receiver_user_id = $messageObj["receiver_user_id"]
             : $this->receiver_channel_id = $messageObj["receiver_channel_id"];
         $this->sender_id = $messageObj["sender_id"];
-        // $this->updated_at = $messageObj["updated_at"];
-        // $this->created_at = $messageObj["created_at"];
         $this->id = $id;
         $this->avatar = $avatar;
         $this->username = $username;
@@ -58,12 +56,12 @@ class broadcastMessage implements ShouldBroadcast
             ];
         else {
             if ($this->userId > $this->receiver_user_id) {
-                $min = $this->userId;
-                $userId = $this->receiver_user_id;
-                $this->receiver_user_id = $min;
+                $max = $this->userId;
+                $this->userId = $this->receiver_user_id;
+                $this->receiver_user_id = $max;
             }
             return [
-                new PrivateChannel("chat.$this->userId$this->receiver_user_id")
+                new PrivateChannel("chat.1")
             ];
         }
     }
