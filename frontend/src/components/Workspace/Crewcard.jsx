@@ -41,7 +41,7 @@ function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onL
   return (
     <div className="flex items-center gap-2.5 rounded-xl px-2 py-2">
       {avatar ? (
-        <img src={avatar} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
+        <img src={avatar} referrerPolicy="no-referrer" alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
       ) : (
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8f4ec] text-xs font-bold text-[#398365]">
           {name.charAt(0).toUpperCase()}
