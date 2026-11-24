@@ -16,6 +16,7 @@ function StartTrip(props){
     const [hide, setHide] = useState(false);
     const [erroCover, setErrorCover] = useState("");
     const [disabled, setDisabled] = useState(true);
+    const [imgLoadError, setImgLoadError] = useState("");
 
 
     const calculateDays = (e, b) => {
@@ -51,11 +52,14 @@ function StartTrip(props){
             });
 
             console.log("Trip created:", data.data);
+            setImgLoadError("");
             props.onCreate();
+            props.cancelClick();
         } catch (err) {
             console.log(err.response?.data || err.message);
+            setHide(false);
+            setImgLoadError(err.response?.data.message);
         }
-        props.cancelClick();
     }
 
     const handleCoverChange = (e) => {
@@ -67,6 +71,7 @@ function StartTrip(props){
             return ;
         }
         setErrorCover("");
+        setImgLoadError("");
         setCover(file);
     }
 
@@ -158,6 +163,7 @@ function StartTrip(props){
                         className="w-full p-2 bg-accent/50 shadow-sm border rounded-sm h-9 px-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
                     />
                     <p className="text-red-400 pt-1">{erroCover}</p>
+                    <p className="text-red-400 pt-1">{imgLoadError}</p>
                 </div>
                 <div className="px-2 my-4 flex justify-center items-center">
                     <button
