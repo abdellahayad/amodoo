@@ -2,10 +2,10 @@
 
 use Illuminate\Support\Facades\Broadcast;
 use App\Models\Channels;
+use App\Models\Friends;
 use App\Models\ChannelMembers;
 
-Broadcast::channel('channel.{id}', function ($user, $id) {
-
+Broadcast::channel('group_chat.{id}', function ($user, $id) {
     try {
         return Channels::findOrFail($id)->
             channelMembers()->
@@ -16,3 +16,14 @@ Broadcast::channel('channel.{id}', function ($user, $id) {
         return false;
     }
 });
+
+Broadcast::channel('chat.{id1}.{id2}', function ($user, $id1, $id2) {
+    try {
+        return true;
+    } catch (Exception $e) {
+
+        return false;
+    }
+});
+
+

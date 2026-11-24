@@ -16,18 +16,24 @@ function HalfTwoView(props) {
   const { user } = useAuth();
 
   function webSocket() {
+
     const { user } = useAuth();
+    let channel = `group_chat.${props.target}`;
+    if (data[0].type_of_chat === "user") {
+      let arr = [user.id, props.target].sort();
+      channel = `chat.${arr[0]}.${arr[1]}`;
+    }
+  
     const { leaveChannel, leave, stopListening, listen } = useEcho(
-      `channel.${props.target}`,
+      channel,
       "broadcastMessage",
       (e) => {
-        console.log("hello worl0")
         if (e.sender_id !== user.id) setData((prev) => [...prev, e]);
       },
     );
   }
-
-  webSocket();
+  if (data && data[0])
+    webSocket();
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
@@ -52,19 +58,19 @@ function HalfTwoView(props) {
           >
             <Link to={`https://localhost:8080/profile/${v.sender_id}`} className="order-2">
               <img src={`
-                  ${v.avatar ? 
-                    v.avatar.startsWith("https")?
-                      v.avatar 
-                      : "https://localhost:8080/storage/" + v.avatar 
-                    : v.sender_id == user?.id && user?.avatar ?
-                      "https://localhost:8080/storage/" + user?.avatar 
-                      : "../../../public/images/default-avatar.png"}
+                  ${v.avatar ?
+                  v.avatar.startsWith("https") ?
+                    v.avatar
+                    : "https://localhost:8080/storage/" + v.avatar
+                  : v.sender_id == user?.id && user?.avatar ?
+                    "https://localhost:8080/storage/" + user?.avatar
+                    : "../../../public/images/default-avatar.png"}
                 `}
                 alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2 hover:w-8 hover:h-8`}
               />
             </Link>
-            <div className={`${Number(v.sender_id) === Number(user?.id) ? "order-1": "order-2"}`}>
-              <p className={`text-xs px-2 mt-3 mb-1 flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}><span>{v.sender_id == user?.id? "Me" : v.username}</span></p>
+            <div className={`${Number(v.sender_id) === Number(user?.id) ? "order-1" : "order-2"}`}>
+              <p className={`text-xs px-2 mt-3 mb-1 flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}><span>{v.sender_id == user?.id ? "Me" : v.username}</span></p>
               <div
                 className={`max-w-xs md:max-w-md rounded-2xl wrap-anywhere
                               ${Number(v.sender_id) === Number(user?.id) ? "rounded-tr-none" : "rounded-tl-none"}
