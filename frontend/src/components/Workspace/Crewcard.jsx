@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { addTripMember, updateTripMember, removeTripMember } from "@/api/Trips";
+import { addTripMember, updateTripMember, removeTripMember, acceptTripMember } from "@/api/Trips";
 import { UserPlus, X, LogOut, Check } from "lucide-react";
 
 function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onLeave, onAccept }) {
@@ -11,12 +11,12 @@ function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onL
   // console.log(isPending)
 
   let roleView;
-  if(isOwnerRow) {
-      roleView = (
-        <span className="inline-flex items-center gap-1 text-[10px] capitalize text-slate-500">
-          {member.role}
-        </span>
-      );
+  if (isOwnerRow) {
+    roleView = (
+      <span className="inline-flex items-center gap-1 text-[10px] capitalize text-slate-500">
+        {member.role}
+      </span>
+    );
   }
   else if (canManageMembers) {
     roleView = (
@@ -54,19 +54,19 @@ function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onL
         <p className="mt-0.5 text-[10px] capitalize text-slate-400">{member.status}</p>
       </div>
       {isPending ? (
-           (
-            <button
-              onClick={() => onAccept(member)}
-              className="inline-flex items-center gap-1 rounded-lg bg-[#20966d] px-2.5 py-1.5 text-[10px] font-semibold text-white transition hover:bg-[#187b58]"
-            >
-              <Check size={12} />
-              Accept
-            </button>
-          )
-        ) : (
-          roleView
+        (
+          <button
+            onClick={() => onAccept(member)}
+            className="inline-flex items-center gap-1 rounded-lg bg-[#20966d] px-2.5 py-1.5 text-[10px] font-semibold text-white transition hover:bg-[#187b58]"
+          >
+            <Check size={12} />
+            Accept
+          </button>
+        )
+      ) : (
+        roleView
       )}
-      
+
 
       {!isOwnerRow && isMe && (
         <button
@@ -118,10 +118,11 @@ export default function Crewcard({ tripId, user, members = [], trip, loadCrew, l
   };
 
   const handleAccept = (member) =>
-  run(async () => {
-    await updateTripMember(tripId, member.id, { status: "accepted" });
-    await loadCrew();
-  }, "Could not accept this invitation.");
+    run(async () => {
+      console.log("member => ", member)
+      await acceptTripMember(tripId, member.user_id, { status: "accepted" });
+      await loadCrew();
+    }, "Could not accept this invitation.");
 
   const handleInvite = async (event) => {
     event.preventDefault();
@@ -137,14 +138,14 @@ export default function Crewcard({ tripId, user, members = [], trip, loadCrew, l
 
   const handleChangeRole = (member, newRole) =>
     run(async () => {
-      await updateTripMember(tripId, member.id, { role: newRole });
+      await updateTripMember(tripId, member.user_id, { role: newRole });
       await loadCrew();
     }, "Could not update this role.");
 
   const handleRemove = (member) => {
     if (!window.confirm(`Remove ${member.owner_user?.name || "this member"} from the trip?`)) return;
     return run(async () => {
-      await removeTripMember(tripId, member.id);
+      await removeTripMember(tripId, member.user_id);
       await loadCrew();
     }, "Could not remove this member.");
   };
@@ -152,7 +153,7 @@ export default function Crewcard({ tripId, user, members = [], trip, loadCrew, l
   const handleLeave = (member) => {
     if (!window.confirm("Leave this trip? You will lose access to its workspace.")) return;
     return run(async () => {
-      await removeTripMember(tripId, member.id);
+      await removeTripMember(tripId, member.user_id);
       window.location.assign("/trips");
     }, "Could not leave this trip.");
   };

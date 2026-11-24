@@ -16,6 +16,7 @@ class InvitationController extends Controller
     private Collection $members;
     private bool $isTripPrivate;
     private array $json;
+    private bool $superUser;
 
     private function fillTripMembers(int $id): int
     {
@@ -35,7 +36,7 @@ class InvitationController extends Controller
 
     public function __construct(array &$UserInvite)
     {
-
+        $superUser = false;
         $this->json = ["message" => "ok", "success" => true, "status" => 200, "tripStatus" => ["userStatus" => "undefined"]];
         if ($this->userExist($UserInvite))
             $this->fillTripMembers($UserInvite["tripId"]);
@@ -82,7 +83,10 @@ class InvitationController extends Controller
             $this->fillRespondArray(400, "admin not exist");
             return false;
         }
-        if ($member->role === "owner" || $member->role === "editor")
+        if ($member->role === "owner") {
+            $superUser = true;
+            return true;
+        } else if ($member->role === "editor")
             return true;
         $this->fillRespondArray(401, "can't add user or edit role you must be an admin");
         return false;
@@ -149,33 +153,36 @@ class InvitationController extends Controller
         }
         return $this->json;
     }
-    // private function adminAccept(int $userId)
-    // {
-    //     if ($this->isUserExist($userId) === false) {
-    //         $this->fillRespondArray(400, "you wanna accept unexist user .");
-    //     } else {
-    //         $this->members->firstWhere($userId)->status = "accepted";
-    //         $this->json["tripStatus"]["userStatus"] = "accepted";
-    //     }
-    // }
-    // public function joinTrip(int $id, int $userId, bool $adminReq = false)
-    // {
-    //     //  else {
-    //     //     $this->json["tripStatus"]["message"] = "user already joined";
-    //     // }
-    //     return $this->json;
-    // }
-    // public function memberJoining($reqJson)
-    // {
-    //     if ($this->fillTripMembers($reqJson->tripId) > 201) {
-    //         return $this->json;
-    //     }
-    //     if ($this->isUserAdmin(auth()->id()))
-    //     {
-    //         adminAdd($reqJson->userId);
-    //     }
+    private function adminEditUserRole(array &$UserInvite): void
+    {
+        if ($this->isUserExistInTrip($UserInvite) === false) {
+            $this->fillRespondArray(404, "user not exist in trip");
+            return;
+        }
+        if (auth()->id() === $UserInvite["userId"]) {
+            $this->fillRespondArray(409, "admin or owner can't edit his role");
+            return;
+        }
 
+        $member = $this->members->firstWhere("user_id", $UserInvite["userId"]);
+        if ($member === "owner") {
+            $this->fillRespondArray(401, "you can't edit the Owner role");
+            return;
+        }
+        $member->role = $UserInvite["role"];
+        $this->json["tripStatus"]["userStatus"] = $member->role;
 
-    //     return $this->json;
-    // }
+        $member->save();
+        $this->fillRespondArray(200, "edit role with success");
+
+    }
+    public function editRoleUser(array &$UserInvite): array
+    {
+        if ($this->json["success"] === true && $this->isUserAdmin(auth()->id())) {
+            $this->adminEditUserRole($UserInvite);
+        }
+        return $this->json;
+
+    }
+
 }
