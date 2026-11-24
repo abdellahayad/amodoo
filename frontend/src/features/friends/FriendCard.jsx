@@ -80,7 +80,7 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
   const classValue = "px-4 py-[0.5rem] rounded-sm";
   return (
     <div className="flex mt-5 box-sizing">
-      <img src={friendData.friend_avatar ? friendData.friend_avatar : "https://placehold.co/400"}
+      <img src={friendData.friend_avatar ? friendData.friend_avatar : "/images/default-avatar.png"}
         className="w-[40px] h-[40px] md:w-[48px] md:h-[48px] select-none
         border border-primary self-start rounded-full object-cover"
       ></img>
