@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  Search,
   Users,
   Trash2,
   X,
@@ -17,6 +16,7 @@ import AdminNotice from '../../components/admin/AdminNotice';
 import StatusBadge from '../../components/admin/StatusBadge';
 
 import { formatDate } from '/src/lib/dates.jsx';
+import SearchBar from '../../components/utiles/Searchbar';
 
 export default function TripsPage() {
   const [trips, setTrips] = useState([]);
@@ -156,7 +156,6 @@ export default function TripsPage() {
       );
     }
   }
-
   return (
     <div>
       <div className="mb-7">
@@ -185,24 +184,12 @@ export default function TripsPage() {
       <AdminNotice type="success">{notice}</AdminNotice>
 
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <div className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:items-center">
-          <label className="relative block flex-1">
-            <Search
-              size={17}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-            />
+        {/* <div className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:items-center"> */}
 
-            <input
-              value={search}
-              onChange={(event) => {
-                setSearch(event.target.value);
-              }}
-              placeholder="Search title, destination or owner"
-              className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#19B69F] focus:ring-2 focus:ring-[#19B69F]/10"
-            />
-          </label>
-
-          <div className="flex flex-wrap gap-2">
+          <SearchBar search={search} setSearch={setSearch} admin={"trips"} 
+          filter={{ "visibility": visibility, "status": status }} 
+          onFilterChange={{ "setVisibility": setVisibility, "setStatus": setStatus }}/>
+          {/* <div className="flex flex-wrap gap-2">
             <select
               value={status}
               onChange={(event) => {
@@ -227,8 +214,8 @@ export default function TripsPage() {
               <option value="public">Public</option>
               <option value="private">Private</option>
             </select>
-          </div>
-        </div>
+          </div> */}
+        {/* </div> */}
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] text-left text-sm">
