@@ -80,7 +80,7 @@ class InvitationController extends Controller
     {
         $member = $this->members->firstWhere("user_id", $userId);
         if (!$member) {
-            $this->fillRespondArray(400, "admin not exist");
+            $this->fillRespondArray(400, "you are not in the trip");
             return false;
         }
         if ($member->role === "owner") {
@@ -96,7 +96,7 @@ class InvitationController extends Controller
         $newMember = TripMember::create([
             "trip_id" => $UserInvite["tripId"],
             "user_id" => $UserInvite["userId"],
-            "role" => $UserInvite["role"], // add role changer
+            "role" => $UserInvite["role"],
             "status" => $status
         ]);
     }
@@ -117,7 +117,14 @@ class InvitationController extends Controller
             if ($this->isUserExistInTrip($UserInvite) == true)
                 $this->fillRespondArray(409, "confilict user is already in trip");
             else
+            {
+                if ($isAdmin === false && $UserInvite["userId"] !== auth()->id())
+                {
+                    $this->fillRespondArray(401, "sign in with your account to join");
+                    return $this->json;
+                }   
                 $this->userJoin($UserInvite, $isAdmin);
+            }
         }
         return $this->json;
     }

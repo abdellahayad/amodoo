@@ -39,6 +39,7 @@ class TripInvitaion extends Controller
         $op = $UserInvite["opperation"];
         $respond = null;
         if ($op === "join") {
+            
             $respond = $InviteCnt->userJoinProcess($UserInvite);
         } else if ($op === "add") {
             $respond = $InviteCnt->adminAdd($UserInvite);
