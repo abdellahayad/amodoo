@@ -41,14 +41,14 @@ function HalfTwoView(props) {
             key={v.id}
             className={`flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}
           >
-            <Link to={`https://localhost:8080/profile/${v.sender_id}`} className="order-2">
+            <Link to={`/profile/${v.sender_id}`} className="order-2">
               <img src={`
                   ${v.avatar ?
                   v.avatar.startsWith("https") ?
                     v.avatar
-                    : "https://localhost:8080/storage/" + v.avatar
+                    : "/storage/" + v.avatar
                   : v.sender_id == user?.id && user?.avatar ?
-                    "https://localhost:8080/storage/" + user?.avatar
+                    "/storage/" + user?.avatar
                     : "../../../public/images/default-avatar.png"}
                 `}
                 alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2 hover:w-8 hover:h-8`}
@@ -75,7 +75,7 @@ function HalfTwoView(props) {
             if (!messageInput.trim()) return;
             try {
               const { data } = await axios.post(
-                `https://localhost:8080/api/message`,
+                `/api/message`,
                 {
                   body: messageInput,
                   type_of_chat: props.chatType,
