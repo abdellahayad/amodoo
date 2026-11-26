@@ -87,7 +87,7 @@ function StartTrip(props){
                     <label className="w-1/2 m-2 text-[1rem]">Trip Location</label>
                 </div>
                 <div className="flex">
-                    <input type="text" onChange={(e) => setTitle(e.target.value)} maxLength="30" required requiredcheck  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
+                    <input type="text" onChange={(e) => setTitle(e.target.value)} maxLength="30" required className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
                     {/* <input type="text" onChange={(e) => setDestination(e.target.value)} maxlength="30" required  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/> */}
                     <select onChange={(e) => setDestination(e.target.value)} required  
                         className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
@@ -100,14 +100,14 @@ function StartTrip(props){
                 </div>
                 <div className="p-2 mt-2">
                     <label className="block w-full my-2 text-[1rem]">Crew Number 
-                        <span className="text-primary text-[12px]"> (2 - 6)</span>
+                        <span className="text-primary text-[12px]"> (2 - 15)</span>
                     </label>
-                    <input type="number" required min={2} max={6}
-                        onChange={(e) => e.target.value > 6 || e.target.value < 2? 
+                    <input type="number" required min={2} max={15}
+                        onChange={(e) => e.target.value > 15 || e.target.value < 2? 
                             setCrew(2):
                             setCrew(e.target.value)
                         }
-                        onBlur={(e) => e.target.value > 6 || e.target.value < 2? 
+                        onBlur={(e) => e.target.value > 15 || e.target.value < 2? 
                             e.target.value = 2 :
                             null
                         }
@@ -131,6 +131,8 @@ function StartTrip(props){
                             setStartday(new Date(e.target.value))
                         }
                         onBlur={(e) => {
+                            if (!e.target.value)
+                                return ;
                             setDisabled(false);
                             return (
                             new Date(e.target.value).getTime() < new Date() ?

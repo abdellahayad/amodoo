@@ -19,6 +19,8 @@ function Chat() {
     const [target, setTarget] = useState();
     const [newMessae, setNewMessage] = useState(null);
     const [responsive, setResponsive] = useState("list");
+    const [metadata, setMetadata] = useState([]);
+    const [focused, setFocused] = useState(-1);
 
     const { user } = useAuth();
     if (!user)
@@ -146,28 +148,28 @@ function Chat() {
                 </div>
                 <div className='flex justify-center items-center max-w-full m-2 shadow-md bg-gray-300/30 rounded-md'>
                     <button
-                        className={`transition min-w-1/2 rounded-md  text-muted-foreground h-8 flex justify-center items-center hover:text-foreground ${chatType == 'user' ? "shadow-md  bg-primary text-card" : "bg-card/20"
+                        className={`transition duration-500 min-w-1/2 rounded-md  text--gray-300 h-8 flex justify-center items-center  ${chatType == 'user' ? "shadow-md  bg-primary text-card" : "bg-card/20"
                             }`}
-                        onClick={() => setChatType('user')}>
-                        User Chat
+                        onClick={() => {setChatType('user'); setFocused(-1);}}> 
+                        Friends
                     </button>
                     <button
-                        className={`transition  min-w-1/2 rounded-md text-muted-foreground h-8 flex justify-center items-center hover:text-foreground ${chatType == 'channel' ? "shadow-md  bg-primary text-card" : "bg-card/20"
+                        className={`transition duration-500  min-w-1/2 rounded-md text--gray-300 h-8 flex justify-center items-center  ${chatType == 'channel' ? "shadow-md  bg-primary text-card" : "bg-card/20"
                             }`}
-                        onClick={() => setChatType('channel')}>
-                        Channel Chat
+                        onClick={() => {setChatType('channel'); setFocused(-1)}}>
+                        Channels
                     </button>
                 </div>
                 {chatType === "channel" &&
                     channelList.map((v) => (
-                        <HalfOneView data={v} key={v.id}
-                            onClick={() => { setFetchChat(true); setTarget(v.id); setResponsive("chat") }} />
+                        <HalfOneView data={v} key={v.id} focused={focused}
+                            onClick={() => { setFetchChat(true); setTarget(v.id); setResponsive("chat"); setMetadata(v); setFocused(v.id) }} />
                     ))}
 
                 {chatType === "user" &&
                     friendList.map((v) => (
-                        <HalfOneViewUser data={v} key={v.id}
-                            onClick={() => { setFetchChat(true); setTarget(v.friend_id); setResponsive("chat") }} />
+                        <HalfOneViewUser data={v} key={v.id} focused={focused}
+                            onClick={() => { setFetchChat(true); setTarget(v.friend_id); setResponsive("chat"); setMetadata(v); setFocused(v.friend_id) }} />
                     ))}
                 {
                     isLoaded && currentList.length === 0 &&
@@ -195,7 +197,7 @@ function Chat() {
                     onClick={() => { responsive == 'chat' ? setResponsive("list") : setResponsive('chat') }}
                 />
                 {Messages ? (
-                    <HalfTwoView data={Messages} chatType={chatType} target={target} newMessage={newMessae} />
+                    <HalfTwoView data={Messages} chatType={chatType} target={target} newMessage={newMessae} metadata={metadata}/>
                 ) : (
                     <div className="hidden sm:flex flex-1 flex-col items-center justify-center px-8 text-center h-full">
                         <div className="mb-5 grid size-20 place-items-center rounded-xl from-primary bg-primary text-primary-foreground shadow-xl shadow-primary/50">
