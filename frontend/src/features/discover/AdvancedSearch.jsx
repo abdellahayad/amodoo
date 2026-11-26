@@ -1,5 +1,5 @@
 import axios from "axios";
-import cities from '../../../public/data/cities.json'
+import cities from '../../data/cities.json'
 import { SlidersHorizontal, MapPin, ArrowDownUp, Columns3, Send } from "lucide-react"
 export default function AdvancedSearch({ setPageOption, setFechData }) {
 

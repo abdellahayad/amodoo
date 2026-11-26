@@ -5,7 +5,7 @@ import { useAuth } from '../features/auth/AuthContext';
 import ChangePasswordForm from '../Forms/ChangePasswordForm';
 import TwoFactorSetup from '../Forms/TwoFactorSetup';
 import { Camera, LogOut, Pencil, Lock, ShieldCheck, X, Loader2 } from 'lucide-react';
-import countries from '../../public/data/country-by-name.json'
+import countries from '../data/country-by-name.json'
 import { AlertCircle } from 'lucide-react';
 
 function getCsrfToken() {

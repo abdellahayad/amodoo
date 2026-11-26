@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import cities from "/public/data/cities.json";
+import cities from "../../data/cities.json";
 
 export default function CTA() {
   return (
