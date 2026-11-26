@@ -24,7 +24,7 @@ class TripFactory extends Factory
         return [
             'title' => $title,
             'destination' => fake()->city() . ', ' . fake()->country(),
-            'crew' => fake()->numberBetween(2, 6),
+            'crew' => fake()->numberBetween(2, 15),
             'visibility' => fake()->randomElement(['public', 'private']),
             'stat' => fake()->randomElement(['all', 'planning', 'confirmed', 'past']),
             'cover' => fake()->imageUrl(640, 480, 'animals', true),

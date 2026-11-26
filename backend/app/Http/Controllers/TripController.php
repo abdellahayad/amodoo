@@ -27,7 +27,7 @@ class TripController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:50',
             'destination' => 'required|string|max:50',
-            'crew' => 'required|integer|min:2|max:6',
+            'crew' => 'required|integer|min:2|max:15',
             'visibility' => 'required|in:public,private',
             'stat' => 'nullable|in:all,planning,confirmed,past',
             'cover' => 'required|mimes:jpeg,png,jpg|max:2048',
