@@ -1,13 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { useAuth } from "../auth/AuthContext";
-import { useEcho, useConnectionStatus } from "@laravel/echo-react";
 import { Link } from "react-router-dom";
 
-function ConnectionIndicator() {
-  const status = useConnectionStatus();
-  console.log(`Connection: ${status}`);
-}
+
 
 function HalfTwoView(props) {
   const [data, setData] = useState(props.data || []);
@@ -15,25 +11,7 @@ function HalfTwoView(props) {
   const messagesEndRef = useRef(null);
   const { user } = useAuth();
 
-  function webSocket() {
 
-    const { user } = useAuth();
-    let channel = `group_chat.${props.target}`;
-    if (data[0].type_of_chat === "user") {
-      let arr = [user.id, props.target].sort();
-      channel = `chat.${arr[0]}.${arr[1]}`;
-    }
-  
-    const { leaveChannel, leave, stopListening, listen } = useEcho(
-      channel,
-      "broadcastMessage",
-      (e) => {
-        if (e.sender_id !== user.id) setData((prev) => [...prev, e]);
-      },
-    );
-  }
-  if (data && data[0])
-    webSocket();
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
@@ -44,9 +22,16 @@ function HalfTwoView(props) {
   useEffect(() => {
     setData(props.data || []);
   }, [props.data]);
+
+  useEffect(() => {
+    if (props.newMessage === null) return;
+    console.log(props)
+    if (props.newMessage.sender_id !== user.id)
+      setData((prev) => [...prev, props.newMessage])
+  }, [props.newMessage])
+
   return (
     <div className="flex flex-col h-full">
-      {ConnectionIndicator()}
       <div className="flex-none border-b border-border p-4 bg-card shadow-md">
         Message
       </div>

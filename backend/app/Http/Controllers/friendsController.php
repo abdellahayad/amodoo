@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Friends;
 use Illuminate\Http\Request;
-
+use App\Events\test;
 class friendsController extends Controller
 {
     public function index(){
