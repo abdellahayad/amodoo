@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from 'axios'
-import cities from '../../../public/data/cities.json'
+import cities from '../../data/cities.json'
 
 function StartTrip(props){
 
