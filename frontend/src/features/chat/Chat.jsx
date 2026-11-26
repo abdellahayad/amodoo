@@ -19,6 +19,7 @@ function Chat() {
     const [target, setTarget] = useState();
     const [newMessae, setNewMessage] = useState(null);
     const [responsive, setResponsive] = useState("list");
+    const [metadata, setMetadata] = useState([]);
 
     const { user } = useAuth();
     if (!user)
@@ -161,13 +162,13 @@ function Chat() {
                 {chatType === "channel" &&
                     channelList.map((v) => (
                         <HalfOneView data={v} key={v.id}
-                            onClick={() => { setFetchChat(true); setTarget(v.id); setResponsive("chat") }} />
+                            onClick={() => { setFetchChat(true); setTarget(v.id); setResponsive("chat"); setMetadata(v) }} />
                     ))}
 
                 {chatType === "user" &&
                     friendList.map((v) => (
                         <HalfOneViewUser data={v} key={v.id}
-                            onClick={() => { setFetchChat(true); setTarget(v.friend_id); setResponsive("chat") }} />
+                            onClick={() => { setFetchChat(true); setTarget(v.friend_id); setResponsive("chat"); setMetadata(v) }} />
                     ))}
                 {
                     isLoaded && currentList.length === 0 &&
@@ -195,7 +196,7 @@ function Chat() {
                     onClick={() => { responsive == 'chat' ? setResponsive("list") : setResponsive('chat') }}
                 />
                 {Messages ? (
-                    <HalfTwoView data={Messages} chatType={chatType} target={target} newMessage={newMessae} />
+                    <HalfTwoView data={Messages} chatType={chatType} target={target} newMessage={newMessae} metadata={metadata}/>
                 ) : (
                     <div className="hidden sm:flex flex-1 flex-col items-center justify-center px-8 text-center h-full">
                         <div className="mb-5 grid size-20 place-items-center rounded-xl from-primary bg-primary text-primary-foreground shadow-xl shadow-primary/50">
