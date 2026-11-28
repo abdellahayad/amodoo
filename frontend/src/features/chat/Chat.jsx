@@ -127,8 +127,8 @@ function Chat() {
 
     return (
         <div className="h-svh max-w-svw  flex" >
-            <div className={`flex-col overflow-y-auto bg-card shadow-md border-r w-full sm:w-1/3
-                    ${responsive === 'list' ? 'block' : 'hidden sm:block'}`}
+            <div className={`flex-col overflow-y-auto bg-card shadow-md border-r w-full md:w-1/3
+                    ${responsive === 'list' ? 'block' : 'hidden md:block'}`}
             >
                 <div className="px-5 pt-5 pb-3">
                     <h1 className="text-xl">Messages</h1>
@@ -191,15 +191,15 @@ function Chat() {
 
 
             <div className={`relative w-full h-full
-                ${responsive === 'chat' ? 'block' : 'hidden sm:block'}`}
+                ${responsive === 'chat' ? 'block' : 'hidden md:block'}`}
             >
-                <img src="../../../public/images/menu1.png" className='absolute top-2 right-2 w-9 h-9 p-1 shadow-md  bg-primary/70 rounded-md sm:hidden' alt="menu"
+                <img src="../../../public/images/menu1.png" className='absolute top-2 right-2 w-9 h-9 p-1 shadow-md  bg-primary/70 rounded-md md:hidden' alt="menu"
                     onClick={() => { responsive == 'chat' ? setResponsive("list") : setResponsive('chat') }}
                 />
                 {Messages ? (
                     <HalfTwoView data={Messages} chatType={chatType} target={target} newMessage={newMessae} metadata={metadata}/>
                 ) : (
-                    <div className="hidden sm:flex flex-1 flex-col items-center justify-center px-8 text-center h-full">
+                    <div className="hidden md:flex flex-1 flex-col items-center justify-center px-8 text-center h-full">
                         <div className="mb-5 grid size-20 place-items-center rounded-xl from-primary bg-primary text-primary-foreground shadow-xl shadow-primary/50">
                             <img src="../../../public/images/chat.png" className="size-9" />
                         </div>
