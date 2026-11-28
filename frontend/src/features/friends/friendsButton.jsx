@@ -32,7 +32,7 @@ export default function friendsButtons() {
 
   return (
     
-    <div className='flex gap-1 p-1 bg-muted/50 rounded-xl mb-6 w-fit mb-4 '>
+    <div className="flex  shadow-md bg-gray-300/30 rounded-md  mt-3 w-fit  md:mb-4 mb-2">
       <button
         className={Friends.butColor}
         onClick={() => changeState(true, false)}

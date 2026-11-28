@@ -15,7 +15,7 @@ export default function FriendsPage() {
     return <Navigate to="/login" replace />;
 
   return (
-    <div className="m-3 md:mt-7 md:ml-7 pb-[3.5rem] md:pb-0">
+    <div className="px-3 md:px-7 mt-3 pb-[3.5rem] md:pb-0">
       <div className="flex flex-col md:items-center md:flex-row">
         <FriendHeader />
         <FriendSearch />

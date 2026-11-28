@@ -29,9 +29,9 @@ export default function FriendSearch() {
         }
     }
 
-    return <form action="/api/friends" method="POST" onSubmit={friendRequestSubmit} className="mb-4">
+    return <form action="/api/friends" method="POST" onSubmit={friendRequestSubmit} className="mb-2 md:mb-4">
         <div className="flex items-center md:h-11 ">
-            <input required type="text" name="friend" placeholder="Find a friend by username..." className="h-full w-[60%] md:w-auto border md:text-md  px-5 py-2 rounded-l-xl text-sm"></input>
+            <input required type="text" name="friend" placeholder="Find a friend by username..." className="h-full w-full md:w-auto border md:text-md  px-5 py-2 rounded-l-xl text-sm"></input>
             <button type="submit" className="-ml-1 w-10 bg-primary rounded-r-xl border h-full p-2">
                 <Search className="mx-auto w-full size-4 md:size-5  text-white "></Search>
             </button>

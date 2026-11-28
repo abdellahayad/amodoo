@@ -16,8 +16,7 @@ export default function TripCard({ Trip }) {
     bgMode = "bg-blue-400  text-white";
 
   return (
-
-    <div className="shadow-xl rounded-lg  bg-white  w-full max-w-[29rem] ">
+    <div className="shadow-xl rounded-lg  bg-white md:max-w-120 max-w-fit md:w-full w-100 box-border mx-1">
       <img
         src={Trip.cover}
         onError={(e) => {
@@ -27,23 +26,22 @@ export default function TripCard({ Trip }) {
         referrerPolicy="no-referrer"
         className=" object-cover aspect-9/6 rounded-t-lg w-full"
       ></img>
-      <div className="p-[1rem] flex flex-col gap-3">
+      <div className="p-[1rem] flex flex-col gap-3 w-full">
 
-        <div className="title flex justify-between items-center">
-
-          <p className="md:h-[2rem] text-ellipssis truncate overflow-hidden text-elipsis text-lg">
-            {Trip.title}
+        <div className="title flex justify-between items-center w-full">
+          <p className="md:h-[2rem] shrink w-full truncate text-md md:text-lg">
+            {Trip.title}  
           </p>
-          <p className={`px-4 py-0.5 ${bgMode} rounded-xl capitalize`}>{Trip.visibility}</p>
+          <p className={`px-4 py-0.5 ${bgMode}  shrink w-fit rounded-xl capitalize`}>{Trip.visibility}</p>
 
         </div>
 
         <TripCardUser
-          userName={Trip.userName}
+          userName={Trip.userName} 
           profileImage={Trip.avatar}
         ></TripCardUser>
 
-        <p className="h-5 max-h-8 w-full overflow-auto flex gap-1 items-center truncate">
+        <p className="h-5 max-h-8  flex gap-1 items-center truncate w-full">
           <MapPin size="16" /> {Trip.destination}
         </p>
         <TripButtons tripId={Trip.id} userStatus={Trip.userStatus} />
