@@ -57,7 +57,6 @@ class Trip extends Model
         return Attribute::get(fn () => asset('storage/' . $this->cover));
     }
 
-
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_id');
