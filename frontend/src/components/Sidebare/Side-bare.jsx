@@ -1,6 +1,11 @@
 import { NavLink } from "react-router-dom";
-import { Compass } from "lucide-react";
-import { items, profileItem } from "@/lib/navItems";
+import { Bell, Compass, Users, Map as MapIcon, MessageCircle, User } from "lucide-react";
+
+const baseLink =
+  "flex flex-col items-center gap-1 rounded-[0.9375rem] px-2 py-2.5 text-[0.5938rem] text-muted-foreground transition-colors duration-150";
+
+const linkClass = ({ isActive }) =>
+  isActive ? `${baseLink} bg-primary/10 text-primary` : baseLink;
 
 export default function Sidebare() {
   return (
@@ -10,29 +15,39 @@ export default function Sidebare() {
       </div>
 
       <nav className="flex w-full flex-col gap-1">
-        {items.map(({ to, label, icon: Icon }) => ( // Why uppercase Icon? Because React uses uppercase names for components.
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              isActive ? "flex flex-col items-center gap-1 rounded-[0.9375rem] px-2 py-2.5 text-[0.5938rem] text-muted-foreground transition-colors duration-150 bg-primary/10 text-primary" 
-                : "flex flex-col items-center gap-1 rounded-[0.9375rem] px-2 py-2.5 text-[0.5938rem] text-muted-foreground transition-colors duration-150"
-            }
-          >
-            <Icon className="w-[1.25rem] h-[1.25rem]" /> {/*her */}
-            {label}
-          </NavLink>
-        ))}
+        <NavLink to="/discover" className={linkClass}>
+          <Compass className="w-[1.25rem] h-[1.25rem]" />
+          Discover
+        </NavLink>
+
+        <NavLink to="/friends" className={linkClass}>
+          <Users className="w-[1.25rem] h-[1.25rem]" />
+          friends
+        </NavLink>
+
+        <NavLink to="/trips" className={linkClass}>
+          <MapIcon className="w-[1.25rem] h-[1.25rem]" />
+          Trips
+        </NavLink>
+
+        <NavLink to="/alerts" className={linkClass}>
+          <Bell className="w-[1.25rem] h-[1.25rem]" />
+          Alerts
+        </NavLink>
+
+        <NavLink to="/chats" className={linkClass}>
+          <MessageCircle className="w-[1.25rem] h-[1.25rem]" />
+          Chats
+        </NavLink>
       </nav>
 
       <NavLink
-        to={profileItem.to}
-        className="flex flex-col items-center gap-1 rounded-[0.9375rem] px-2 py-2.5 text-[0.5938rem] text-muted-foreground transition-colors duration-150 mt-auto text-primary"
+        to="/profile"
+        className={`${baseLink} mt-auto text-primary`}
       >
-        <profileItem.icon className="w-[1.25rem] h-[1.25rem]" />
-        {profileItem.label}
+        <User className="w-[1.25rem] h-[1.25rem]" />
+        Profile
       </NavLink>
     </div>
   );
 }
-// link explained this code : https://chatgpt.com/s/t_6af85666787c819186e6a333b09e84d2
