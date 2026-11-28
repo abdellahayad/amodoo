@@ -38,8 +38,6 @@ services:
     container_name: reverb
     image: backend:1337
     command: [ "php", "artisan", "reverb:start", "--debug" ]
-    ports:
-      - 9090:9090
     volumes:
       - ./backend:/var/www/html
       - backend_vendor:/var/www/html/vendor
