@@ -17,10 +17,10 @@ export default function friendsButtons() {
     setChoice({ pending: pendingBoll, friends: freindsBoll });
   }
   const classValue =
-    "border px-3 py-1 md:px-6 md:py-2 rounded-xl text-xs select-none";
+    " flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition";
 
-  const mainClass = `${classValue}  text-white bg-primary`;
-  const secondClass = `${classValue}  text-primary bg-[#DDF7F1]`;
+  const mainClass = `${classValue}  text-white bg-primary  `;
+  const secondClass = `${classValue}  text-primary bg-gray-300/30] `;
 
   let Friends = { butColor: "", iconColor: "" };
   let Pending = { butColor: "", iconColor: "" };
@@ -30,8 +30,29 @@ export default function friendsButtons() {
 
   const checkPending = "";
 
+  // <div className='flex gap-1 p-1 bg-muted/50 rounded-xl mb-6 w-fit'>
+  //                   <button
+  //                       onClick={() => setTab('profile')}
+  //                       className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition
+  //                           ${tab == 'profile'
+  //                               ? 'bg-card text-foreground shadow-sm border border-border'
+  //                               : 'text-muted-foreground hover:text-foreground'}`}
+  //                   >
+  //                       Profile
+  //                   </button>
+  //                   <button
+  //                       onClick={() => setTab('security')}
+  //                       className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition
+  //                           ${tab == 'security'
+  //                               ? 'bg-card text-foreground shadow-sm border border-border'
+  //                               : 'text-muted-foreground hover:text-foreground'}`}
+  //                   >
+  //                       Security
+  //                   </button>
+  //               </div>
   return (
-    <div className="mt-3 flex gap-2">
+    
+    <div className='flex gap-1 p-1 bg-muted/50 rounded-xl mb-6 w-fit'>
       <button
         className={Friends.butColor}
         onClick={() => changeState(true, false)}
