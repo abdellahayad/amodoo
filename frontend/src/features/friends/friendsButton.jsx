@@ -30,29 +30,9 @@ export default function friendsButtons() {
 
   const checkPending = "";
 
-  // <div className='flex gap-1 p-1 bg-muted/50 rounded-xl mb-6 w-fit'>
-  //                   <button
-  //                       onClick={() => setTab('profile')}
-  //                       className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition
-  //                           ${tab == 'profile'
-  //                               ? 'bg-card text-foreground shadow-sm border border-border'
-  //                               : 'text-muted-foreground hover:text-foreground'}`}
-  //                   >
-  //                       Profile
-  //                   </button>
-  //                   <button
-  //                       onClick={() => setTab('security')}
-  //                       className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition
-  //                           ${tab == 'security'
-  //                               ? 'bg-card text-foreground shadow-sm border border-border'
-  //                               : 'text-muted-foreground hover:text-foreground'}`}
-  //                   >
-  //                       Security
-  //                   </button>
-  //               </div>
   return (
     
-    <div className='flex gap-1 p-1 bg-muted/50 rounded-xl mb-6 w-fit'>
+    <div className='flex gap-1 p-1 bg-muted/50 rounded-xl mb-6 w-fit mb-4 '>
       <button
         className={Friends.butColor}
         onClick={() => changeState(true, false)}

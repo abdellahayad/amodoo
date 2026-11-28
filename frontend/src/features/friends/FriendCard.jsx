@@ -1,6 +1,7 @@
-import { Trash, MessageCircleMore, UserX, UserCheck } from "lucide-react";
+import { Trash, User, UserX, UserCheck } from "lucide-react";
 import axios from "axios"
 import { useAuth } from "../auth/AuthContext";
+import { NavLink } from "react-router-dom";
 
 
 
@@ -9,19 +10,16 @@ function buttonPendingFriends() {
 }
 export default function FriendCard({ friendData, pending = false, setFriends }) {
   const { user } = useAuth();
+  let profileLink = `/profile/${friendData.friend_id}`
 
   function ButtonFriends() {
     return (<div className="my-auto ml-auto flex">
-      <button className={`${classValue}  bg-primary mr-2`}>
-        {/* i must add the nave change when he click at the chat */}
-        <MessageCircleMore
-          color="white"
-          className="inline-block md:mr-2"
-        />
-        <span className="hidden md:inline-block">Chat</span>
+      <NavLink to={profileLink} className={`${classValue}  bg-primary mr-2`}><User
+        color="white"
+        className="inline-block md:mr-2"
+      />
+        <span className="hidden md:inline-block text-white">Proflie</span></NavLink>
 
-
-      </button>
       <button className={`${classValue} bg-red-100`} onClick={() => removeFriend()}>
         <Trash
           color="var(--destructive)"
@@ -80,7 +78,12 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
   const classValue = "px-4 py-[0.5rem] rounded-sm";
   return (
     <div className="flex mt-5 box-sizing">
-      <img src={friendData.friend_avatar ? friendData.friend_avatar : "/images/default-avatar.png"}
+      <img src={friendData.avatar ?
+        friendData.avatar.startsWith("https") ?
+          friendData.avatar
+          : "/storage/" + friendData.avatar
+        : "../../../public/images/default-avatar.png"
+      }
         className="w-[40px] h-[40px] md:w-[48px] md:h-[48px] select-none
         border border-primary self-start rounded-full object-cover"
       ></img>
