@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { Mail, KeyRound, Lock, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { toast } from "react-toastify";
 
 export default function ForgotPasswordPage() {
 
@@ -12,12 +13,11 @@ export default function ForgotPasswordPage() {
     const [code, setCode] = useState('');
     const [password, setPassword] = useState('');
     const [passwordConfirmation, setPasswordConfirmation] = useState('');
-    const [error, setError] = useState('');
+    // const [error, toast.error] = useState('');
     const [loading, setLoading] = useState(false);
 
     async function handleSendCode(e) {
         e.preventDefault();
-        setError('');
         setLoading(true);
 
         try {
@@ -25,7 +25,7 @@ export default function ForgotPasswordPage() {
             setStep('code');
         }
         catch (err) {
-            setError(err.response?.data?.message || 'Something went wrong.');
+            toast.error(err.response?.data?.message || 'Something went wrong.');
         }
         finally {
             setLoading(false);
@@ -33,7 +33,6 @@ export default function ForgotPasswordPage() {
     }
     async function handleVerifyCode(e) {
         e.preventDefault();
-        setError('');
         setLoading(true);
 
         try {
@@ -41,7 +40,7 @@ export default function ForgotPasswordPage() {
             setStep('verify');
         }
         catch (err) {
-            setError(err.response?.data?.message || 'Invalid Code.');
+            toast.error(err.response?.data?.message || 'Invalid Code.');
         }
         finally {
             setLoading(false);
@@ -50,7 +49,6 @@ export default function ForgotPasswordPage() {
 
     async function handleResetPassword(e) {
         e.preventDefault();
-        setError('');
         setLoading(true);
 
         try {
@@ -65,7 +63,7 @@ export default function ForgotPasswordPage() {
             const message = err.response?.data?.message
                 || Object.values(err.response?.data?.errors || {})[0]?.[0]
                 || 'Something went wrong.'
-            setError(message)
+            toast.error(message)
         }
         finally {
             setLoading(false);
@@ -157,9 +155,6 @@ export default function ForgotPasswordPage() {
                                 className='w-full border text-center border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] transition-all font-mono tracking-[0.5em]'
 
                             />
-                            <div className="min-h-5 my-1">
-                                {error ? <p className="text-red-600 text-sm text-center">{error}</p> : null}
-                            </div>
 
                             <button type='submit' disabled={loading}
                                 className='w-full bg-[#19B69F]  hover:bg-[#149582] text-white font-semibold py-3 rounded-lg transition-colors disabled:opacity-50 mt-2'>
@@ -191,10 +186,6 @@ export default function ForgotPasswordPage() {
                                     required
                                     className='w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] transition-all'
                                 />
-                            </div>
-
-                            <div className='min-h-5 my-1'>
-                                {error && <p className='text-red-600 text-sm text-center' style={{ color: 'red' }}>{error}</p>}
                             </div>
 
                             <button type='submit' disabled={loading}

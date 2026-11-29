@@ -2,6 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
+import { toast } from "react-toastify";
 
 function getCsrfToken() {
     const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
@@ -13,16 +14,15 @@ export default function RegisterForm({ onRegisterSuccess }) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [passwordConfirmation, setPasswordConfirmation] = useState('');
-    const [error, setError] = useState('');
+    // const [error, toast.error] = useState('');
     const [showPassword, setShowPassword] = useState(false);
 
     async function handleSubmit(e) {
         e.preventDefault();
-        setError('');
 
         if (passwordConfirmation !== password)
         {
-            setError('The password field confirmation does not match.');
+            toast.error('The password field confirmation does not match.');
             return;
         }
 
@@ -56,9 +56,9 @@ export default function RegisterForm({ onRegisterSuccess }) {
                 const firstErrorKey = Object.keys(validationErrors)[0];
                 const firstErrorMessage = validationErrors[firstErrorKey][0];
 
-                setError(firstErrorMessage);
+                toast.error(firstErrorMessage);
             } else {
-                setError('Registration failed. Check your details.');
+                toast.error('Registration failed. Check your details.');
             }
         }
     }
@@ -162,12 +162,6 @@ export default function RegisterForm({ onRegisterSuccess }) {
                                     Privacy Policy</a>
                             </span>
                         </label>
-
-                        <div className='min-h-5 my-1'>
-                            {error ? (<p
-                                className='text-red-600 text-sm'>{error}
-                            </p>) : null}
-                        </div>
 
 
                         <button type="submit" className='bg-[#19B69F] hover:bg-[#149582] text-white font-semibold px-4 

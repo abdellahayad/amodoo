@@ -4,6 +4,7 @@ import axios from 'axios';
 import { Loader2, AlertCircle, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../features/auth/AuthContext';
 
+
 export default function PublicProfilePage() {
     const { id } = useParams();
     const { user } = useAuth();
