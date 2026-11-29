@@ -18,9 +18,16 @@ class TripInfo
     public string $link;
     public int $owner_id;
     public int $id;
+    public string $startDate;
+    public string $endDate;
     public string $userStatus;
+
+    public bool $isFull;
     public function __construct(Trip $trip)
     {
+        $this->startDate = $trip->start_date;
+        $this->endDate = $trip->end_date;
+        $this->isFull = $trip->isFull();
 
         $this->id = $trip->id;
         $this->title = $trip->title;

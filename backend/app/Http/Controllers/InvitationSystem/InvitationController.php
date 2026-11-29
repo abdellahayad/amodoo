@@ -17,11 +17,12 @@ class InvitationController extends Controller
     private bool $isTripPrivate;
     private array $json;
     private bool $superUser;
-
+    public bool $isFull;
     private function fillTripMembers(int $id): int
     {
         try {
             $this->trip = Trip::findOrFail($id);
+            $this->isFull = $this->trip->isFull();
             $this->members = $this->trip->members;
             if ($this->trip->visibility === "public")
                 $this->isTripPrivate = false;
@@ -36,18 +37,20 @@ class InvitationController extends Controller
 
     public function __construct(array &$UserInvite)
     {
+        $this->isFull = false;
         $superUser = false;
         $this->json = ["message" => "ok", "success" => true, "status" => 200, "tripStatus" => ["userStatus" => "undefined"]];
         if ($this->userExist($UserInvite))
             $this->fillTripMembers($UserInvite["tripId"]);
     }
 
-    private function fillRespondArray(int $status, string $message): void
+    public function fillRespondArray(int $status, string $message): array
     {
         $this->json["message"] = $message;
         $this->json["status"] = $status;
         if ($status !== 200 || $status !== 201)
             $this->json["success"] = false;
+        return $this->json;
     }
 
     private function userExist(array &$UserInvite)
