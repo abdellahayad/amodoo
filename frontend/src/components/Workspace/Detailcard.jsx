@@ -1,8 +1,19 @@
 import { CalendarDays, MapPin, Users } from "lucide-react";
 import { formatDate } from "/src/lib/dates";
+import { useState } from "react";
+import { Pencil } from "lucide-react";
+import EditTrip from "./EditTrip";
 
-export default function Detailcard({ trip, membersCount = 0 }) {
-  if (!trip) return null;
+export default function Detailcard({
+    trip,
+    membersCount = 0,
+    canEdit,
+    isOwner,
+    onUpdated
+}) {
+  const [showEdit, setShowEdit] = useState(false);
+  if (!trip)
+    return null;
 
   const hasDates = trip.start_date && trip.end_date;
   const dateRange = hasDates
@@ -24,6 +35,15 @@ export default function Detailcard({ trip, membersCount = 0 }) {
           </p>
           <h1 className="text-3xl font-normal text-white drop-shadow-sm sm:text-4xl">{trip.title}</h1>
         </div>
+        {canEdit && (
+            <button
+                onClick={() => setShowEdit(true)}
+                className="absolute right-5 top-5 bg-white rounded-xl px-4 py-2 flex items-center gap-2 shadow"
+            >
+                <Pencil size={16} />
+                Edit Trip
+            </button>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 sm:px-7">
@@ -35,14 +55,22 @@ export default function Detailcard({ trip, membersCount = 0 }) {
         <div className="flex items-center gap-2 text-xs text-slate-600">
           <Users size={15} className="text-[#299b72]" />
           <span>
-            {membersCount} {membersCount === 1 ? "traveller" : "travellers"}
+            {membersCount} travellers
           </span>
         </div>
 
         <span className="rounded-full bg-[#eaf6ef] px-2.5 py-1 text-[10px] font-semibold capitalize text-[#27845f]">
-          {trip.stat || "planning"}
+          {trip.visibility}
         </span>
       </div>
+      {showEdit && (
+          <EditTrip
+              trip={trip}
+              isOwner={isOwner}
+              cancelClick={() => setShowEdit(false)}
+              onUpdated={onUpdated}
+          />
+      )}
     </section>
   );
 }

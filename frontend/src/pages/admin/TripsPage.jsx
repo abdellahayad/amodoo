@@ -186,7 +186,7 @@ export default function TripsPage() {
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
         {/* <div className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:items-center"> */}
 
-          <SearchBar search={search} setSearch={setSearch} admin={"trips"} 
+          <SearchBar search={search} setSearch={setSearch} admin="trips" placeholder="Search title, destination or owner"
           filter={{ "visibility": visibility, "status": status }} 
           onFilterChange={{ "setVisibility": setVisibility, "setStatus": setStatus }}/>
           {/* <div className="flex flex-wrap gap-2">
