@@ -103,9 +103,8 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
     Route::delete('/friends/{id}', [friendsController::class, 'destroy']);
 
     // ****************** Notifications
-    Route::get('/notifications', [NotificationsController::class, 'index'])->middleware('auth');
-    Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
-    Route::delete('/notifications/{id}', [NotificationsController::class, 'destroy'])->middleware('auth');
+    Route::get('/notifications', [NotificationsController::class, 'index']);
+    Route::delete('/notifications/{id}', [NotificationsController::class, 'destroy']);
 
 
 
