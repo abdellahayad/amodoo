@@ -3,6 +3,8 @@ import axios from 'axios';
 import { useAuth } from '../features/auth/AuthContext';
 import { QRCodeSVG } from 'qrcode.react';
 import { ShieldCheck, ShieldAlert, Loader2 } from 'lucide-react';
+import { toast } from "react-toastify";
+
 
 function getCsrfToken() {
     const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
@@ -13,11 +15,11 @@ export default function TwoFactorSetup({ onSuccess }) {
     const { user, setUser } = useAuth();
     const [qrCodeUrl, setQrCodeUrl] = useState(null);
     const [code, setCode] = useState('');
-    const [error, setError] = useState('');
+    // const [error, toast.error] = useState('');
     const [success, setSuccess] = useState('');
 
     async function handleStartSetup() {
-        setError('');
+
         setSuccess('');
 
         try {
@@ -32,13 +34,13 @@ export default function TwoFactorSetup({ onSuccess }) {
 
             setQrCodeUrl(res.data.qr_code_url);
         } catch (err) {
-            setError('Could not start 2FA setup.');
+            toast.error('Could not start 2FA setup.');
         }
     }
 
     async function handleConfirm(e) {
         e.preventDefault();
-        setError('');
+
         setSuccess('');
 
         try {
@@ -56,12 +58,12 @@ export default function TwoFactorSetup({ onSuccess }) {
             setUser({ ...user, two_factor_confirmed_at: new Date().toISOString() });
             setTimeout(() => { if (onSuccess) onSuccess; }, 1000)
         } catch (err) {
-            setError(err.response?.data?.message || 'Invalid code.');
+            toast.error(err.response?.data?.message || 'Invalid code.');
         }
     }
 
     async function handleDisable() {
-        setError('');
+
         setSuccess('');
 
         try {
@@ -78,7 +80,7 @@ export default function TwoFactorSetup({ onSuccess }) {
             setSuccess('2FA has been disabled.');
             setTimeout(() => { if (onSuccess) onSuccess; }, 1000)
         } catch (err) {
-            setError('Could not disable 2FA.');
+            toast.error('Could not disable 2FA.');
         }
     }
 
@@ -86,7 +88,7 @@ export default function TwoFactorSetup({ onSuccess }) {
         setQrCodeUrl(null);
         setSuccess('');
         setCode('');
-        setError('');
+
     }
 
     const isTwoFactorEnabled = Boolean(user?.two_factor_confirmed_at);
@@ -99,12 +101,6 @@ export default function TwoFactorSetup({ onSuccess }) {
                     <h3 className='text-lg font-bold text-card-foreground '>Two-Factor Authentication Active</h3>
                     <p className='text-xs text-muted-foreground mt-1'>Your account is protected with an authenticator ap</p>
                 </div>
-
-                <div className='min-h-5 my-1'>
-                    {error ? (<p className='text-destructive text-sm'>{error} </p>) : null}
-                    {success ? (<p className='text-emerald-600 text-sm font-meduim'>{success} </p>) : null}
-                </div>
-
                 <button
                     onClick={handleDisable}
                     className='w-full px-4 py-2.5 bg-destructive/10 hover:bg-destructive text-destructive hover:text-white text-xs rounded-lg transition gap-2'
@@ -149,11 +145,6 @@ export default function TwoFactorSetup({ onSuccess }) {
 
                     />
 
-                    <div className='min-h-5 my-1 text-center'>
-                        {error ? (<p className='text-destructive text-sm' >{error}</p>) : null}
-                        {success ? (<p className='text-emerald-600 text-sm font-meduim' >{success}</p>) : null}
-                    </div>
-
                     <div className='flex gap-2 pt-1'>
                         <button
                             type="button"
@@ -186,10 +177,7 @@ export default function TwoFactorSetup({ onSuccess }) {
                 <p className='text-xs text-muted-foreground mt-0.5'>Add extra security to your account using google authenticator</p>
             </div>
 
-            <div className='min-h-5 my-1 '>
-                {error ? (<p className='text-destructive text-sm' >{error} </p>) : null}
-                {success && <p className='text-emerald-600 text-sm font-meduim'>{success}</p>}
-            </div>
+     
 
             <button
                 onClick={handleStartSetup}

@@ -1,20 +1,30 @@
 import axios from "axios";
 import cities from '../../data/cities.json'
+import SearchBar from "../../components/utiles/Searchbar";
+import { useState } from "react"
 import { SlidersHorizontal, MapPin, ArrowDownUp, Columns3, Search } from "lucide-react"
 export default function AdvancedSearch({ setPageOption, setFechData }) {
+    const [search, setSearch] = useState("");
 
     function submitForm(e) {
         e.preventDefault();
         let dest = e.target.destination.value;
         let sort_by = e.target.sort_by.value;
         let trip_cards = e.target.trip_cards.value;
-        setPageOption((prev) => { return { page: 1, total: trip_cards, sortBy: sort_by, dest: dest } });
+        setPageOption((prev) => { return { page: 1, total: trip_cards, sortBy: sort_by, dest: dest, search: search } });
         setFechData(true);
     }
 
     return (
         <div className=" bg-white   p-4 gap-2 flex flex-col flex-wrap w-full rounded-md">
             <form method="GET" onSubmit={submitForm}>
+                <div className="mb-4">
+                    <SearchBar
+                        search={search}
+                        onSearchChange={setSearch}
+                        placeholder="Search trips by title..."
+                    />
+                </div>
                 <div className="filters  flex flex-wrap flex-col md:flex-row gap-2 rounded-sm  w-100px">
                     <div className="filter lg:w-[calc(100%/3-16px/3)]  md:w-[calc(50%-4px)]">
                         <label className="mb-1 flex items-center gap-1  text-md">

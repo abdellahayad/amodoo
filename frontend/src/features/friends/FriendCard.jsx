@@ -1,6 +1,7 @@
-import { Trash, MessageCircleMore, UserX, UserCheck } from "lucide-react";
+import { Trash, User, UserX, UserCheck } from "lucide-react";
 import axios from "axios"
 import { useAuth } from "../auth/AuthContext";
+import { NavLink } from "react-router-dom";
 
 
 
@@ -8,21 +9,19 @@ function buttonPendingFriends() {
 
 }
 export default function FriendCard({ friendData, pending = false, setFriends }) {
+  const classValue = "px-4 py-[0.5rem] rounded-sm";
   const { user } = useAuth();
+  let profileLink = `/profile/${friendData.friend_id}`
 
   function ButtonFriends() {
     return (<div className="my-auto ml-auto flex">
-      <button className={`${classValue}  bg-primary mr-2`}>
-        {/* i must add the nave change when he click at the chat */}
-        <MessageCircleMore
-          color="white"
-          className="inline-block md:mr-2"
-        />
-        <span className="hidden md:inline-block">Chat</span>
+      <NavLink to={profileLink} className={`${classValue} bg-primary/95 mr-2 hover:bg-primary`}><User
+        color="white"
+        className="inline-block md:mr-2"
+      />
+        <span className="hidden md:inline-block text-white">Proflie</span></NavLink>
 
-
-      </button>
-      <button className={`${classValue} bg-red-100`} onClick={() => removeFriend()}>
+      <button className={`${classValue} bg-red-100 hover:bg-red-200`} onClick={() => removeFriend()}>
         <Trash
           color="var(--destructive)"
           className="inline-block  md:mr-2"
@@ -60,14 +59,14 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
 
   function ButtonPending() {
     return (<div className="my-auto ml-auto flex">
-      <button className={`${classValue}  bg-primary mr-2`} onClick={() => acceptFriend()}>
+      <button className={`${classValue}  bg-primary/95 mr-2 hover:bg-primary`} onClick={() => acceptFriend()}>
         <UserCheck
           color="white"
           className="inline-block md:mr-2"
         />
-        <span className="hidden md:inline-block">Accept</span>
+        <span className="hidden md:inline-block text-white">Accept</span>
       </button>
-      <button className={`${classValue} bg-red-100`} onClick={() => removeFriend(true)}>
+      <button className={`${classValue} bg-red-100 hover:bg-red-200`} onClick={() => removeFriend(true)}>
         <UserX
           color="var(--destructive)"
           className="inline-block  md:mr-2"
@@ -77,26 +76,31 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
     </div>)
   }
 
-  const classValue = "px-4 py-[0.5rem] rounded-sm";
+  
   return (
-    <div className="flex mt-5 box-sizing">
-      <img src={friendData.friend_avatar ? friendData.friend_avatar : "/images/default-avatar.png"}
+    <div className="flex box-sizing">
+      <img src={friendData.avatar ?
+        friendData.avatar.startsWith("https") ?
+          friendData.avatar
+          : "/storage/" + friendData.avatar
+        : "../../../public/images/default-avatar.png"
+      }
         className="w-[40px] h-[40px] md:w-[48px] md:h-[48px] select-none
         border border-primary self-start rounded-full object-cover"
       ></img>
       <div className="flex w-full flex-col">
-        <div className="flex">
+        <div className="flex ">
           <div className="self-start ml-5">
-            <p className="text-start font-bold text-md">{friendData.friend_name}</p>
-            <p className="text-start">
-              <span className="inline-block w-[4px] h-[4px] md:w-[7px] md:h-[7px] select-none rounded-full object-cover bg-green-400 mr-1"></span>
+            <p className="text-start font-bold text-sm md:text-md">{friendData.friend_name}</p>
+            <p className="text-start text-xs">
+              <span className="inline-block w-[4px] h-[4px] md:w-[7px] md:h-[7px]  select-none rounded-full object-cover bg-green-400 mr-1"></span>
               (online not implement)
             </p>
           </div>
           {pending === true ? ButtonPending() : ButtonFriends()}
 
         </div>
-        <hr className="w-full bg-black mt-3"></hr>
+        {/* <hr className="w-full bg-black mt-3"></hr> */}
       </div>
     </div>
   );

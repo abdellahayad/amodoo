@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, ArrowLeft } from 'lucide-react';
+import { toast } from "react-toastify";
 
 function getCsrfToken() {
   const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
@@ -11,7 +12,7 @@ function getCsrfToken() {
 export default function LoginForm({ onLoginSuccess }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  // const [error, toast.error] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [needsTwoFactor, setNeedsTwoFactor] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -25,8 +26,7 @@ export default function LoginForm({ onLoginSuccess }) {
 
 
   async function handleSubmit(e) {
-    e.preventDefault();
-    setError('');
+    e.preventDefault()
 
     try {
       await axios.get('/sanctum/csrf-cookie', {
@@ -47,7 +47,7 @@ export default function LoginForm({ onLoginSuccess }) {
       if (res.data.two_factor_required) {
         setSearchParams({'2fa': 'pending'});
         setNeedsTwoFactor(true);
-        setError('');
+
         return;
       }
 
@@ -59,16 +59,15 @@ export default function LoginForm({ onLoginSuccess }) {
         const firstErrorKey = Object.keys(validationErrors)[0];
         const firstErrorMessage = validationErrors[firstErrorKey][0];
 
-        setError(firstErrorMessage);
+        toast.error(firstErrorMessage);
       } else {
-        setError('Login failed. Check your details..');
+        toast.error('Login failed. Check your details..');
       }
     }
   }
 
   async function handleVerifyCode(e) {
-    e.preventDefault();
-    setError('');
+    e.preventDefault()
 
     try {
       const token = getCsrfToken();
@@ -82,9 +81,9 @@ export default function LoginForm({ onLoginSuccess }) {
       onLoginSuccess(res.data.user);
     } catch (err) {
       if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
+        toast.error(err.response.data.message);
       } else {
-        setError('Invalid 2FA code. Please try again.');
+        toast.error('Invalid 2FA code. Please try again.');
       }
     }
 
@@ -113,9 +112,7 @@ export default function LoginForm({ onLoginSuccess }) {
                 className="w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] text-center text-lg tracking-widest"
               />
 
-              <div className="min-h-5  text-center">
-                {error ? <p className="text-red-600 text-sm">{error}</p> : null}
-              </div>
+             
 
               <button
                 type="submit"
@@ -214,13 +211,7 @@ export default function LoginForm({ onLoginSuccess }) {
               </button>
             </div>
 
-            <div className='min-h-5 my-1'>
-              {error ? (<p
-                className='text-red-600 text-sm'
-              >{error}
-              </p>) : null}
-            </div>
-
+         
             <button
               type="submit"
               className='bg-[#19B69F] hover:bg-[#149582] text-white font-semibold px-4 

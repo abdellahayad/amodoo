@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
+import { toast } from "react-toastify";
 
 
 
@@ -13,13 +14,12 @@ export default function ChangePasswordForm({ onSuccess }) {
     const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    const [error, setError] = useState('');
+    // const [error, toast.error] = useState('');
     const [success, setSuccess] = useState(false);
 
 
     async function handleSubmit(e) {
         e.preventDefault();
-        setError('');
         setSuccess('');
 
         try {
@@ -55,7 +55,7 @@ export default function ChangePasswordForm({ onSuccess }) {
                 err.response?.data?.message ||
                 Object.values(err.response?.data?.errors || {})[0]?.[0] ||
                 'Update failed.';
-            setError(message);
+            toast.error(message);
         }
     }
 
@@ -104,9 +104,9 @@ export default function ChangePasswordForm({ onSuccess }) {
                             className='w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-primary '
                         />
 
-                        <div className="min-h-5 my-1">
+                        {/* <div className="min-h-5 my-1">
                             {error ? <p className="text-red-600 text-sm text-center">{error}</p> : null}
-                        </div>
+                        </div> */}
 
                         <button type='submit'
                             className='w-full bg-[#19B69F]  hover:bg-[#149582] text-white font-semibold py-3 rounded-lg  transition disabled:opacity-50 mt-2'>

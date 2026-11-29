@@ -29,7 +29,7 @@ class PasswordResetController extends Controller
         
         if (!$user->password) {
              return response()->json([
-                 'message' => 'This account uses Google login. You cannot reset the password here.'
+                 'message' => 'You can´t reset the password.'
              ], 422);
         }
 

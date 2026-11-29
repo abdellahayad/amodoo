@@ -2,6 +2,8 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Compass, LayoutDashboard, Map, Users, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../features/auth/AuthContext';
+import Logo from '../landingpage/Logo';
+
 
 export default function AdminSidebare() {
   const { user } = useAuth();
@@ -11,14 +13,15 @@ export default function AdminSidebare() {
     <div className="min-h-screen bg-[#f5f8f7] text-slate-800 md:flex">
       <aside className="flex w-full flex-col border-b bg-white md:sticky md:top-0 md:h-screen md:w-60 md:border-r">
         <div className="flex items-center gap-3 px-5 py-5">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-[#19B69F]/10 text-[#138c7c]">
+          {/* <span className="flex size-9 items-center justify-center rounded-xl bg-[#19B69F]/10 text-[#138c7c]">
             <Compass size={20} />
-          </span>
+          </span> */}
 
-          <div>
+          {/* <div>
             <p className="font-semibold">WanderMatch</p>
             <p className="text-xs text-slate-500">Administration</p>
-          </div>
+          </div> */}
+          <Logo color='text-black' textSize="text-lg"/>
         </div>
 
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:py-3">

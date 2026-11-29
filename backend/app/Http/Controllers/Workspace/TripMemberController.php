@@ -39,9 +39,15 @@ class TripMemberController extends Controller
             return response()->json(['message' => 'The trip owner is already a member.'], 409);
         }
 
+        $status = $data['status'] ?? 'accepted';
+
+        if ($status === 'accepted' && $trip->isFull()) {
+            return response()->json(['message' => 'This trip is full.'], 409);
+        }
+
         $member = $trip->members()->firstOrCreate(
             ['user_id' => $userId],
-            ['role' => $data['role'], 'status' => $data['status'] ?? 'accepted']
+            ['role' => $data['role'], 'status' => $status]
         );
 
         if (! $member->wasRecentlyCreated) {
@@ -63,6 +69,12 @@ class TripMemberController extends Controller
             'role' => 'sometimes|in:moderator,member',
             'status' => 'sometimes|in:pending,accepted,rejected',
         ]);
+
+        if (($data['status'] ?? null) === 'accepted'
+            && $member->status !== 'accepted'
+            && $trip->isFull()) {
+            return response()->json(['message' => 'This trip is full.'], 409);
+        }
 
         $member->update($data);
 

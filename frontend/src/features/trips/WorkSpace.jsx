@@ -52,6 +52,7 @@ export default function WorkSpace() {
       active = false;
     };
   }, [tripId]);
+  const acceptedCount = members.filter((m) => m.status === "accepted").length;
 
   const isOwner = Number(trip?.owner_id) === Number(user?.id);
   const myMembership = members.find(
@@ -112,7 +113,13 @@ export default function WorkSpace() {
         <WorkspaceHeader trip={trip} />
 
         <div className="mb-6 mt-3">
-          <Detailcard trip={trip} membersCount={members.length} />
+          <Detailcard
+            trip={trip}
+            membersCount={acceptedCount}
+            canEdit={canEdit}
+            isOwner={isOwner}
+            onUpdated={setTrip}
+          />
         </div>
 
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">

@@ -39,8 +39,9 @@ class TripInvitaion extends Controller
         $InviteCnt = new InvitationController($UserInvite);
         $op = $UserInvite["opperation"];
         $respond = null;
-        if ($op === "join") {
-
+        if ($InviteCnt->isFull) {
+            $respond = $InviteCnt->fillRespondArray(409, "trip is full");
+        } else if ($op === "join") {
             $respond = $InviteCnt->userJoinProcess($UserInvite);
         } else if ($op === "add") {
             $respond = $InviteCnt->adminAdd($UserInvite);
@@ -48,13 +49,18 @@ class TripInvitaion extends Controller
 
         // dd($UserInvite);
         if ($respond["status"] === 201 && $respond["tripStatus"]["userStatus"] === "accepted") {
-            $channelId = Trip::find($UserInvite["tripId"])->channel->id;
-            ChannelMembers::create([
-                "user_id" => $UserInvite["userId"],
-                "channel_id" => $channelId
-            ]);
-        }
+            $channel = Trip::find($UserInvite["tripId"])->channel;
+            if ($channel) {
+                ChannelMembers::create(
+                    [
+                        "user_id" => $UserInvite["userId"],
+                        "channel_id" => $channel->id
+                    ]
+                );
 
+            }
+
+        }
         return response()->json($respond, $respond["status"]);
     }
 
@@ -87,13 +93,19 @@ class TripInvitaion extends Controller
         $op = $UserInvite["opperation"];
         $respond = null;
         if ($op === "accept") {
-            $respond = $InviteCnt->adminAccept($UserInvite);
-            if ($respond["status"] === 200) {
-                $channelId = Trip::find($UserInvite["tripId"])->channel->id;
-                ChannelMembers::create([
-                    "user_id" => $UserInvite["userId"],
-                    "channel_id" => $channelId
-                ]);
+            dd($op);
+            if ($InviteCnt->isFull) {
+                $respond = $InviteCnt->fillRespondArray(409, "trip is full");
+            } else {
+
+                $respond = $InviteCnt->adminAccept($UserInvite);
+                if ($respond["status"] === 200) {
+                    $channelId = Trip::find($UserInvite["tripId"])->channel->id;
+                    ChannelMembers::create([
+                        "user_id" => $UserInvite["userId"],
+                        "channel_id" => $channelId
+                    ]);
+                }
             }
         } else {
             $respond = $InviteCnt->editRoleUser($UserInvite);
@@ -120,7 +132,7 @@ class TripInvitaion extends Controller
             return response()->json("you can't delete owner", 401);
 
         $channelId = Trip::find($tripId)->channel->id;
-        
+
         $channelMember = ChannelMembers::where("user_id", $userId)->where("channel_id", $channelId)->first()->delete();
         $member->delete();
         return response()->json("user deleted by success", 200);

@@ -24,9 +24,29 @@ export default function FriendsList() {
     for (const key in friendsReq) {
         {
             console.log(friendsReq[key])
-            array.push(<FriendCard key={friendsReq[key].id} pending={obj.choice.pending} setFriends={setFriendsReq} friendData={friendsReq[key]} />);
+            array.push(<div className="">
+                <FriendCard key={friendsReq[key].id} pending={obj.choice.pending} setFriends={setFriendsReq} friendData={friendsReq[key]} />
+                <hr className="mb-3 mt-1"></hr>
+            </div>);
         }
     }
 
-    return array;
+    if (array.length === 0)
+        return <div className="flex flex-col items-center justify-center  p-8 min-h-64 text-center bg-white border border-slate-200 rounded-xl">
+            <div className="p-4 rounded-full bg-sky-100 text-sky-600">
+                {obj.choice.pending ? "📩" : "👥"}
+            </div>
+            <h2 className="text-lg font-semibold text-slate-800">
+                {obj.choice.pending ? "No pending requests" : "No friends yet"}
+            </h2>
+            <p className="text-sm text-slate-500 max-w-xs">
+                {obj.choice.pending
+                    ? "You don't have any friend requests right now."
+                    : "Start connecting with people and build your community!"}
+            </p>
+        </div>
+
+    return <div className="flex flex-col bg-white p-3 rounded-xl">
+        {array}
+    </div>
 }

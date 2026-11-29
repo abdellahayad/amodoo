@@ -1,4 +1,5 @@
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
+
 function handlePagination(add, setFechData, pageOption, setPageOption) {
   setPageOption((prev) => {
     if (prev.page + add > 0) {
@@ -15,20 +16,14 @@ export default function PaginationList({ pageOption, setFechData, setPageOption 
   return (
     <div className="m-auto">
       <ul className="flex gap-[1rem]">
-        <button onClick={() => handlePagination(-1, setFechData, pageOption, setPageOption)}>
-          <ChevronsLeft
-            size="3rem"
-            className="border-2 border-pivot cursor-pointer rounded-sm bg-white p-2"
-          />
+        <button onClick={() => handlePagination(-1, setFechData, pageOption, setPageOption)}  className="rounded-sm bg-white px-3 py-1 font-bold">
+          Prev
         </button>
-        <li className="border-2 border-pivot pr-4 pl-4 h-[3rem] bg-white rounded-sm text-[2rem] flex justify-center items-center">
+        <li className=" pr-4 pl-4 h-[3rem] bg-white bg-white px-3 py-1 font-bold text-[1.5rem] rounded-sm flex justify-center items-center">
           {pageOption.page}
         </li>
-        <button onClick={() => handlePagination(1, setFechData, pageOption, setPageOption)}>
-          <ChevronsRight
-            size="3rem"
-            className="border-2 border-pivot cursor-pointer rounded-sm bg-white p-2"
-          />
+        <button onClick={() => handlePagination(1, setFechData, pageOption, setPageOption)} className="rounded-sm bg-white px-3 py-1 font-bold">
+          Next
         </button>
       </ul>
     </div>

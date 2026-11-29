@@ -18,9 +18,7 @@ function isUserBanned(user) {
 function getRole(user) {
   const role = user.roles?.[0];
 
-  if (typeof role === "string") return role;
-
-  return role?.name || user.role || "user";
+  return role?.name;
 }
 
 export default function ManageUserModal({user, selectedRole, onRoleChange,
@@ -101,7 +99,6 @@ export default function ManageUserModal({user, selectedRole, onRoleChange,
 
             <button type="button"
               onClick={onSaveRole}
-              disabled={saving || selectedRole === getRole(user)}
               className="mt-3 w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm text-white hover:bg-slate-700 disabled:opacity-50"
             >
               Save role
