@@ -8,7 +8,7 @@ import ErrorBoundary from './components/ErrorBoundary/Error-Boundary.jsx'
 
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  <>
     <ErrorBoundary>
       <BrowserRouter>
         <AuthProvider>
@@ -16,5 +16,5 @@ createRoot(document.getElementById('root')).render(
         </AuthProvider>
       </BrowserRouter>
     </ErrorBoundary>
-  </StrictMode>,
+  </>,
 )

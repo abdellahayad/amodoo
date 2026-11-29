@@ -5,7 +5,7 @@ import { useAuth } from '../features/auth/AuthContext';
 import ChangePasswordForm from '../Forms/ChangePasswordForm';
 import TwoFactorSetup from '../Forms/TwoFactorSetup';
 import { Camera, LogOut, Pencil, Lock, ShieldCheck, X, Loader2 } from 'lucide-react';
-import countries from '../../public/data/country-by-name.json'
+import countries from '../data/country-by-name.json'
 import { AlertCircle } from 'lucide-react';
 
 function getCsrfToken() {
@@ -126,8 +126,9 @@ export default function ProfilePage() {
                 <button
                     onClick={logout}
                     className='absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-lg text-white
-                               bg-destructive/90  hover:bg-destructive hover:text-white text-xs font-medium transition'
+                               bg-destructive/70  hover:bg-destructive hover:text-white text-xs font-medium transition'
                 >
+                    
                     <LogOut size={13} />
                     Sign out
                 </button>

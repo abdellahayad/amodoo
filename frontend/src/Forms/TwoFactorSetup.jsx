@@ -12,7 +12,6 @@ function getCsrfToken() {
 export default function TwoFactorSetup({ onSuccess }) {
     const { user, setUser } = useAuth();
     const [qrCodeUrl, setQrCodeUrl] = useState(null);
-    const [secret, setSecret] = useState('');
     const [code, setCode] = useState('');
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
@@ -32,7 +31,6 @@ export default function TwoFactorSetup({ onSuccess }) {
             );
 
             setQrCodeUrl(res.data.qr_code_url);
-            setSecret(res.data.secret || '');
         } catch (err) {
             setError('Could not start 2FA setup.');
         }
@@ -54,7 +52,6 @@ export default function TwoFactorSetup({ onSuccess }) {
 
             setSuccess('2FA has been enabled.');
             setQrCodeUrl(null);
-            setSecret('');
             setCode('');
             setUser({ ...user, two_factor_confirmed_at: new Date().toISOString() });
             setTimeout(() => { if (onSuccess) onSuccess; }, 1000)
@@ -88,7 +85,6 @@ export default function TwoFactorSetup({ onSuccess }) {
     function handleCancelSetup() {
         setQrCodeUrl(null);
         setSuccess('');
-        setSecret('');
         setCode('');
         setError('');
     }
@@ -98,10 +94,6 @@ export default function TwoFactorSetup({ onSuccess }) {
     if (isTwoFactorEnabled) {
         return (
             <div className='space-y-4 text-center py-2 '>
-
-                {/* <div className='text-primary w-12 h-12 flex items-center justify-center mx-auto bg-primary/10 rounded-full' >
-                    <ShieldCheck className='w-6 h-6' />
-                </div> */}
 
                 <div>
                     <h3 className='text-lg font-bold text-card-foreground '>Two-Factor Authentication Active</h3>
@@ -140,8 +132,6 @@ export default function TwoFactorSetup({ onSuccess }) {
                         />
                     </div>
                 </div>
-
-                {secret && <p>Or enter key manually: {secret}</p>}
 
                 <form onSubmit={handleConfirm} className='space-y-3'>
 

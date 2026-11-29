@@ -14,3 +14,4 @@ Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect'
 //     return "hello world";
 // });
 Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback']);
+

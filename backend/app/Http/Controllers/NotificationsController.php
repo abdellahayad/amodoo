@@ -11,7 +11,7 @@ class NotificationsController extends Controller
     public function index()
     {
         $current_user_id = auth()->id();
-        $notifications = Notifications::where('receiver_id', $current_user_id)->get();
+        $notifications = Notifications::where('receiver_id', $current_user_id)->latest()->get();
         return response()->json($notifications, 200);
     }
 
@@ -22,10 +22,9 @@ class NotificationsController extends Controller
             'receiver_id' => 'required|exists:users,id',
             'action' => 'required|in:created,updated,deleted',
             'message' => 'required|string',
-            // 'type' => 'required|in:user,channel',
             'channel_id' => 'nullable|exists:channels,id',
+            'trip_id' => 'nullable|exists:trips,id'
             // compent by yadib until we add trip
-            // 'trip_id' => 'nullable|exists:trips,id'
         ]);
 
         // if ($validated['channel_id']) {

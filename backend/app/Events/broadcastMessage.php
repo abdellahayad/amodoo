@@ -21,24 +21,27 @@ class broadcastMessage implements ShouldBroadcast
     public $body;
     public $type_of_chat;
     public $receiver_channel_id;
+    public $receiver_user_id;
     public $sender_id;
     public $avatar;
     public $username;
+    public int $userId;
     // public $updated_at;
     // public $created_at;
     public int $id;
 
-    public function __construct($messageObj, int $id, string $avatar, string $username)
+    public function __construct($messageObj, int $id, $avatar, string $username, int $userId)
     {
         $this->body = $messageObj["body"];
         $this->type_of_chat = $messageObj["type_of_chat"];
-        $this->receiver_channel_id = $messageObj["receiver_channel_id"];
+
+        $this->type_of_chat === "user" ? $this->receiver_user_id = $messageObj["receiver_user_id"]
+            : $this->receiver_channel_id = $messageObj["receiver_channel_id"];
         $this->sender_id = $messageObj["sender_id"];
-        // $this->updated_at = $messageObj["updated_at"];
-        // $this->created_at = $messageObj["created_at"];
         $this->id = $id;
         $this->avatar = $avatar;
         $this->username = $username;
+        $this->userId = $userId;
     }
     /**
      * Get the channels the event should broadcast on.
@@ -47,8 +50,19 @@ class broadcastMessage implements ShouldBroadcast
      */
     public function broadcastOn(): array
     {
-        return [
-            new PrivateChannel("channel.$this->receiver_channel_id"),
-        ];
+        if ($this->receiver_channel_id)
+            return [
+                new PrivateChannel("group_chat.$this->receiver_channel_id")
+            ];
+        else {
+            if ($this->userId > $this->receiver_user_id) {
+                $max = $this->userId;
+                $this->userId = $this->receiver_user_id;
+                $this->receiver_user_id = $max;
+            }
+            return [
+                new PrivateChannel("chat.$this->userId.$this->receiver_user_id")
+            ];
+        }
     }
 }

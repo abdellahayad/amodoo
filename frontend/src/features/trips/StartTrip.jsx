@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from 'axios'
-import cities from '../../../public/data/cities.json'
+import cities from '../../data/cities.json'
 
 function StartTrip(props){
 
@@ -16,6 +16,7 @@ function StartTrip(props){
     const [hide, setHide] = useState(false);
     const [erroCover, setErrorCover] = useState("");
     const [disabled, setDisabled] = useState(true);
+    const [imgLoadError, setImgLoadError] = useState("");
 
 
     const calculateDays = (e, b) => {
@@ -51,11 +52,14 @@ function StartTrip(props){
             });
 
             console.log("Trip created:", data.data);
+            setImgLoadError("");
             props.onCreate();
+            props.cancelClick();
         } catch (err) {
             console.log(err.response?.data || err.message);
+            setHide(false);
+            setImgLoadError(err.response?.data.message);
         }
-        props.cancelClick();
     }
 
     const handleCoverChange = (e) => {
@@ -67,6 +71,7 @@ function StartTrip(props){
             return ;
         }
         setErrorCover("");
+        setImgLoadError("");
         setCover(file);
     }
 
@@ -82,7 +87,7 @@ function StartTrip(props){
                     <label className="w-1/2 m-2 text-[1rem]">Trip Location</label>
                 </div>
                 <div className="flex">
-                    <input type="text" onChange={(e) => setTitle(e.target.value)} maxLength="30" required requiredcheck  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
+                    <input type="text" onChange={(e) => setTitle(e.target.value)} maxLength="30" required className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
                     {/* <input type="text" onChange={(e) => setDestination(e.target.value)} maxlength="30" required  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/> */}
                     <select onChange={(e) => setDestination(e.target.value)} required  
                         className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
@@ -95,14 +100,14 @@ function StartTrip(props){
                 </div>
                 <div className="p-2 mt-2">
                     <label className="block w-full my-2 text-[1rem]">Crew Number 
-                        <span className="text-primary text-[12px]"> (2 - 6)</span>
+                        <span className="text-primary text-[12px]"> (2 - 15)</span>
                     </label>
-                    <input type="number" required min={2} max={6}
-                        onChange={(e) => e.target.value > 6 || e.target.value < 2? 
+                    <input type="number" required min={2} max={15}
+                        onChange={(e) => e.target.value > 15 || e.target.value < 2? 
                             setCrew(2):
                             setCrew(e.target.value)
                         }
-                        onBlur={(e) => e.target.value > 6 || e.target.value < 2? 
+                        onBlur={(e) => e.target.value > 15 || e.target.value < 2? 
                             e.target.value = 2 :
                             null
                         }
@@ -126,6 +131,8 @@ function StartTrip(props){
                             setStartday(new Date(e.target.value))
                         }
                         onBlur={(e) => {
+                            if (!e.target.value)
+                                return ;
                             setDisabled(false);
                             return (
                             new Date(e.target.value).getTime() < new Date() ?
@@ -158,6 +165,7 @@ function StartTrip(props){
                         className="w-full p-2 bg-accent/50 shadow-sm border rounded-sm h-9 px-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
                     />
                     <p className="text-red-400 pt-1">{erroCover}</p>
+                    <p className="text-red-400 pt-1">{imgLoadError}</p>
                 </div>
                 <div className="px-2 my-4 flex justify-center items-center">
                     <button

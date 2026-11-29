@@ -57,7 +57,6 @@ class Trip extends Model
         return Attribute::get(fn () => asset('storage/' . $this->cover));
     }
 
-
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_id');
@@ -76,5 +75,14 @@ class Trip extends Model
     public function channel(): HasOne
     {
         return $this->hasOne(Channels::class, 'trip_id');
+    }
+    public function acceptedMembersCount(): int
+    {
+        return $this->members()->where('status', 'accepted')->count();
+    }
+
+    public function isFull(): bool
+    {
+        return $this->acceptedMembersCount() >= $this->crew;
     }
 }

@@ -1,5 +1,4 @@
 import { Component } from "react";
-import "./ErrorBoundary.css";
 
 export default class ErrorBoundary extends Component {
   state = { error: null };

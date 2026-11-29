@@ -20,20 +20,10 @@ import UsersPage from "./pages/admin/UsersPage";
 import DashboardPage from "./pages/admin/DashboardPage";
 import AdminSidebare from "./components/admin/AdminSidebare";
 import AdminTripsPage from "./pages/admin/TripsPage";
-import { configureEcho } from "@laravel/echo-react";
 import TermsOfService from "./pages/TermsOfService.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import PublicProfilePage from "./pages/PublicProfilePage";
 
-configureEcho({
-  broadcaster: "reverb",
-  key: import.meta.env.VITE_REVERB_APP_KEY,
-  wsHost: import.meta.env.VITE_REVERB_HOST,
-  wsPort: 9090,
-  wssPort: import.meta.env.VITE_REVERB_PORT,
-  forceTLS: false,
-  enabledTransports: ["ws"],
-});
 
 function App() {
   

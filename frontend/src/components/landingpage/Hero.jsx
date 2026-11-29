@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { CalendarDays, MapPin, Search } from "lucide-react";
-import cities from "/public/data/cities.json";
+import cities from "../../data/cities.json";
 
 export default function Hero() {
   const navigate = useNavigate();

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
+import {Trash2} from 'lucide-react';
 
 import { useAuth } from "@/features/auth/AuthContext";
-import {getAdminUsers, updateAdminUser, banAdminUser} from "@/api/adminApi";
+import {getAdminUsers, updateAdminUser, banAdminUser, deleteAdminUsers} from "@/api/adminApi";
 
 import AdminNotice from "@/components/admin/AdminNotice";
 import StatusBadge from "@/components/admin/StatusBadge";
-import SearchBar from "@/components/admin/SearchBar";
+import SearchBar from '../../components/utiles/Searchbar';
 import ManageUserModal from "@/components/admin/ManageUserModal";
 
 
@@ -141,6 +142,17 @@ const canManageUsers = (isAdmin || isModerator);
       setSaving(false);
     }
   }
+  async function handleDelete(user) {
+    try{
+      await deleteAdminUsers(user.id);
+      setNotice("User deleted successfully.");
+      await loadUsers();
+    }
+    catch(err) {
+      setError(err.response?.data?.message);
+      setNotice(null);
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -174,8 +186,10 @@ const canManageUsers = (isAdmin || isModerator);
           <SearchBar
             search={search}
             onSearchChange={setSearch}
-            roleFilter={roleFilter}
-            onRoleChange={setRoleFilter}
+            placeholder="Search name or email..."
+            admin="users"
+            Filter={roleFilter}
+            onFilterChange={setRoleFilter}
           />
 
         <div className="overflow-x-auto">
@@ -255,6 +269,16 @@ const canManageUsers = (isAdmin || isModerator);
                             >
                               Manage
                             </button>
+                            { isAdmin &&
+                              <button
+                                type="button"
+                                title="Delete trip"
+                                onClick={() => handleDelete(user)}
+                                className="rounded-md p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700"
+                              >
+                                <Trash2 size={16} />
+                              </button>
+                            }
                         </div>
                       </td>
                     </tr>

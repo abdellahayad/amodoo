@@ -1,16 +1,13 @@
 
-export default function TripCardUser({ profileImage = "./image.png", userName = "default", mode = "public" }) {
+export default function TripCardUser({ profileImage = "./image.png", userName = "default"}) {
 
   let bgMode;
-  if (mode == "public")
-      bgMode = "bg-primary";
-    else
-      bgMode = "bg-foreground";
+
   return (
-    <div className="flex gap-[1rem] items-center text-red">
-      <img className="  border border-primary w-[2.2rem] h-[2.2rem] rounded-[1.1rem]" src={profileImage}></img>
-      <p className="text-inherit capitalize" >by {userName}</p>
-      <p className={`pl-4 pr-4 ${bgMode} text-white rounded-sm capitalize`}>{mode}</p>
+    <div className="flex gap-[0.7rem] items-center text-red">
+      <img className="  border border-primary w-[1.8rem] h-[1.8rem] rounded-[0.9rem]" src={profileImage}></img>
+      <p className="text-inherit capitalize font-bold" >{userName}</p>
     </div>
   );
 }
+  

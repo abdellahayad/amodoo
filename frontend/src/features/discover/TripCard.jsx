@@ -1,6 +1,6 @@
 import TripCardUser from "./TripCardUser";
 import TripButtons from "./TripButtons";
-import { Heart, Share2 } from "lucide-react";
+import { Heart, Share2, MapPin } from "lucide-react";
 
 export default function TripCard({ Trip }) {
   let reactionClass =
@@ -8,34 +8,41 @@ export default function TripCard({ Trip }) {
   let isLiked = true;
   let heartColor = "white";
   if (isLiked === true) heartColor = "#a5fff1";
+
+  let bgMode;
+  if (Trip.visibility == "public")
+    bgMode = "bg-primary text-white";
+  else
+    bgMode = "bg-blue-400  text-white";
+
   return (
-    <div className="w-full max-w-[27rem] box-border overflow-auto">
-      <div className="w-full relative">
-        <img
-          src={Trip.cover}
-          className="object-cover aspect-8/6 rounded-t-lg w-full"
-        ></img>
-        <div className="absolute top-[1rem] right-[1rem]">
-          <span className={reactionClass}>
-            <Heart color={heartColor} size="1.3rem"></Heart>
-          </span>
-          <span className={reactionClass}>
-            <Share2 color={"white"} size="1.3rem"></Share2>
-          </span>
+    <div className="shadow-xl rounded-lg  bg-white md:max-w-120 max-w-fit md:w-full w-100 box-border mx-1">
+      <img
+        src={Trip.cover}
+        onError={(e) => {
+          e.currentTarget.onerror = null;
+          e.currentTarget.src = "/public/defaultTrip.jpg";
+        }}
+        referrerPolicy="no-referrer"
+        className=" object-cover aspect-9/6 rounded-t-lg w-full"
+      ></img>
+      <div className="p-[1rem] flex flex-col gap-3 w-full">
+
+        <div className="title flex justify-between items-center w-full">
+          <p className="md:h-[2rem] shrink w-full truncate text-md md:text-lg">
+            {Trip.title}  
+          </p>
+          <p className={`px-4 py-0.5 ${bgMode}  shrink w-fit rounded-xl capitalize`}>{Trip.visibility}</p>
+
         </div>
-      </div>
-      <div className="rounded-b-lg  bg-white p-[1rem] flex flex-col gap-2">
-        <p className="md:h-[2rem] text-ellipssis overflow-hidden  w-full text-elipsis text-lg">
-          {Trip.title}
-        </p>
+
         <TripCardUser
-          mode={Trip.visibility}
-          userName={Trip.userName}
+          userName={Trip.userName} 
           profileImage={Trip.avatar}
         ></TripCardUser>
-        
-        <p className=" w-full  md:h-15 overflow-auto">
-          <b>Going To</b> {Trip.destination}
+
+        <p className="h-5 max-h-8  flex gap-1 items-center truncate w-full">
+          <MapPin size="16" /> {Trip.destination}
         </p>
         <TripButtons tripId={Trip.id} userStatus={Trip.userStatus} />
       </div>

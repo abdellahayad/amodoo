@@ -28,7 +28,7 @@ function TripPageNew() {
             });
 
             setTrips(hosted.data);
-            setOwnedTrips(hosted.data);
+            setOwnedTrips(hosted);
             setJoinedTrips(joined);
 
         } catch (err) {
@@ -113,7 +113,7 @@ function TripPageNew() {
                 </div>
             </div>
 
-            <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-6 pb-[3.5rem] md:pb-0">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 md:gap-[2rem] mt-6 pb-[3.5rem] md:pb-0">
 
                 {visible.length === 0 ? (
                     <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center">

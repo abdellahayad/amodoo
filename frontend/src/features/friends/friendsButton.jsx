@@ -17,10 +17,10 @@ export default function friendsButtons() {
     setChoice({ pending: pendingBoll, friends: freindsBoll });
   }
   const classValue =
-    "border px-3 py-1 md:px-6 md:py-2 rounded-xl text-xs select-none";
+    " flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition";
 
-  const mainClass = `${classValue}  text-white bg-primary`;
-  const secondClass = `${classValue}  text-primary bg-[#DDF7F1]`;
+  const mainClass = `${classValue}  text-white bg-primary  `;
+  const secondClass = `${classValue}  text-primary bg-gray-300/30] `;
 
   let Friends = { butColor: "", iconColor: "" };
   let Pending = { butColor: "", iconColor: "" };
@@ -31,13 +31,14 @@ export default function friendsButtons() {
   const checkPending = "";
 
   return (
-    <div className="mt-3 flex gap-2">
+
+    <div className="flex  shadow-md bg-gray-300/30 rounded-md  w-fit mb-4 mt-4  ">
       <button
         className={Friends.butColor}
         onClick={() => changeState(true, false)}
       >
         <div className="flex items-center gap-2">
-          <Users color={Friends.iconColor} />
+          <Users className="size-4 md:size-7" color={Friends.iconColor} />
           <span className="text-xs">Friends</span>
         </div>
       </button>
@@ -46,7 +47,7 @@ export default function friendsButtons() {
         onClick={() => changeState(false, true)}
       >
         <div className="flex items-center gap-2">
-          <Users color={Pending.iconColor} />
+          <Users className="size-4 md:size-7" color={Pending.iconColor} />
           <span className="text-xs">Pending Requests</span>
         </div>
       </button>
