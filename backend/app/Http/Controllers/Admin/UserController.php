@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Requests\StoreUserRequest;
-use App\Http\Requests\UpdateUserRequest;
 use App\Http\Controllers\Controller;
 
 use App\Models\User;
@@ -27,9 +25,7 @@ class UserController extends Controller
         if (isset($validated['search']) && $validated['search'] !== '') {
             $search = $validated['search'];
 
-            $query->where('name', 'like', '%' . $search . '%');
-
-            $query->orWhere('email', 'like', '%' . $search . '%');
+            $query->where('name', 'like', '%' . $search . '%')->orWhere('email', 'like', '%' . $search . '%');
         }
 
 
@@ -49,54 +45,13 @@ class UserController extends Controller
         ]);
     }
 
-//  public function index14()
-//     {
-//         $this->authorize('viewAny', User::class);
 
-//         $users = User::with('roles')->paginate(15);
 
-//         return response()->json($users);
-//     }
-    
-    public function show(User $user)
-    {
-        $this->authorize('view', $user);
-
-        $user->load('roles');
-
-        return response()->json($user);
-    }
-
-    // public function store(StoreUserRequest $request)
-    // {
-    //     $this->authorize('create', User::class);
-
-    //     $validated = $request->validated();
-
-    //     $user = User::create([
-    //         'name' => $validated['name'],
-    //         'email' => $validated['email'],
-    //         'password' => Hash::make($validated['password']),
-    //     ]);
-
-    //     $role = 'user';
-
-    //     if (isset($validated['role'])) {
-    //         $role = $validated['role'];
-    //     }
-
-    //     $user->assignRole($role);
-
-    //     $user->load('roles');
-
-    //     return response()->json($user, 201);
-    // }
-
-    public function update(UpdateUserRequest $request, User $user)
+    public function update(Request $request, User $user)
     {
         $this->authorize('update', $user);
 
-        $validated = $request->validated();
+        $validated = $request->validate(['role' => ['sometimes', 'string', 'exists:roles,name']]);
 
         if (isset($validated['role'])) {
             $this->authorize('changeRole', $user);
@@ -118,7 +73,7 @@ class UserController extends Controller
         $validated = $request->validate([
             'duration' => [
                 'required',
-                'in:unban,none,1_hour,24_hours,7_days,30_days',
+                'in:unban,none,24_hours,7_days,30_days',
             ],
         ]);
 
