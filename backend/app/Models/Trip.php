@@ -18,6 +18,15 @@ class Trip extends Model
         'cover', 'day_number', 'start_date', 'end_date', 'owner_id',
     ];
 
+    public function getStatAttribute($value)
+    {
+        if ($this->end_date < today())
+        {
+            return 'past';
+        }
+        return $value;
+    }
+
     protected $casts = [
         'start_date' => 'date',
         'end_date' => 'date',
@@ -47,7 +56,6 @@ class Trip extends Model
     {
         return Attribute::get(fn () => asset('storage/' . $this->cover));
     }
-
 
     public function owner(): BelongsTo
     {

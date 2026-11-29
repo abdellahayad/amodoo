@@ -4,11 +4,11 @@ import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './features/auth/AuthContext.jsx'
 import "./index.css"
-import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary'
+import ErrorBoundary from './components/ErrorBoundary/Error-Boundary.jsx'
 
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  <>
     <ErrorBoundary>
       <BrowserRouter>
         <AuthProvider>
@@ -16,5 +16,5 @@ createRoot(document.getElementById('root')).render(
         </AuthProvider>
       </BrowserRouter>
     </ErrorBoundary>
-  </StrictMode>,
+  </>,
 )

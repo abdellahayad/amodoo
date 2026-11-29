@@ -12,7 +12,7 @@ class TripController extends Controller
 {
     public function index(Request $request)
     {
-        $trips = $request->user()->trips()->orderBy('start_date')->paginate(120);
+        $trips = $request->user()->trips()->orderBy('start_date')->get();
         return response()->json($trips);
     }
 
@@ -27,7 +27,7 @@ class TripController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:50',
             'destination' => 'required|string|max:50',
-            'crew' => 'required|integer|min:2|max:6',
+            'crew' => 'required|integer|min:2|max:15',
             'visibility' => 'required|in:public,private',
             'stat' => 'nullable|in:all,planning,confirmed,past',
             'cover' => 'required|mimes:jpeg,png,jpg|max:2048',
@@ -59,7 +59,7 @@ class TripController extends Controller
             'start_date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:today'],
             'end_date' => ['sometimes', 'date_format:Y-m-d', 'after:start_date'],
         ]);
-
+        
         if ($request->hasFile('cover')) {
             $validated['cover'] = $request->file('cover')->store('photos', 'public');
         }

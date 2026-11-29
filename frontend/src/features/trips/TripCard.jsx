@@ -59,13 +59,13 @@ export default function TripCard({ trip, onRefresh, canManage = true }) {
 
   return (
 
-    <div className="overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-sm">
+    <div className="rounded-2xl w-full  border border-border bg-card text-card-foreground shadow-sm">
 
-      <div className="relative h-52 bg-muted">
+      <div className="overflow-hidden relative h-52 bg-muted rounded-t-2xl">
 
         {trip.cover_url ? (
-          <img src={trip.cover_url} alt={trip.title} className="h-full w-full " />) // object-cover
-          : (< div className='h-full w-full bg-muted' />)
+          <img src={trip.cover_url} alt={trip.title} className="h-full w-full object-cover" />) // object-cover
+          : (< div className='h-full w-full bg-muted' referrerPolicy="no-referrer"/>)
         }
 
         <div className="absolute right-3 top-3 flex items-center gap-2">
@@ -103,13 +103,14 @@ export default function TripCard({ trip, onRefresh, canManage = true }) {
 
         <div className="flex items-center gap-2 pt-1 ">
           <NavLink to={`/trips/${trip.id}/workspace`}
-            className='flex-1 bg-primary rounded-lg py-2  text-center text-primary-foreground text-sm font-medium transition hover:opacity-90'>
-            Open Workspace
+            className="min-w-0 flex-1 whitespace-nowrap px-2.5 bg-primary rounded-lg py-2 text-center text-primary-foreground text-xs sm:text-sm font-medium transition hover:opacity-90">
+            Workspace
           </NavLink>
 
-          <button className="  rounded-lg border border-border py-2  px-4 text-sm font-medium transition hover:bg-muted">
+          <NavLink to={"/chats"} 
+            className="shrink-0 whitespace-nowrap text-black rounded-lg border border-border py-2  px-3 sm:px-4 text-xs sm:text-sm font-medium transition hover:bg-muted">
             Group Chat
-          </button>
+          </NavLink>
 
           {canManage && (
             <div className="relative">

@@ -1,9 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Http\Controllers\Controller;
+
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -47,14 +49,14 @@ class UserController extends Controller
         ]);
     }
 
- public function index14()
-    {
-        $this->authorize('viewAny', User::class);
+//  public function index14()
+//     {
+//         $this->authorize('viewAny', User::class);
 
-        $users = User::with('roles')->paginate(15);
+//         $users = User::with('roles')->paginate(15);
 
-        return response()->json($users);
-    }
+//         return response()->json($users);
+//     }
     
     public function show(User $user)
     {
@@ -65,50 +67,36 @@ class UserController extends Controller
         return response()->json($user);
     }
 
-    public function store(StoreUserRequest $request)
-    {
-        $this->authorize('create', User::class);
+    // public function store(StoreUserRequest $request)
+    // {
+    //     $this->authorize('create', User::class);
 
-        $validated = $request->validated();
+    //     $validated = $request->validated();
 
-        $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'password' => Hash::make($validated['password']),
-        ]);
+    //     $user = User::create([
+    //         'name' => $validated['name'],
+    //         'email' => $validated['email'],
+    //         'password' => Hash::make($validated['password']),
+    //     ]);
 
-        $role = 'user';
+    //     $role = 'user';
 
-        if (isset($validated['role'])) {
-            $role = $validated['role'];
-        }
+    //     if (isset($validated['role'])) {
+    //         $role = $validated['role'];
+    //     }
 
-        $user->assignRole($role);
+    //     $user->assignRole($role);
 
-        $user->load('roles');
+    //     $user->load('roles');
 
-        return response()->json($user, 201);
-    }
+    //     return response()->json($user, 201);
+    // }
 
     public function update(UpdateUserRequest $request, User $user)
     {
         $this->authorize('update', $user);
 
         $validated = $request->validated();
-
-        if (isset($validated['name'])) {
-            $user->name = $validated['name'];
-        }
-
-        if (isset($validated['email'])) {
-            $user->email = $validated['email'];
-        }
-
-        if (isset($validated['password'])) {
-            $user->password = Hash::make($validated['password']);
-        }
-
-        $user->save();
 
         if (isset($validated['role'])) {
             $this->authorize('changeRole', $user);
@@ -130,7 +118,7 @@ class UserController extends Controller
         $validated = $request->validate([
             'duration' => [
                 'required',
-                'in:unban,none,1_hour,24_hours,7_days,30_days,permanent',
+                'in:unban,none,1_hour,24_hours,7_days,30_days',
             ],
         ]);
 
@@ -148,11 +136,9 @@ class UserController extends Controller
         }
 
         $bannedUntil = match ($duration) {
-            '1_hour' => now()->addHour(),
             '24_hours' => now()->addDay(),
             '7_days' => now()->addDays(7),
-            '30_days' => now()->addDays(30),
-            'permanent' => null,
+            '30_days' => now()->addDays(30)
         };
 
         $user->banned_at = now();
@@ -164,5 +150,14 @@ class UserController extends Controller
             'user' => $user,
         ]);
     }
+    public function destroy(User $user)
+    {
+        $this->authorize('delete', $user);
 
+        $user->delete();
+
+        return response()->json([
+            'message' => 'User deleted successfully.',
+        ]);
+    }
 }

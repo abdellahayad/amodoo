@@ -1,32 +1,18 @@
 import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { useAuth } from "../auth/AuthContext";
-import { useEcho, useConnectionStatus } from "@laravel/echo-react";
+import { Link } from "react-router-dom";
 
-function ConnectionIndicator() {
-  const status = useConnectionStatus();
-  console.log(`Connection: ${status}`);
-}
+
 
 function HalfTwoView(props) {
   const [data, setData] = useState(props.data || []);
   const [messageInput, setMessageInput] = useState("");
   const messagesEndRef = useRef(null);
   const { user } = useAuth();
+  const [metadata, setMetaData] = useState(props.metadata);
 
-  function webSocket() {
-    const { user } = useAuth();
-    const { leaveChannel, leave, stopListening, listen } = useEcho(
-      `channel.${props.target}`,
-      "broadcastMessage",
-      (e) => {
-        console.log("hello worl0")
-        if (e.sender_id !== user.id) setData((prev) => [...prev, e]);
-      },
-    );
-  }
 
-  webSocket();
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
@@ -37,11 +23,19 @@ function HalfTwoView(props) {
   useEffect(() => {
     setData(props.data || []);
   }, [props.data]);
+
+  useEffect(() => {
+    if (props.newMessage === null) return;
+    console.log(props)
+    if (props.newMessage.sender_id !== user.id)
+      setData((prev) => [...prev, props.newMessage])
+  }, [props.newMessage])
+  console.log(metadata)
+
   return (
     <div className="flex flex-col h-full">
-      {ConnectionIndicator()}
       <div className="flex-none border-b border-border p-4 bg-card shadow-md">
-        Message
+        <p>{props.metadata.friend_name || props.metadata.channel_name}</p>
       </div>
       <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2 ">
         {data.map((v) => (
@@ -49,21 +43,25 @@ function HalfTwoView(props) {
             key={v.id}
             className={`flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}
           >
-            <img src={`
-                ${v.avatar ? 
-                  v.avatar.startsWith("https")?
-                    v.avatar 
-                    : "http://localhost:8080/storage/" + v.avatar 
-                  : v.sender_id == user?.id && user?.avatar ?
-                    "http://localhost:8080/storage/" + user?.avatar 
+            <Link to={`/profile/${v.sender_id}`} className="order-2">
+              <img src={`
+                  ${v.avatar ?
+                      v.avatar.startsWith("https") ?
+                        v.avatar
+                        : "/storage/" + v.avatar
+                    : v.sender_id == user?.id && user?.avatar ?
+                      user?.avatar.startsWith("https")?
+                        user?.avatar
+                        : "/storage/" + user?.avatar
                     : "../../../public/images/default-avatar.png"}
-              `}
-              alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2`}
-            />
-            <div className={`${Number(v.sender_id) === Number(user?.id) ? "order-1": "order-2"}`}>
-              <p className={`text-xs px-2 mt-3 mb-1 flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}><span>{v.sender_id == user?.id? "Me" : v.username}</span></p>
+                `}
+                alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2 hover:w-8 hover:h-8`}
+              />
+            </Link>
+            <div className={`${Number(v.sender_id) === Number(user?.id) ? "order-1" : "order-2"}`}>
+              <p className={`text-xs px-2 mt-3 mb-1 flex ${Number(v.sender_id) === Number(user?.id) ? "justify-end" : "justify-start"}`}><span>{v.sender_id == user?.id ? "Me" : v.username}</span></p>
               <div
-                className={`max-w-xs md:max-w-md rounded-2xl
+                className={`max-w-xs md:max-w-md rounded-2xl wrap-anywhere
                               ${Number(v.sender_id) === Number(user?.id) ? "rounded-tr-none" : "rounded-tl-none"}
                               bg-card px-4 py-2`}
               >
@@ -74,14 +72,14 @@ function HalfTwoView(props) {
         ))}
         <div ref={messagesEndRef} />
       </div>
-      <div className="flex-none border-t border-border px-4 pt-4 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-4">
+      <div className="flex-none border-t border-border px-2 pt-2 pb-[3.5rem] md:pb-3">
         <form
           onSubmit={async (e) => {
             e.preventDefault();
             if (!messageInput.trim()) return;
             try {
               const { data } = await axios.post(
-                `http://localhost:8080/api/message`,
+                `/api/message`,
                 {
                   body: messageInput,
                   type_of_chat: props.chatType,
@@ -105,6 +103,7 @@ function HalfTwoView(props) {
             className="min-w-0 flex-1 bg-transparent px-3 py-2
                         text-sm text-foreground placeholder:text-muted-foreground
                         outline-none"
+            maxLength="250"
             onChange={(e) => setMessageInput(e.target.value)}
             value={messageInput}
           />

@@ -17,10 +17,11 @@ class AdminUserSeeder extends Seeder
         ]);
 
         $user = User::firstOrCreate(
-            ['email' => 'admin@gmail.com'],
+            ['email' => env("ADMIN_EMAIL")],
             [
-                'name' => 'Admin',
-                'password' => '12345678',
+                'name' => 'mohidbel',
+                'password' => env("ADMIN_PASSWORD"),
+                'username' => env("ADMIN_USERNAME")
             ]
         );
 

@@ -1,9 +1,7 @@
 <?php
-// Trip workspace APIs
 use App\Http\Controllers\Workspace\ItineraryItemController;
 use App\Http\Controllers\TripController;
 use App\Http\Controllers\Workspace\TripMemberController;
-// use App\Models\Trip;
 use App\Http\Controllers\ChannelMembersController;
 use App\Http\Controllers\ChannelsController;
 use App\Http\Controllers\friendsController;
@@ -14,14 +12,15 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PasswordResetController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\AdminDashboardController;
-use App\Http\Controllers\AdminTripController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminTripController;
 use App\Http\Controllers\FriendsRequestController;
 use App\Http\Controllers\TripCards;
 use App\Http\Controllers\InvitationSystem\TripInvitaion;
 
 Route::post('/register', [AuthController::class, 'register']);
+Route::get('/me', [AuthController::class, 'me']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify']);
 
@@ -35,26 +34,30 @@ Route::get('/ping', function () {
 // Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
 // Route::apiResource('trips', TripController::class);
 
-Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
-    
+Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
+
     // admin --
     Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
     Route::apiResource('admin/users', UserController::class);
-
-    Route::apiResource('trip/cards', TripCards::class);
-    Route::apiResource('trip/invite', TripInvitaion::class);
-
-
-    Route::apiResource('friends/requests', FriendsRequestController::class);
     Route::post('/admin/users/{user}/ban', [UserController::class, 'ban']);
-    Route::get('/admin/trips/{trip}/members', [AdminTripController::class,'members']);
-    Route::delete('/admin/trips/{trip}/members/{membership}', [AdminTripController::class,'removeMember']);
+    Route::delete('/admin/users/{user}', [UserController::class, 'destroy']);
+    Route::get('/admin/trips/{trip}/members', [AdminTripController::class, 'members']);
+    Route::delete('/admin/trips/{trip}/members/{membership}', [AdminTripController::class, 'removeMember']);
     Route::get('/admin/trips', [AdminTripController::class, 'index']);
     Route::delete('/admin/trips/{trip}', [AdminTripController::class, 'destroy']);
     //----
 
+    Route::apiResource('trip/cards', TripCards::class);
+    Route::apiResource('trip/invite', TripInvitaion::class);
+    Route::delete(
+        'trip/invite/{tripId}/{userId}',
+        [TripInvitaion::class, 'destroy']
+    );
+
+
+    Route::apiResource('friends/requests', FriendsRequestController::class);
+
     Route::post('/logout', [AuthController::class, 'logout']);
-    Route::get('/me', [AuthController::class, 'me']);
 
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::put('/profile', [ProfileController::class, 'update']);
@@ -67,7 +70,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     Route::post('/2fa/disable', [TwoFactorController::class, 'disable']);
 
     // ****************** Trips
-    Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
+    Route::get('/trips/joined', [TripMemberController::class, 'joinedTrips']);
     Route::apiResource('trips', TripController::class);
     // Route::get('trips/joined', [TripMemberController::class, 'joinedTrips']);
 
@@ -108,7 +111,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
     Route::delete('/notifications/{id}', [NotificationsController::class, 'destroy'])->middleware('auth');
 
-    
+
 
     // compent by yadib until we add trip
 
@@ -118,7 +121,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function() {
     // // ****************** Trip Members
     // Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
 
-    
+
     Route::get('/users/{id}', [ProfileController::class, 'publicProfile']);
 });
 

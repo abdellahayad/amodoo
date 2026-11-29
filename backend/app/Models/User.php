@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -19,7 +18,7 @@ use Illuminate\Support\Str;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, Notifiable, SoftDeletes, HasRoles;
+   use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
     protected $fillable = [
         'name',
@@ -54,14 +53,10 @@ class User extends Authenticatable
             $username = $baseUsername;
             $counter = 1;
 
-            while ( static::withTrashed()
-                ->where('username', $username)
-                ->exists()
-            ) {
+            while (static::where('username', $username)->exists()) {
                 $username = $baseUsername . '_' . $counter;
                 $counter++;
             }
-
             $user->username = $username;
         });
     }
@@ -79,7 +74,7 @@ class User extends Authenticatable
     {
         return Attribute::make(
             get: fn() => $this->avatar
-                ? (str_starts_with($this->avatar, 'http')
+                ? (str_starts_with($this->avatar, 'https')
                     ? $this->avatar
                     : asset('storage/' . $this->avatar))
                 : asset('images/default-avatar.png'),
@@ -102,15 +97,16 @@ class User extends Authenticatable
         ];
     }
 
-    // compent by yadib until we add trip
     public function trips(): HasMany
     {
         return $this->hasMany(Trip::class, "owner_id");
     }
+    
     public function friends_requests() : HasMany
     {
         return $this->hasMany(FriendsRequest::class);
     }
+
     public function isBanned(): bool
     {
         if (! $this->banned_at) {
@@ -122,8 +118,7 @@ class User extends Authenticatable
 
     public function banMessage(): string
     {
-        return $this->banned_until
-            ? 'Your account is suspended until ' . $this->banned_until->toDayDateTimeString() . '.'
-            : 'Your account has been permanently banned.';
+        return 'Your account is suspended until ' . $this->banned_until->toDayDateTimeString() . '.';
     }
+    
 }

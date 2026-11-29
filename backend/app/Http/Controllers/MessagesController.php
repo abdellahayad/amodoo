@@ -60,6 +60,7 @@ class MessagesController extends Controller
                 'users.email',
                 'users.avatar',
             )
+            ->orderBy('messages.id')
             ->get();
             return response()->json($message);
         }
@@ -72,7 +73,7 @@ class MessagesController extends Controller
 
         $current_user_id = auth()->id();
         $validated = $request->validate([
-            'body' => 'required|string',
+            'body' => 'required|string|max:250',
             'type_of_chat' => 'required|in:user,channel',
 
             'receiver_user_id' => [
@@ -109,9 +110,8 @@ class MessagesController extends Controller
 
         // $user = User::findOrFail($current_user_id)->get();
         $user = User::findOrFail($current_user_id);
-        // dd($user);
         $message = Messages::create($validated);
-        event(new broadcastMessage($validated, $message->id, $user->avatar, $user->username));
+        event(new broadcastMessage($validated, $message->id, $user->avatar, $user->username, $user->id));
         return response()->json($message, 201);
     }
 }

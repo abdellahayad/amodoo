@@ -5,7 +5,7 @@ import { useAuth } from '../features/auth/AuthContext';
 import ChangePasswordForm from '../Forms/ChangePasswordForm';
 import TwoFactorSetup from '../Forms/TwoFactorSetup';
 import { Camera, LogOut, Pencil, Lock, ShieldCheck, X, Loader2 } from 'lucide-react';
-import countries from '../../public/data/country-by-name.json'
+import countries from '../data/country-by-name.json'
 import { AlertCircle } from 'lucide-react';
 
 function getCsrfToken() {
@@ -119,7 +119,7 @@ export default function ProfilePage() {
 
     return (
         
-        <div className='min-h-screen bg-background'>
+        <div className='min-h-screen bg-background pb-[3.5rem] md:pb-0'>
            
 
             <div className='relative h-52 w-full bg-gradient-to-br from-primary via-primary/80 to-primary/60'>

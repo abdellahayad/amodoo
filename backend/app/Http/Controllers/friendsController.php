@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Friends;
 use Illuminate\Http\Request;
-
+use App\Events\test;
 class friendsController extends Controller
 {
     public function index(){
@@ -25,26 +25,25 @@ class friendsController extends Controller
     {
         $current_user_id = auth()->id();
         $validated = $request->validate([
+            'user_id' => 'required|exists:users,id',
             'friend_id' => 'required|exists:users,id'
         ]);
 
-        if ($validated['friend_id'] == $current_user_id) {
+        if ($validated['friend_id'] == $validated['user_id'] || ($validated['friend_id'] != $current_user_id && $validated['user_id'] != $current_user_id)) {
             return response()->json([
-                'message' => 'You cannot add yourself as a friend'
+                'message' => 'Error detected when you try adding a friend'
             ], 400);
         }
 
-        $isFriend = Friends::where('user_id', $current_user_id)
+        $isFriend = Friends::where('user_id', $validated['user_id'])
             ->where('friend_id', $validated['friend_id'])
             ->exists();
 
         if ($isFriend) {
             return response()->json([
-                'message' => 'This user is already your friend'
+                'message' => 'This user is already friend of you'
             ], 409);
         }
-
-        $validated['user_id'] = $current_user_id;
 
         $friends = Friends::create($validated);
         return response()->json($friends, 201);
@@ -53,20 +52,28 @@ class friendsController extends Controller
     public function destroy($id)
     {
         $current_user_id = auth()->id();
+
         $isfriend = Friends::where('user_id', $current_user_id)
             ->where('friend_id', $id)->exists();
-        if (!$isfriend) {
+        $nextFriend = Friends::where('friend_id', $current_user_id)
+            ->where('user_id', $id)->exists();
+        if (!$isfriend && !$nextFriend) {
             return response()->json([
-                'message' => 'this user are not your friend'
+                'message' => 'the target friend are not exited'
             ], 409);
         }
         $friend = Friends::where('user_id', $current_user_id)
-            ->where('friend_id', $id);
-
+            ->where('friend_id', $id)->first();
         $friend->delete();
+
+        $secondFrind = Friends::where('friend_id', $current_user_id)
+            ->where('user_id', $id)->first();
+        $secondFrind->delete();
 
         return response()->json([
             'message' => 'Friend deleted successfully'
         ], 200);
     }
 }
+
+// first : return one eloquent model | but get : return and array of eloquent model 
