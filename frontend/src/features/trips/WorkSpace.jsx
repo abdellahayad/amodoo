@@ -113,7 +113,13 @@ export default function WorkSpace() {
         <WorkspaceHeader trip={trip} />
 
         <div className="mb-6 mt-3">
-          <Detailcard trip={trip} membersCount={acceptedCount} />
+          <Detailcard
+            trip={trip}
+            membersCount={acceptedCount}
+            canEdit={canEdit}
+            isOwner={isOwner}
+            onUpdated={setTrip}
+          />
         </div>
 
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
