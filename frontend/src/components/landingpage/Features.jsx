@@ -82,8 +82,8 @@ export default function Features() {
           <div className="w-full lg:w-[42%] lg:shrink-0">
             <img
               className="h-auto max-h-[340px] w-full rounded-[20px] object-cover shadow sm:rounded-[25px]"
-              alt="WanderMatch workspace"
-              src="public/images/workspace.png"
+              alt="discover tips"
+              src="public/images/image.png"
             />
           </div>
 
