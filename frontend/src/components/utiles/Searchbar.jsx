@@ -1,11 +1,13 @@
 import {Search} from 'lucide-react';
 
-export default function SearchBar({search, 
-    onSearchChange, 
-    admin = "default", 
+export default function SearchBar({
+    search,
+    onSearchChange,
+    placeholder = "Search...",
+    admin = "default",
     Filter,
-    onFilterChange}
-) {
+    onFilterChange
+}) {
 
     const isObject = typeof Filter === 'object' && Filter !== null;
 
@@ -18,24 +20,20 @@ export default function SearchBar({search,
     let isTrips = (admin === "trips");
     let isUsers = (admin ==="users");
 
-    let roles = ["dsf", "abc"]
-    let val = "Search title";
-    if (admin)
-        val="Search title, destination or owner";
     return (
         <div className="flex flex-col gap-3 border-b p-4 sm:flex-row">
             <label className="relative flex-1">
-                <Search
-                size={17}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-                />
+              <Search
+              size={17}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              />
 
-                <input
-                value={search}
-                onChange={(event) => onSearchChange(event.target.value)}
-                placeholder="Search name or email"
-                className="w-full rounded-lg border py-2.5 pl-9 pr-3 text-sm"
-                />
+              <input
+                  value={search}
+                  onChange={(event) => onSearchChange(event.target.value)}
+                  placeholder={placeholder}
+                  className="w-full rounded-lg border py-2.5 pl-9 pr-3 text-sm"
+              />
             </label>
             {isUsers && <select
                     value={Filter}
