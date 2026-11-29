@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import cities from "../../data/cities.json";
 
-export default function CTA() {
+export default function CallToAction() {
   return (
     <section className="px-8 py-[70px]">
       <div className="mx-auto max-w-[1180px]">

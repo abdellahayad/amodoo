@@ -39,7 +39,7 @@ const faqs = [
   },
 ];
 
-export default function FAQ() {
+export default function AskedQuestions() {
   const [openIndex, setOpenIndex] = useState(null);
 
   const toggleFAQ = (index) => {
