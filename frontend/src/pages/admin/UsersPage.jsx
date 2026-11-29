@@ -186,7 +186,8 @@ const canManageUsers = (isAdmin || isModerator);
           <SearchBar
             search={search}
             onSearchChange={setSearch}
-            admin={"users"}
+            placeholder="Search name or email..."
+            admin="users"
             Filter={roleFilter}
             onFilterChange={setRoleFilter}
           />

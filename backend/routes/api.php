@@ -38,9 +38,8 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
 
     // admin --
     Route::get('/admin/stats', [AdminDashboardController::class, 'index']);
-    Route::apiResource('admin/users', UserController::class);
+    Route::apiResource('admin/users', UserController::class)->except(['store', 'show']);
     Route::post('/admin/users/{user}/ban', [UserController::class, 'ban']);
-    Route::delete('/admin/users/{user}', [UserController::class, 'destroy']);
     Route::get('/admin/trips/{trip}/members', [AdminTripController::class, 'members']);
     Route::delete('/admin/trips/{trip}/members/{membership}', [AdminTripController::class, 'removeMember']);
     Route::get('/admin/trips', [AdminTripController::class, 'index']);
