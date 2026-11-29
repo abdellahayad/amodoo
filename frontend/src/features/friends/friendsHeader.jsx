@@ -2,7 +2,7 @@ import { Contact } from "lucide-react";
 
 export default function friendsHeader() {
   return (
-    <div className="flex items-center gap-4 w-full mb-2 md:mb-4">
+    <div className="flex items-center gap-4 w-full">
       {/* <div>
         <Contact size="60" />
       </div> */}

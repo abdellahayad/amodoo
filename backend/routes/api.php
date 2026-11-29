@@ -81,10 +81,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
     Route::delete('/trips/{trip}/itinerary/{item}', [ItineraryItemController::class, 'destroy']);
 
     Route::get('/trips/{trip}/members', [TripMemberController::class, 'index']);
-    Route::post('/trips/{trip}/members', [TripMemberController::class, 'store']);
-    Route::put('/trips/{trip}/members/{member}', [TripMemberController::class, 'update']);
-    Route::delete('/trips/{trip}/members/{member}', [TripMemberController::class, 'destroy']);
-
+  
 
     // ****************** Messages
     Route::get('/messages/{type}/{id}', [MessagesController::class, 'index']);
