@@ -15,35 +15,6 @@ class NotificationsController extends Controller
         return response()->json($notifications, 200);
     }
 
-    public function store(Request $request)
-    {
-        $current_user_id = auth()->id();
-        $validated = $request->validate([
-            'receiver_id' => 'required|exists:users,id',
-            'action' => 'required|in:created,updated,deleted',
-            'message' => 'required|string',
-            'channel_id' => 'nullable|exists:channels,id',
-            'trip_id' => 'nullable|exists:trips,id'
-            // compent by yadib until we add trip
-        ]);
-
-        // if ($validated['channel_id']) {
-        //     $isAdmin = Channels::where('id', $validated['channel_id'])
-        //         ->where('channel_admin_id', $current_user_id)
-        //         ->exists();
-
-        //     if (!$isAdmin) {
-        //         return response()->json([
-        //             'message' => 'You are not the admin of this channel'
-        //         ], 403);
-        //     }
-        // }
-
-        $validated['sender_id'] = $current_user_id;
-        $notification = Notifications::create($validated);
-        return response()->json($notification, 201);
-    }
-
     public function destroy($id)
     {
         $current_user_id = auth()->id();

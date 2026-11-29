@@ -13,10 +13,8 @@ class Notifications extends Model
         'receiver_id',
         'action',
         'message',
-        // 'type', // in user, channel
         'channel_id',
-        // compent by yadib until we add trip
-        // 'trip_id'
+        'trip_id'
     ];
 
     public function sender_user()
