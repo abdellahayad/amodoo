@@ -2,91 +2,113 @@ import LegalPage from "./LegalPage";
 
 const sections = [
   {
-    id: "information-we-handle",
-    heading: "1. Information we handle",
+    id: "who-we-are",
+    heading: "1. Who we are",
     paragraphs: [
-      "WanderMatch is a social trip-planning application. The information processed depends on the features you use and the configuration of the deployment you access.",
-      "Account information can include your name, email address, password credential (stored as a password hash rather than readable text), profile biography, avatar, and account timestamps. If you use a configured social sign-in provider, the application may receive your name, email address, profile image, and provider account identifier. If you enable two-factor authentication, the application stores a two-factor secret and recovery codes; the current backend encrypts these values before storing them.",
-      "Trip information can include trip title, destination, planned dates, group size, visibility setting, cover image, itinerary locations, activity details, and activity times. Membership records can include the trip, member account, role, and invitation or membership status.",
-      "Communication and social information can include messages you send, the sender and recipient or channel identifiers, channel membership, friend connections, and notifications. Messages are stored in the application's database. The current project does not describe end-to-end encryption for chat messages, so do not treat chat as an end-to-end encrypted or confidential channel.",
-      "The server's session infrastructure may also process technical information such as a session identifier, IP address, browser user-agent, and session activity timestamps. The Laravel session table in the current project includes IP-address and user-agent fields; actual collection and retention depend on the deployment's session configuration.",
+      "amodoo is a social trip-planning web application that lets people create trips, build itineraries, find travel companions, and chat. It was built by a student team as part of the 42 curriculum and is operated by that team (“we”, “us”). This policy explains what personal data we collect, why, and what choices you have.",
+      "You can reach us through the administrators of this amodoo instance, using the administrator account shown in the application or the contact details of the project repository.",
     ],
   },
   {
-    id: "how-we-use-information",
-    heading: "2. How information is used",
-    paragraphs: ["The application uses information for purposes connected to operating its features, including:"],
+    id: "data-we-collect",
+    heading: "2. Data we collect",
+    paragraphs: ["We only collect data that the application needs in order to work:"],
     items: [
-      "Creating and securing accounts, signing users in, maintaining sessions, and supporting password recovery or two-factor authentication.",
-      "Creating, displaying, updating, and managing trips, destinations, itineraries, trip covers, and membership roles.",
-      "Showing profiles and enabling users to discover or connect with other users where those features are available.",
-      "Delivering direct and group messages, channel membership features, friend connections, and notifications.",
-      "Protecting the service, enforcing access permissions, troubleshooting errors, and maintaining the application.",
+      "Account data: your name, email address, username, and password. Passwords are never stored in readable form; only a salted hash is kept.",
+      "Profile data you choose to add: avatar, biography, country, and gender.",
+      "Sign-in with Google: if you use Google sign-in, we receive your name, email address, profile picture, and your Google account identifier. We never receive your Google password.",
+      "Two-factor authentication: if you enable it, we store an encrypted secret used to verify your one-time codes.",
+      "Trip data: trip title, destination, dates, group size, visibility, cover image, itinerary activities, and the members of each trip with their role and status.",
+      "Social data: friend requests, friend connections, and notifications about activity related to you.",
+      "Messages: the content of direct and group messages you send, with sender, recipient or channel, and time.",
+      "Technical data: session cookies, and information the server keeps for sessions and security, such as IP address and browser type.",
     ],
   },
   {
-    id: "visibility-and-sharing",
-    heading: "3. Visibility and sharing",
+    id: "how-we-use-data",
+    heading: "3. Why we use your data",
+    items: [
+      "To create and secure your account, sign you in, and keep you signed in.",
+      "To let you create trips, manage itineraries, invite members, and discover other trips.",
+      "To deliver messages, friend requests, and notifications in real time.",
+      "To send you an email containing a verification code when you ask to reset your password.",
+      "To protect the service, prevent abuse, enforce our Terms of Service, and fix errors.",
+    ],
+    paragraphs: ["We do not sell your data, we do not show advertising, and we do not use your data for profiling or automated decisions."],
+  },
+  {
+    id: "what-others-see",
+    heading: "4. What other users can see",
     paragraphs: [
-      "Information you add to a trip or conversation may be visible to its owner and other people who have access to that trip or channel. Trip visibility settings and member roles affect access. Before posting, inviting someone, or adding information to a shared itinerary, consider who may be able to see it.",
-      "The current backend also provides a public-profile response containing a user's name, biography, avatar URL, and account creation date. Do not put information in a public-facing profile that you do not want other users to see.",
-      "We do not describe or operate a travel-booking or payment service in the current project. The application is for connecting users and planning trips; it does not itself confirm transport, accommodation, tours, insurance, or other travel arrangements.",
+      "Your public profile shows your name, username, avatar, biography, country, gender, and the date you joined. Your email address and password are never shown to other users.",
+      "Trips marked public are listed for other signed-in users, including the title, destination, cover image, and the name and avatar of the organizer. Itineraries, member lists, and trip chats are visible only to the trip’s accepted members.",
+      "Direct messages are visible to you and the person you wrote to. Group messages are visible to the members of that trip chat. Messages are stored on our server and are not end-to-end encrypted, so do not share passwords, payment details, or identity documents in chats.",
+      "Administrators and moderators of this instance can see account details and trip information when needed to run and protect the service.",
     ],
   },
   {
-    id: "service-providers",
-    heading: "4. Service providers and external services",
-    paragraphs: [
-      "A deployment may rely on infrastructure providers for hosting, database operation, file storage, email delivery, or social sign-in. Social sign-in providers receive information directly when you choose to authenticate with them and process it under their own privacy notices.",
-      "The source code supplied for this project does not identify every production hosting, storage, email, or social-login provider, nor their locations or contractual terms. The operator of each deployed instance must identify those providers and review their privacy terms before making the service publicly available.",
+    id: "third-parties",
+    heading: "5. Third-party services",
+    items: [
+      "Google: used for optional sign-in. When you choose it, Google processes your data under its own privacy policy.",
+      "Google Fonts: the application loads its fonts from Google’s servers, so your browser sends a request, including your IP address, to Google when a page loads.",
+      "Email provider: password-reset emails are sent through the mail service configured by the administrators.",
+      "Hosting: the application and its database run on the infrastructure chosen by the administrators of this instance.",
     ],
+    paragraphs: ["We do not use analytics tools or advertising trackers."],
   },
   {
-    id: "cookies-and-sessions",
-    heading: "5. Cookies and sessions",
+    id: "cookies",
+    heading: "6. Cookies",
     paragraphs: [
-      "WanderMatch uses server-managed sessions for authentication. The browser may receive a necessary session cookie so the application can recognize your signed-in session and protect authenticated requests. The exact cookie name, security flags, lifetime, and domain are set by the deployment configuration.",
-      "The project files reviewed for this policy do not establish the use of advertising cookies or third-party analytics trackers. If the operator adds analytics, advertising, or other non-essential tracking later, this policy and any required consent controls must be updated before those tools are enabled.",
-    ],
-  },
-  {
-    id: "retention",
-    heading: "6. Data retention and deletion",
-    paragraphs: [
-      "Information is kept for as long as needed to operate the account and related trip, membership, and communication features, and for any additional period required for security, dispute resolution, or legal obligations. The project currently does not define a complete retention schedule for every category of data.",
-      "The user model supports soft deletion, which means marking an account as deleted does not necessarily immediately erase every related record from the database. Messages, notifications, backups, and records associated with trips may have separate retention or deletion behavior. The operator must establish and publish a concrete retention and deletion procedure for the deployed service.",
-      "The current frontend does not provide a self-service account-deletion page. To ask about access, correction, or deletion of your information, contact the operator using the contact channel published for the deployment. The operator should verify your identity before acting on a request and explain any information it must retain.",
+      "amodoo uses only strictly necessary cookies: a session cookie that keeps you signed in and an anti-forgery (XSRF) cookie that protects your requests. These cookies are required for the service to work and do not track you across other websites, so no cookie consent banner is needed. You can delete them in your browser, but you will be signed out.",
     ],
   },
   {
     id: "security",
-    heading: "7. Security",
+    heading: "7. How we protect your data",
+    items: [
+      "All connections to the application use HTTPS.",
+      "Passwords are hashed and salted; two-factor secrets are encrypted.",
+      "Access to trips, chats, and administration is restricted by roles and permissions.",
+      "Password-reset codes are stored hashed, expire after 10 minutes, and are limited in how often they can be requested.",
+    ],
+    paragraphs: ["No online service is completely secure. Please choose a strong, unique password and enable two-factor authentication."],
+  },
+  {
+    id: "retention",
+    heading: "8. How long we keep data",
     paragraphs: [
-      "The current backend hashes account passwords and encrypts stored two-factor secrets and recovery codes. Access to many trip and communication endpoints is protected by authentication and application-level membership or role checks. These controls reduce risk but cannot guarantee that information will never be accessed, lost, or disclosed improperly.",
-      "The project requirements call for HTTPS on all browser-to-backend connections. The operator must configure HTTPS, secure session-cookie settings, access controls, backups, dependency updates, and appropriate monitoring in every deployed environment. Do not send passwords or other highly sensitive information in trip descriptions or chat messages.",
+      "We keep your data for as long as your account exists. When an account is deleted, the data linked to it, such as its profile, trips it owns, memberships, friend connections, messages, and notifications, is removed from the database. Copies in backups are removed when the backups are rotated. Password-reset codes are deleted once used or expired.",
+      "If we suspend an account for breaking the rules, we may keep the minimum information needed to enforce the suspension.",
     ],
   },
   {
-    id: "your-choices",
-    heading: "8. Your choices and privacy requests",
-    paragraphs: [
-      "You can choose what profile information, trip details, images, and messages you submit. You can avoid using social sign-in and use another available authentication method where the deployment offers one. You can also avoid sharing sensitive personal information in public profiles, trips, or group conversations.",
-      "Depending on the law that applies to the deployment and your location, you may have rights to request access to, correction of, deletion of, or limits on the use of personal information. Contact the deployment operator to make a request. The operator should respond under the applicable legal requirements.",
+    id: "your-rights",
+    heading: "9. Your rights and choices",
+    paragraphs: ["Depending on the law that applies to you, you have the right to:"],
+    items: [
+      "Access the personal data we hold about you. Most of it is visible on your profile page.",
+      "Correct your data. You can edit your name, biography, country, gender, avatar, and password in your profile.",
+      "Delete your account and data, or ask us to do so by contacting the administrators.",
+      "Receive a copy of your data in a readable format by asking the administrators.",
+      "Object to or restrict certain processing, and withdraw consent at any time, for example by disabling Google sign-in on your account or two-factor authentication.",
+      "Complain to your local data-protection authority if you believe your rights were not respected.",
     ],
+    paragraphs: ["We will answer requests within a reasonable time, and we may ask you to confirm your identity first."],
   },
   {
     id: "children",
-    heading: "9. Children",
+    heading: "10. Age requirement",
     paragraphs: [
-      "WanderMatch is a social service for people planning trips with other users. The project does not currently describe an age-verification feature. If you are not legally able to create an account or consent to the processing of your information where you live, do not register without any consent required by applicable law. The operator should set and enforce an appropriate minimum-age rule before public launch.",
+      "amodoo is intended for people aged 16 and over. We do not knowingly collect data from younger children. If you believe a child has created an account, contact the administrators and we will delete it.",
     ],
   },
   {
-    id: "changes-and-contact",
-    heading: "10. Changes and contact",
+    id: "changes",
+    heading: "11. Changes to this policy",
     paragraphs: [
-      "This policy may be updated when the application's features, infrastructure, or legal obligations change. The date at the top of this page indicates the latest revision. Material changes should be communicated through the application or another appropriate channel.",
-      "For questions or privacy requests, contact the WanderMatch deployment operator through the support or contact details published alongside the service. A public deployment must display a working privacy contact address and identify the entity or person responsible for operating that deployment.",
+      "We may update this policy when the application changes. The “Last updated” date at the top shows the latest version. If a change is significant, we will notify users in the application.",
     ],
   },
 ];
@@ -95,11 +117,10 @@ export default function PrivacyPolicy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updatedAt="5 November 2026"
-      intro="This policy explains what information WanderMatch processes when you create an account, connect with other travelers, plan trips, manage itineraries, and communicate with trip members. It is written for the features present in the current project and should be reviewed against the actual production deployment before launch."
+      intro="Your privacy matters to us. This page explains in plain language what personal data amodoo collects, how it is used and protected, and how you can control it."
+      updatedAt="November 29, 2026"
       sections={sections}
       otherPage={{ to: "/terms-of-service", label: "Terms of Service" }}
     />
   );
 }
-    

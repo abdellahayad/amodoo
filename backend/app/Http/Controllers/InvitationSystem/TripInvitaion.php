@@ -131,9 +131,12 @@ class TripInvitaion extends Controller
         else if ($member->role === "owner")
             return response()->json("you can't delete owner", 401);
 
-        $channelId = Trip::find($tripId)->channel->id;
-
-        $channelMember = ChannelMembers::where("user_id", $userId)->where("channel_id", $channelId)->first()->delete();
+        $channel = Trip::find($tripId)->channel;
+if ($channel)
+        {
+            $channelId = $channel->id;
+            ChannelMembers::where("user_id", $userId)->where("channel_id", $channelId)->first()->delete();
+        }
         $member->delete();
         return response()->json("user deleted by success", 200);
     }

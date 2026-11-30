@@ -52,6 +52,7 @@ export default function LoginForm({ onLoginSuccess }) {
       }
 
       onLoginSuccess(res.data.user);
+      toast.success("Login success!");
     } catch (err) {
 
       if (err.response && err.response.status === 422) {
@@ -235,10 +236,10 @@ export default function LoginForm({ onLoginSuccess }) {
           <div className='border-t border-slate-200 mt-6 pt-6'>
             <p className='text-xs text-slate-400'>
               By signing in you agree to WanderMatch's
-              <a href="/terms-of-service" className="underline hover:text-[#19B69F] transition-colors">
-                Terms of Service</a> and {' '}
-              <a href="/privacy-policy" className="underline hover:text-[#19B69F] transition-colors">
-                Privacy Policy</a>
+              <Link to="/terms-of-service" className="underline hover:text-[#19B69F] transition-colors">
+                Terms of Service</Link> and {' '}
+              <Link to="/privacy-policy" className="underline hover:text-[#19B69F] transition-colors">
+                Privacy Policy</Link>
             </p>
           </div>
 

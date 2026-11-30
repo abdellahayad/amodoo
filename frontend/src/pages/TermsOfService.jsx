@@ -2,113 +2,115 @@ import LegalPage from "./LegalPage";
 
 const sections = [
   {
-    id: "agreement",
-    heading: "1. Agreement to these terms",
+    id: "acceptance",
+    heading: "1. Acceptance of these terms",
     paragraphs: [
-      "These Terms of Service govern your access to and use of WanderMatch, a social trip-planning application that helps users connect with other travelers, create trips, organize itineraries, manage trip groups, and communicate. By creating an account or using the service, you agree to these terms. If you do not agree, do not use the service.",
-      "The operator of the particular WanderMatch deployment is responsible for providing its identity and contact details. These terms apply to that deployment and may be supplemented by notices shown in the application.",
+      "WanderMatch is a social trip-planning web application built by a student team as part of the 42 curriculum. By creating an account or using the service, you agree to these Terms of Service and to our Privacy Policy. If you do not agree, please do not use WanderMatch.",
     ],
   },
   {
-    id: "eligibility-and-account",
-    heading: "2. Eligibility and your account",
-    paragraphs: [
-      "You may use WanderMatch only if you are legally able to enter into these terms and use the service under the laws that apply to you. You are responsible for providing accurate account information, keeping your sign-in credentials secure, and activity carried out through your account. Notify the operator if you believe your account has been accessed without permission.",
-      "You must not impersonate another person, create an account using information you are not authorized to use, or attempt to bypass authentication or account restrictions. The operator may take reasonable steps to protect accounts and the service.",
+    id: "eligibility",
+    heading: "2. Eligibility and accounts",
+    items: [
+      "You must be at least 16 years old to use WanderMatch.",
+      "You must provide accurate information when you register and keep it up to date.",
+      "You are responsible for keeping your password and two-factor codes secret, and for everything done through your account.",
+      "One person may not run several accounts to abuse the service. Tell us immediately if you think your account has been compromised.",
     ],
   },
   {
-    id: "service-description",
-    heading: "3. What WanderMatch provides",
+    id: "service",
+    heading: "3. What WanderMatch offers",
     paragraphs: [
-      "WanderMatch provides online tools for creating and viewing trips, adding destinations and itinerary activities, inviting or managing trip members, discovering or connecting with users where available, and communicating through direct or group conversations.",
-      "WanderMatch is a planning and social coordination tool. It is not a travel agency, carrier, accommodation provider, tour operator, insurer, payment processor, or emergency service. Unless a separate written agreement says otherwise, the service does not sell or book tickets, rooms, transport, tours, or insurance and does not confirm reservations or prices.",
+      "WanderMatch lets you create trips, build itineraries, invite or request to join other travelers, add friends, chat, and receive notifications. WanderMatch is a platform that connects people. We are not a travel agency, tour operator, or booking service, and we do not organize, sell, or guarantee any trip.",
     ],
   },
   {
-    id: "trip-planning-and-safety",
-    heading: "4. Trip planning and personal safety",
+    id: "safety",
+    heading: "4. Meeting people and travelling safely",
     paragraphs: [
-      "You are responsible for checking the accuracy and suitability of destinations, schedules, activities, travel documents, entry requirements, health guidance, local laws, transport, accommodation, costs, and other arrangements. Information entered by users may be incomplete, outdated, inaccurate, or misleading.",
-      "WanderMatch does not conduct background checks or guarantee the identity, conduct, reliability, or intentions of other users. Use care when communicating with people you have not met. Do not share your home address, financial details, identity documents, live location, or other sensitive information unless you have considered the risks. Arrange first meetings in public places and use your own judgment when deciding whether to travel with someone.",
-      "You are responsible for making your own bookings, obtaining appropriate insurance, and contacting local emergency services when necessary. Do not rely on WanderMatch for emergency assistance or real-time safety monitoring.",
-    ],
-  },
-  {
-    id: "user-content",
-    heading: "5. Content you submit",
-    paragraphs: [
-      "You retain ownership of the content you submit, subject to rights held by other people. This may include profile information, avatars, trip titles, destination details, cover images, itinerary descriptions, and messages.",
-      "You give the operator a limited, non-exclusive permission to host, store, reproduce, display, and transmit that content only as reasonably necessary to provide, secure, and maintain the features you use. This permission ends when the content is deleted from the service, subject to copies retained for backups, security, legal obligations, or technical operation.",
-      "You confirm that you have the rights and permissions needed to upload or share your content. Do not upload content that violates another person's privacy, intellectual-property rights, or other legal rights.",
+      "You decide whom you travel with and whether to meet anyone in person. We do not verify the identity, background, or intentions of users. Take reasonable precautions: get to know people before meeting, meet in public places first, tell someone you trust about your plans, and follow local laws and travel advice.",
+      "Any trip, payment, or agreement between users is solely between those users. We are not a party to it and are not responsible for it.",
     ],
   },
   {
     id: "acceptable-use",
-    heading: "6. Acceptable use",
-    paragraphs: ["When using WanderMatch, you must not:"],
+    heading: "5. Acceptable use",
+    paragraphs: ["When using WanderMatch you agree not to:"],
     items: [
-      "Harass, threaten, stalk, discriminate against, defraud, exploit, or intimidate another user.",
-      "Share unlawful, abusive, deceptive, defamatory, sexually exploitative, or otherwise harmful material.",
-      "Post another person's private information, images, or messages without a lawful basis or appropriate permission.",
-      "Impersonate another person, misrepresent a trip, or use the service to facilitate scams or unsafe activity.",
-      "Attempt unauthorized access, interfere with the service, distribute malware, scrape data unlawfully, or disrupt other users' access.",
-      "Use the service in violation of applicable laws or the rights of others.",
+      "Harass, threaten, impersonate, defraud, or discriminate against anyone, or send spam or unsolicited promotions.",
+      "Post unlawful, hateful, violent, sexually explicit, or misleading content, or content that infringes someone else’s rights.",
+      "Share other people’s personal information without their permission.",
+      "Use the service to organize illegal activities or to exploit or endanger anyone.",
+      "Try to access accounts, chats, or data that are not yours, bypass security or permissions, overload the service, or run automated scraping or attacks.",
+      "Upload malicious files, or images you do not have the right to use.",
     ],
   },
   {
-    id: "shared-trips-and-messages",
-    heading: "7. Shared trips, roles, and messages",
+    id: "content",
+    heading: "6. Your content",
     paragraphs: [
-      "Trip owners and members may have different permissions. Owners can manage their trips and membership; other members may have viewer or editor permissions according to the role assigned to them. Your access may change if the owner changes your role, removes you, or deletes the trip.",
-      "Content placed in a shared trip, group channel, or direct conversation may be seen by its intended participants and may be copied or saved by them. Messages are stored by the application and are not described by this project as end-to-end encrypted. Do not use chat as a confidential storage service.",
-      "You are responsible for the invitations you send and for respecting other users' decisions about whether to join, leave, or communicate. The operator may restrict access to content or accounts when reasonably necessary to enforce these terms or protect users.",
+      "You keep ownership of the content you post, including your profile, trips, itineraries, images, and messages. By posting it, you give us a non-exclusive, worldwide, royalty-free license to store, display, and transmit it only as needed to operate WanderMatch, for example to show your public trip to other users or deliver your messages.",
+      "You are responsible for your content and confirm that you have the right to post it. Content marked public, such as public trips and your public profile, can be seen by other signed-in users.",
     ],
   },
   {
-    id: "third-party-services",
-    heading: "8. Third-party services and links",
+    id: "moderation",
+    heading: "7. Moderation and enforcement",
     paragraphs: [
-      "The service may offer social sign-in or rely on external infrastructure providers. Those services are governed by their own terms and privacy notices. WanderMatch is not responsible for third-party websites, services, content, availability, or actions. Review third-party terms before using them.",
+      "Administrators and moderators may remove content, restrict features, suspend, or delete accounts that break these terms or put others at risk. Suspensions can be temporary or permanent depending on how serious the violation is. We will try to explain the reason, but we may act immediately when safety or security is at stake.",
+      "Trip organizers can manage their own trips, including accepting, refusing, or removing members and assigning roles inside the trip.",
     ],
   },
   {
-    id: "availability-and-changes",
-    heading: "9. Availability and changes",
+    id: "ip",
+    heading: "8. Our intellectual property",
     paragraphs: [
-      "The operator may update, suspend, or discontinue parts of WanderMatch to maintain, secure, or improve the service. The operator does not guarantee uninterrupted availability, error-free operation, permanent storage, or that every feature will always be available.",
-      "You should keep copies of important travel information outside the application. Do not rely on WanderMatch as the only copy of an itinerary, reservation, or emergency plan.",
+      "The WanderMatch name, design, and source code belong to the project team, except for third-party components that are licensed under their own terms. You may not copy, resell, or exploit the service beyond personal, non-commercial use without permission.",
     ],
   },
   {
-    id: "suspension-and-termination",
-    heading: "10. Suspension and termination",
+    id: "third-party",
+    heading: "9. Third-party services",
     paragraphs: [
-      "You may stop using the service at any time. The operator may suspend or restrict an account or content where it reasonably believes there has been a breach of these terms, a security risk, unlawful activity, or harm to another user or the service. Where appropriate, the operator should provide notice and an opportunity to address the issue.",
-      "Stopping use of the service does not automatically remove every stored record. Information may remain subject to the Privacy Policy, applicable law, and the operator's retention and backup procedures.",
+      "WanderMatch uses third-party services such as Google for optional sign-in and Google Fonts for typography. Your use of those services is subject to their own terms and privacy policies. We are not responsible for them.",
     ],
   },
   {
-    id: "disclaimers-and-liability",
-    heading: "11. Disclaimers and liability",
+    id: "availability",
+    heading: "10. Availability and changes to the service",
     paragraphs: [
-      "To the extent permitted by applicable law, WanderMatch is provided on an 'as available' basis. The operator does not warrant the accuracy of user-submitted information, the conduct of users, the suitability or safety of a trip, or the availability of third-party travel services.",
-      "To the extent permitted by applicable law, the operator is not responsible for indirect or consequential losses, missed bookings, travel disruption, personal arrangements between users, or actions of other users and third parties. Nothing in these terms excludes liability that cannot lawfully be excluded, including any mandatory consumer or personal-injury rights that apply.",
+      "WanderMatch is a student project provided on an “as is” and “as available” basis. We try to keep it running but do not promise uninterrupted or error-free operation. We may change, pause, or discontinue features or the whole service at any time, and data may be lost despite our efforts, so keep your own copy of anything important.",
     ],
   },
   {
-    id: "privacy-and-updates",
-    heading: "12. Privacy and updates to these terms",
+    id: "liability",
+    heading: "11. Disclaimer and limitation of liability",
     paragraphs: [
-      "The Privacy Policy explains how information is processed and should be read together with these terms. The operator may update these terms when the service or applicable requirements change. The revised date will be shown at the top of this page. Continued use after an update takes effect means you accept the revised terms, to the extent permitted by applicable law. If you do not agree, stop using the service.",
+      "To the maximum extent permitted by law, we do not give warranties of any kind, and we are not liable for indirect or consequential losses, loss of data, or any damage arising from your use of the service, from content or conduct of other users, or from trips and meetings arranged through WanderMatch.",
+      "Nothing in these terms limits any right or liability that cannot be limited by law, such as liability for death or personal injury caused by negligence, or for fraud.",
     ],
   },
   {
-    id: "contact-and-law",
-    heading: "13. Contact and applicable law",
+    id: "termination",
+    heading: "12. Ending your use",
     paragraphs: [
-      "For questions about these terms, contact the WanderMatch deployment operator through the support or contact details published alongside the service. The operator should identify itself and provide a working contact method before making a public deployment available.",
-      "These terms are subject to the mandatory laws that apply to the operator and the user. Any choice of governing law or dispute-resolution venue must be stated by the operator only after confirming the deployment's legal entity, location, and applicable consumer-protection requirements.",
+      "You can stop using WanderMatch at any time and ask the administrators to delete your account. We may suspend or end your access if you break these terms. After an account is deleted, the data linked to it is removed as described in the Privacy Policy. Sections that by their nature should continue, such as liability and intellectual property, remain in effect.",
+    ],
+  },
+  {
+    id: "changes",
+    heading: "13. Changes to these terms",
+    paragraphs: [
+      "We may update these terms when the service changes or the law requires it. The “Last updated” date shows the latest version. If a change is significant, we will notify users in the application. Continuing to use WanderMatch after a change means you accept the new terms.",
+    ],
+  },
+  {
+    id: "law",
+    heading: "14. Governing law and contact",
+    paragraphs: [
+      "These terms are governed by the laws applicable where the project’s administrators are based, and any dispute should first be handled in good faith between the parties. Mandatory consumer rights that apply where you live are not affected.",
+      "For questions, reports of abuse, or account requests, contact the administrators of this WanderMatch instance through the administrator account in the application or the project repository.",
     ],
   },
 ];
@@ -117,8 +119,8 @@ export default function TermsOfService() {
   return (
     <LegalPage
       title="Terms of Service"
-      updatedAt="5 November 2026"
-      intro="These terms explain the rules for using WanderMatch to connect with travelers, create trips, collaborate on itineraries, manage trip groups, and communicate. Please read them before creating an account or joining a trip."
+      intro="These terms set the rules for using WanderMatch. Please read them carefully: they explain what you can expect from us and what we expect from you."
+      updatedAt="November 29, 2026"
       sections={sections}
       otherPage={{ to: "/privacy-policy", label: "Privacy Policy" }}
     />

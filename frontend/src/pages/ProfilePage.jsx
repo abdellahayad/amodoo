@@ -21,7 +21,6 @@ export default function ProfilePage() {
     const [bio, setBio] = useState(user?.bio || '');
     const [country, setCountry] = useState(user?.county || '');
     const [gender, setGender] = useState(user?.gender || '');
-    // const [error, toast.error] = useState('');
     const [uploading, setUploading] = useState(false);
     const [tab, setTab] = useState('profile');
     const [isPasswordModalOpen, setIsPasswordModalOpen] = useState();
@@ -54,6 +53,7 @@ export default function ProfilePage() {
 
             setUser(res.data.user);
             setEditing(false);
+            toast.success("Success!");
         } catch (err) {
             toast.error(err.response?.data?.message || 'Update failed.');
         }
@@ -107,6 +107,7 @@ export default function ProfilePage() {
                 }
             );
             setUser(res.data.user);
+            toast.success("Avatar change Success!");
         }
         catch (err) {
             setAvatarError(err.response?.data?.message || 'Avatar upload failed.');
@@ -254,13 +255,6 @@ export default function ProfilePage() {
                                 </div>
                                 <div>
                                     <label className='block text-xs text-muted-foreground mb-1'>Country</label>
-                                    {/* <input
-                                        value={country}
-                                        onChange={(e) => setCountry(e.target.value)}
-                                        placeholder="Country"
-                                        maxLength={30}
-                                        className='w-full p-2 bg-input border border-border rounded-lg text-sm'
-                                    /> */}
                                     <select onChange={(e) => setCountry(e.target.value)}
                                         placeholder="Country"
                                         value={country}
@@ -364,7 +358,7 @@ export default function ProfilePage() {
 
                                 <button
                                     onClick={() => setIsPasswordModalOpen(true)}
-                                    className='px-3 py-1.5 bg-primary/20 text-primary hover:bg-primary hover:text-primary-foreground rounded-lg text-xs font-medium transition'
+                                    className='px-3 py-1.5 bg-primary text-primary hover:bg-primary/90 text-white  rounded-lg text-xs font-medium transition'
                                 >
                                     Change
                                 </button>
@@ -387,7 +381,7 @@ export default function ProfilePage() {
 
                             <button
                                 onClick={() => setIsTwoFactorModelOpen(true)}
-                                className='px-3 py-1.5 bg-primary/20 text-primary hover:bg-primary hover:text-primary-foreground rounded-lg text-xs font-medium transition'
+                                className='px-3 py-1.5 bg-primary text-white hover:bg-primary/90  rounded-lg text-xs font-medium transition'
                             >
                                 Manage
                             </button>

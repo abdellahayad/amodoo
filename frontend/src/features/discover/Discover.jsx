@@ -9,11 +9,12 @@ import { Navigate } from "react-router-dom"
 export default function DescoverPage() {
   const [pageOption, setPageOption] = useState({ page: 1, total: 10, sortBy: "asc", dest: "all" });
   const [fetchDataValue, setFechData] = useState(true);
-
   const { user } = useAuth();
 
   if (!user)
-    return <Navigate to="/login" replace />;
+        return <Navigate to="/login" replace />;
+
+
   return (
     <div className=" flex   flex-wrap flex-col items-center px-3 md:px-7 mt-3 mb-15 ">
       <div className="md:min-w-md md:w-full lg:min-w-[890px] flex flex-col gap-5">
