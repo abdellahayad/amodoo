@@ -48,6 +48,7 @@ export default function RegisterForm({ onRegisterSuccess }) {
             );
 
             onRegisterSuccess(res.data.user);
+            toast.success("Registration successful!");
         } catch (err) {
 
             if (err.response && err.response.status === 422) {
@@ -157,9 +158,9 @@ export default function RegisterForm({ onRegisterSuccess }) {
                                 className="rounded border-slate-300 text-primary h-4 w-4 accent-primary"
                             />
                             <span className="text-xs text-slate-500">
-                                I agree to the <a href="/terms-of-service" className="text-[#19B69F] hover:underline">
-                                    Terms of Service</a> & <a href="/privacy-policy" className="text-[#19B69F] hover:underline">
-                                    Privacy Policy</a>
+                                I agree to the <Link to="/terms-of-service" className="text-[#19B69F] hover:underline">
+                                    Terms of Service</Link> & <Link to="/privacy-policy" className="text-[#19B69F] hover:underline">
+                                    Privacy Policy</Link>
                             </span>
                         </label>
 

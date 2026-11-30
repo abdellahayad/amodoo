@@ -15,12 +15,9 @@ export default function TwoFactorSetup({ onSuccess }) {
     const { user, setUser } = useAuth();
     const [qrCodeUrl, setQrCodeUrl] = useState(null);
     const [code, setCode] = useState('');
-    // const [error, toast.error] = useState('');
-    const [success, setSuccess] = useState('');
 
     async function handleStartSetup() {
 
-        setSuccess('');
 
         try {
             await axios.get('/sanctum/csrf-cookie', { withCredentials: true });
@@ -41,7 +38,6 @@ export default function TwoFactorSetup({ onSuccess }) {
     async function handleConfirm(e) {
         e.preventDefault();
 
-        setSuccess('');
 
         try {
             const token = getCsrfToken();
@@ -52,7 +48,7 @@ export default function TwoFactorSetup({ onSuccess }) {
                 { withCredentials: true, headers: { 'X-XSRF-TOKEN': token } }
             );
 
-            setSuccess('2FA has been enabled.');
+            toast.success('2FA has been enabled.');
             setQrCodeUrl(null);
             setCode('');
             setUser({ ...user, two_factor_confirmed_at: new Date().toISOString() });
@@ -64,7 +60,6 @@ export default function TwoFactorSetup({ onSuccess }) {
 
     async function handleDisable() {
 
-        setSuccess('');
 
         try {
             await axios.get('/sanctum/csrf-cookie', { withCredentials: true });
@@ -77,7 +72,7 @@ export default function TwoFactorSetup({ onSuccess }) {
             );
 
             setUser({ ...user, two_factor_confirmed_at: null });
-            setSuccess('2FA has been disabled.');
+            toast.success('2FA has been disabled.');
             setTimeout(() => { if (onSuccess) onSuccess; }, 1000)
         } catch (err) {
             toast.error('Could not disable 2FA.');
@@ -86,7 +81,6 @@ export default function TwoFactorSetup({ onSuccess }) {
 
     function handleCancelSetup() {
         setQrCodeUrl(null);
-        setSuccess('');
         setCode('');
 
     }
@@ -167,14 +161,9 @@ export default function TwoFactorSetup({ onSuccess }) {
 
     return (
         <div className='space-y-4 text-center py-2'>
-
-            {/* <div className='flex items-center justify-center w-12 h-12 text-primary bg-primary/10 rounded-full mx-auto'>
-                <ShieldAlert className='w-6 h-6' />
-            </div> */}
-
             <div className='min-h-5 my-1 text-center'>
                 <h3 className='text-lg font-bold text-card-foreground'>Two-Factor Authentication</h3>
-                <p className='text-xs text-muted-foreground mt-0.5'>Add extra security to your account using google authenticator</p>
+                <p className='text-xs text-muted-foreground mt-0.5 mb-4'>Add extra security to your account using google authenticator</p>
             </div>
 
      

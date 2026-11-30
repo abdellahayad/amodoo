@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export default function LegalFooter() {
   return (
-    <footer className="border-t border-border bg-background/80 px-5 py-5 pb-24 md:pb-5">
+    <footer className="border-t border-border bg-background/80 px-5 py-5 pb-24 md:pb-5 fixed bottom-0 left-0 right-0">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-center text-xs text-muted-foreground sm:flex-row sm:text-left">
         <p>© {new Date().getFullYear()} WanderMatch. Plan together, travel smarter.</p>
         <nav aria-label="Legal information" className="flex items-center gap-5">
