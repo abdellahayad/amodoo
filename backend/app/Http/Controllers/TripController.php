@@ -37,10 +37,12 @@ class TripController extends Controller
         ]);
 
         if ($request->hasFile('cover')) {
-            $validated['cover'] = $request->file('cover')->store('trips', 'public'); //call $file->hashName();
+            $validated['cover'] = $request->file('cover')->store('trips', 'public');
         }
 
-        $trip = $request->user()->trips()->create($validated);
+        // create trip
+        $trip = $request->user()->trips()->create($validated);  // create trip
+
         return response()->json(['message' => 'Trip created successfully.', 'data' => $trip], 201);
     }
 

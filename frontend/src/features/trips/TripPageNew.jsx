@@ -5,6 +5,7 @@ import TripCard from "./TripCard";
 import { useAuth } from "../auth/AuthContext";
 import { MapPinCheck } from "lucide-react";
 import { Navigate } from 'react-router-dom';
+import { NavLink } from "react-router-dom";
 
 function TripPageNew() {
     const [tab, setTab] = useState("hosted");
@@ -119,15 +120,22 @@ function TripPageNew() {
                     <div className="col-span-full flex min-h-[300px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center">
                         <MapPinCheck />
                         <h2>No trips here yet</h2>
-                        <p>Start one and it shows up here the moment you publish</p>
+                       
 
-                        {tab === "hosted" && status === "all" && (
+                        {(tab === "hosted") ?  (
                             <button
                                 onClick={() => setShowForm(true)}
                                 className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm"
                             >
                                 Start a trip
                             </button>
+                        ) : (
+                            <NavLink to={`/discover`}
+                                onClick={() => setShowForm(true)} // nzid nav link 
+                                className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm"
+                            >
+                                Join a trip
+                            </NavLink > 
                         )}
                     </div>
                 ) : (
