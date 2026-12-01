@@ -6,7 +6,7 @@ import { Navigate } from 'react-router-dom';
 import { useAuth } from '../../features/auth/AuthContext';
 
 export default function DescoverPage() {
-  const [pageOption, setPageOption] = useState({ page: 1, total: 10, sortBy: "asc", dest: "all" });
+  const [pageOption, setPageOption] = useState({ page: 1, total: 10, sortBy: "asc", dest: "all", search: "" });
   const [fetchDataValue, setFechData] = useState(true);
   const { user } = useAuth();
 
