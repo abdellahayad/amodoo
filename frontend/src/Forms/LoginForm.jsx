@@ -77,6 +77,7 @@ export default function LoginForm({ onLoginSuccess }) {
       );
 
       onLoginSuccess(res.data.user);
+      toast.success("Login success!");
     } catch (err) {
       if (err.response && err.response.data && err.response.data.message) {
         toast.error(err.response.data.message);
@@ -88,7 +89,7 @@ export default function LoginForm({ onLoginSuccess }) {
   }
   if (needsTwoFactor) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-sky-50 to-sky-100 relative text-center ">
+      <div className="min-h-screen bg-linear-to-br from-sky-50 to-sky-100 relative text-center ">
         <div className="flex items-center justify-center min-h-screen px-4">
           <div className="w-full max-w-md bg-white shadow-xl p-10 rounded-lg">
             <h1 className="text-2xl font-bold text-slate-800 mb-2">Two-factor authentication</h1>
@@ -137,7 +138,7 @@ export default function LoginForm({ onLoginSuccess }) {
     );
   }
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-50 to-sky-100 relative">
+    <div className="min-h-screen bg-leanear-to-br from-sky-50 to-sky-100 relative">
 
       <div className="flex items-center justify-center min-h-screen px-4">
 
