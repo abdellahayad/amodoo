@@ -27,3 +27,9 @@ Broadcast::channel('chat.{id1}.{id2}', function ($user, $id1, $id2) {
 });
 
 
+Broadcast::channel(
+    "online",
+    function ($user) {
+        return ["userId" => $user->id];
+    }
+);

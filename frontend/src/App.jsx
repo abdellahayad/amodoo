@@ -25,16 +25,42 @@ import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import PublicProfilePage from "./pages/PublicProfilePage";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { createContext, useContext, useEffect, useState } from "react";
+import Echo from "./services/Echo.jsx"
+import { UsersStatusContext } from "./context/UsersStatusContext.jsx"
 
 function App() {
-
-  const { loading, user } = useAuth();
   const location = useLocation();
+  const { loading, user } = useAuth();
+  const [usersStatus, setUsersStatus] = useState(null);
   const isAdminArea = location.pathname.startsWith("/admin");
+
+  useEffect(
+    () => {
+      if (!user) return;
+      const state = Echo.connector.pusher.connection.state;
+      if (state !== 'connected') {
+        Echo.connect();
+      }
+      Echo.join("online")
+        .here((users) => setUsersStatus(users))
+        .joining((user) => { setUsersStatus((prev) => [...prev, user]) })
+        .leaving((user) => {
+          setUsersStatus((prev) => {
+            const index = prev.indexOf(user.userId);
+            prev.splice(index, 1)
+            return prev.splice(index, 1);
+          })
+        })
+      return () => {
+        Echo.leaveAllChannels();
+        Echo.disconnect();
+      }
+    }, [user])
+
   if (loading) {
     return <div className="p-8 text-center">Loading...</div>;
   }
-
   return (
     <div className="flex min-h-screen">
       {user && !isAdminArea && <Sidebare />}
@@ -71,7 +97,9 @@ function App() {
           />
           <Route path="*" element={<NotFoundPage />} />
           <Route path="/chats" element={<Chat />} />
-          <Route path="/friends" element={<FriendsPage />} />
+
+          <Route path="/friends" element={<UsersStatusContext value={{ usersStatus, setUsersStatus }}><FriendsPage />          </UsersStatusContext>} />
+
           <Route path="/alerts" element={<Alerts />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />

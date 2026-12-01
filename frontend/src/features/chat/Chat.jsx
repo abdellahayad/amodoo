@@ -150,13 +150,13 @@ function Chat() {
                     <button
                         className={`transition duration-500 min-w-1/2 rounded-md  text--gray-300 h-8 flex justify-center items-center  ${chatType == 'user' ? "shadow-md  bg-primary text-card" : "bg-card/20"
                             }`}
-                        onClick={() => {setChatType('user'); setFocused(-1);}}> 
+                        onClick={() => { setChatType('user'); setFocused(-1); }}>
                         Friends
                     </button>
                     <button
                         className={`transition duration-500  min-w-1/2 rounded-md text--gray-300 h-8 flex justify-center items-center  ${chatType == 'channel' ? "shadow-md  bg-primary text-card" : "bg-card/20"
                             }`}
-                        onClick={() => {setChatType('channel'); setFocused(-1)}}>
+                        onClick={() => { setChatType('channel'); setFocused(-1) }}>
                         Channels
                     </button>
                 </div>
@@ -197,7 +197,7 @@ function Chat() {
                     onClick={() => { responsive == 'chat' ? setResponsive("list") : setResponsive('chat') }}
                 />
                 {Messages ? (
-                    <HalfTwoView data={Messages} chatType={chatType} target={target} newMessage={newMessae} metadata={metadata}/>
+                    <HalfTwoView data={Messages} chatType={chatType} target={target} newMessage={newMessae} metadata={metadata} />
                 ) : (
                     <div className="hidden md:flex flex-1 flex-col items-center justify-center px-8 text-center h-full">
                         <div className="mb-5 grid size-20 place-items-center rounded-xl from-primary bg-primary text-primary-foreground shadow-xl shadow-primary/50">
