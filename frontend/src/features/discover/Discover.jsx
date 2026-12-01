@@ -3,8 +3,8 @@ import DiscoverSelection from "./DiscoverSelection.jsx";
 import DiscoverTrips from "./DiscoverTrips.jsx";
 import AdvancedSearch from "./AdvancedSearch.jsx"
 import { useState } from "react";
-import { useAuth } from "../auth/AuthContext";
-import { Navigate } from "react-router-dom"
+import { Navigate } from 'react-router-dom';
+import { useAuth } from '../../features/auth/AuthContext';
 
 export default function DescoverPage() {
   const [pageOption, setPageOption] = useState({ page: 1, total: 10, sortBy: "asc", dest: "all" });
@@ -13,6 +13,7 @@ export default function DescoverPage() {
 
   if (!user)
         return <Navigate to="/login" replace />;
+
 
 
   return (

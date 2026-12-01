@@ -13,7 +13,7 @@ const footerLinks = {
   ],
   Legal: [
     { label: 'Privacy Policy', to: '/privacy-policy' },
-    { label: 'Terms of Service', to: '/terms' },
+    { label: 'Terms of Service', to: '/terms-of-service' },
   ],
 };
 
