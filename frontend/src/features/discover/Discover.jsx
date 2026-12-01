@@ -1,5 +1,4 @@
 import DiscoverTitle from "./DiscoverTitle.jsx";
-import DiscoverSelection from "./DiscoverSelection.jsx";
 import DiscoverTrips from "./DiscoverTrips.jsx";
 import AdvancedSearch from "./AdvancedSearch.jsx"
 import { useState } from "react";

@@ -50,7 +50,6 @@ export default function TripCard({ Trip }) {
             {Trip.startDate.slice(0, 10)} → {Trip.endDate.slice(0, 10)}
           </span>
         </p>
-        {console.log("trip is full : ", Trip.isFull)}
         <TripButtons tripId={Trip.id} userStatus={Trip.userStatus} tripType={Trip.visibility} isFull={Trip.isFull}/>
       </div>
     </div>
