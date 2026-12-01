@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useContext } from 'react'
 import axios from 'axios';
 import HalfOneView from './HalfOneView';
 import HalfTwoView from './HalfTwoView';
@@ -7,7 +7,7 @@ import HalfOneViewUser from './HalfOneViewUser';
 import { useAuth } from '../auth/AuthContext';
 import { Navigate } from 'react-router-dom';
 import Echo from "../../services/Echo"
-
+import { UsersStatusContext } from '../../context/UsersStatusContext';
 function Chat() {
 
     const [channels, setChannels] = useState([]);
@@ -21,11 +21,19 @@ function Chat() {
     const [responsive, setResponsive] = useState("list");
     const [metadata, setMetadata] = useState([]);
     const [focused, setFocused] = useState(-1);
-
+    const { usersStatus } = useContext(UsersStatusContext);
     const { user } = useAuth();
     if (!user)
         return <Navigate to="/login" replace />;
 
+    function isUserOnline(userId) {
+        if (!usersStatus)
+            return false;
+        for (let i = 0; i < usersStatus.length; i++)
+            if (usersStatus[i].userId == userId)
+                return true;
+        return false;
+    }
     useEffect(() => {
 
         if (target === undefined) return;
@@ -165,10 +173,9 @@ function Chat() {
                         <HalfOneView data={v} key={v.id} focused={focused}
                             onClick={() => { setFetchChat(true); setTarget(v.id); setResponsive("chat"); setMetadata(v); setFocused(v.id) }} />
                     ))}
-
                 {chatType === "user" &&
                     friendList.map((v) => (
-                        <HalfOneViewUser data={v} key={v.id} focused={focused}
+                        <HalfOneViewUser data={v} key={v.id} focused={focused} online={isUserOnline(v.friend_id)}
                             onClick={() => { setFetchChat(true); setTarget(v.friend_id); setResponsive("chat"); setMetadata(v); setFocused(v.friend_id) }} />
                     ))}
                 {

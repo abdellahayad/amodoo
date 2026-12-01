@@ -96,9 +96,9 @@ function App() {
             element={user ? <ProfilePage /> : <LandingPage />}
           />
           <Route path="*" element={<NotFoundPage />} />
-          <Route path="/chats" element={<Chat />} />
+          <Route path="/chats" element={<UsersStatusContext value={{ usersStatus, setUsersStatus }}><Chat /></UsersStatusContext>} />
 
-          <Route path="/friends" element={<UsersStatusContext value={{ usersStatus, setUsersStatus }}><FriendsPage />          </UsersStatusContext>} />
+          <Route path="/friends" element={<UsersStatusContext value={{ usersStatus, setUsersStatus }}><FriendsPage /></UsersStatusContext>} />
 
           <Route path="/alerts" element={<Alerts />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
