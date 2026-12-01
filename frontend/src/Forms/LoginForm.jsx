@@ -12,7 +12,6 @@ function getCsrfToken() {
 export default function LoginForm({ onLoginSuccess }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  // const [error, toast.error] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [needsTwoFactor, setNeedsTwoFactor] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -22,8 +21,6 @@ export default function LoginForm({ onLoginSuccess }) {
     if (searchParams.get('2fa') === 'pending')
       setNeedsTwoFactor(true);
   }, [searchParams])
-
-
 
   async function handleSubmit(e) {
     e.preventDefault()

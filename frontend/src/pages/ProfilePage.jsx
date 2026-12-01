@@ -19,7 +19,7 @@ export default function ProfilePage() {
     const [editing, setEditing] = useState(false);
     const [name, setName] = useState(user?.name || '');
     const [bio, setBio] = useState(user?.bio || '');
-    const [country, setCountry] = useState(user?.county || '');
+    const [country, setCountry] = useState(user?.country || '');
     const [gender, setGender] = useState(user?.gender || '');
     const [uploading, setUploading] = useState(false);
     const [tab, setTab] = useState('profile');
@@ -441,7 +441,6 @@ export default function ProfilePage() {
                     </div>
                 </div>
             )}
-
         </div>
     );
 }   
