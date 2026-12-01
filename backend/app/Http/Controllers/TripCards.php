@@ -73,13 +73,15 @@ class TripCards extends Controller
      * Display the specified resource.
      */
 
-    private function getOnePageTrips($page, $total, $sortBy, $dest)
+    private function getOnePageTrips($page, $total, $sortBy, $dest, $search)
     {
         $trips = Trip::orderBy('created_at', $sortBy)->skip(($page - 1) * $total)
             ->limit($total)
             ->where("owner_id", "!=", auth()->id());
 
-        
+        if (!empty($search))
+            $trips->where("title", "like", "%$search%");
+
         if ($dest != "all")
             $trips->where("destination", $dest);
         return $trips->get();
@@ -89,11 +91,20 @@ class TripCards extends Controller
     {
         // add a filter here
         $trips = array();
+
         $page = (int) $id;
+        $validated = $request->validate([
+            'search' => "nullable|string|min:1|max:255",
+            'dest' => 'string|min:3|max:255',
+            'sortBy' => 'string|in:asc,desc',
+            'total' => 'integer|in:10,20,30',
+        ]);
+
         $totalCards = $request->query("total");
         $dest = $request->query("dest");
         $sortBy = $request->query("sortBy");
-        $tripModel = $this->getOnePageTrips($page, $totalCards, $sortBy, $dest);
+        $search = (string)$request->query("search");
+        $tripModel = $this->getOnePageTrips($page, $totalCards, $sortBy, $dest, $search);
         $length = $tripModel->count();
         if ($length == 0) {
             $trips["length"] = $length;

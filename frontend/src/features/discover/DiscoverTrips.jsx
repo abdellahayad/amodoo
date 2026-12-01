@@ -8,12 +8,12 @@ export default function DiscoverTrips({ pageOption, setPageOption, fetchDataValu
 
   async function fetchData(pageOption) {
 
-    let { page, total, sortBy, dest, op } = pageOption;
+    let { page, total, sortBy, dest, op, search } = pageOption;
     setFechData(false);
 
     try {
       let Fullfiled = await axios.get(
-        `/api/trip/cards/${page}?total=${total}&sortBy=${sortBy}&dest=${dest}`,
+        `/api/trip/cards/${page}?total=${total}&sortBy=${sortBy}&dest=${dest}&search=${search}`,
       );
 
       if (Fullfiled.data.length === 0 && op !== undefined) {
@@ -23,7 +23,7 @@ export default function DiscoverTrips({ pageOption, setPageOption, fetchDataValu
         setResponse(Fullfiled);
 
     } catch (e) {
-      console.log(e);
+      // console.log(e);
     }
 
   }
