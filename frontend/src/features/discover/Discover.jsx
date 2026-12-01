@@ -15,7 +15,6 @@ export default function DescoverPage() {
         return <Navigate to="/login" replace />;
 
 
-
   return (
     <div className=" flex   flex-wrap flex-col items-center px-3 md:px-7 mt-3 mb-15 ">
       <div className="md:min-w-md md:w-full lg:min-w-[890px] flex flex-col gap-5">
