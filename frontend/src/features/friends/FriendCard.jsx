@@ -2,13 +2,16 @@ import { Trash, User, UserX, UserCheck } from "lucide-react";
 import axios from "axios"
 import { useAuth } from "../auth/AuthContext";
 import { NavLink } from "react-router-dom";
-
+import Echo from "../../services/Echo"
+import { useContext, useEffect, useState } from "react"
+import { UsersStatusContext } from "../../context/UsersStatusContext";
 
 
 function buttonPendingFriends() {
 
 }
 export default function FriendCard({ friendData, pending = false, setFriends }) {
+  const { usersStatus, setUsersStatus } = useContext(UsersStatusContext);
   const classValue = "px-4 py-[0.5rem] rounded-sm";
   const { user } = useAuth();
   let profileLink = `/profile/${friendData.friend_id}`
@@ -76,31 +79,41 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
     </div>)
   }
 
-  
+
+  let onlineCard = <div className="flex items-center text-xs text-slate-400">
+    <span className="inline-block w-[4px] h-[4px] md:w-[7px] md:h-[7px]  select-none rounded-full object-cover bg-red-600 mr-1"></span>
+    offline
+  </div>
+
+  if (usersStatus) {
+    for (let i = 0; i < usersStatus.length; i++) {
+      let userId = usersStatus[i].userId;
+      if (userId === friendData.friend_id)
+        onlineCard = <div className="flex items-center text-xs text-green-600">
+          <span className="inline-block w-1 h-1 md:w-1.75 md:h-1.75  select-none rounded-full object-cover bg-green-600 mr-1"></span>
+          online
+        </div>
+    }
+  }
   return (
-    <div className="flex box-sizing">
+    <div className="flex   p-2  rounded-sm hover:bg-slate-200" >
       <img src={friendData.avatar ?
         friendData.avatar.startsWith("https") ?
           friendData.avatar
           : "/storage/" + friendData.avatar
         : "../../../public/images/default-avatar.png"
       }
-        className="w-[40px] h-[40px] md:w-[48px] md:h-[48px] select-none
+        className=" w-[40px] h-[40px] md:w-[48px] md:h-[48px] select-none
         border border-primary self-start rounded-full object-cover"
       ></img>
       <div className="flex w-full flex-col">
         <div className="flex ">
           <div className="self-start ml-5">
-            <p className="text-start font-bold text-sm md:text-md">{friendData.friend_name}</p>
-            <p className="text-start text-xs">
-              <span className="inline-block w-[4px] h-[4px] md:w-[7px] md:h-[7px]  select-none rounded-full object-cover bg-green-400 mr-1"></span>
-              (online not implement)
-            </p>
+            <p className="text-start font-bold text-sm md:text-base">{friendData.friend_name}</p>
+            {onlineCard}
           </div>
           {pending === true ? ButtonPending() : ButtonFriends()}
-
         </div>
-        {/* <hr className="w-full bg-black mt-3"></hr> */}
       </div>
     </div>
   );
