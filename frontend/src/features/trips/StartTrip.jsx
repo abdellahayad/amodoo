@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from 'axios'
 import cities from '../../data/cities.json'
+import { toast } from "react-toastify";
 
 function StartTrip(props){
 
@@ -55,10 +56,12 @@ function StartTrip(props){
             setImgLoadError("");
             props.onCreate();
             props.cancelClick();
+            toast.success("Trip Created Successfully")
         } catch (err) {
             console.log(err.response?.data || err.message);
             setHide(false);
             setImgLoadError(err.response?.data.message);
+            toast.error(err.response.data.message);
         }
     }
 
