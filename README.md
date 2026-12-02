@@ -30,12 +30,11 @@ The application containers provide PHP 8.3, Node.js 22, MySQL 8.4, and Nginx 1.2
 
 1. Clone the repository and change into its root directory.
 2. Create a root-level `.env` file for Docker Compose, copy the .env.example . 
-3. Create `backend/.env` for Laravel. This file is also ignored and is not included in a fresh clone. Set the application values (`APP_NAME`, `APP_ENV`, `APP_KEY`, `APP_DEBUG`, `APP_URL`), database values matching the root `.env` (with `DB_HOST=db`), and the session, cache, queue, and broadcasting settings required by the app. Set the Reverb application credentials to match the Reverb service in `docker-compose.yml`. After the containers start, generate an application key with `make artisan cmd="key:generate"` if you did not set `APP_KEY` beforehand.
-4. Configure Vite's Reverb connection in `frontend/.env.local`: set `VITE_API_URL=/api`, `VITE_REVERB_HOST=localhost`, `VITE_REVERB_PORT` to the HTTPS `APP_PORT` (default `8080`), and `VITE_REVERB_APP_KEY` to the same key used by the Reverb service. These values are used by the browser to connect through Nginx.
-5. Start the stack and initialize the database:
+3. Create `backend/.env` for Laravel. This file is also ignored and is not included in a fresh clone. Copy backend/.env.example to backend/.env, then configure the required environment variables .
+4. Start the stack and initialize the database:
 
    ```sh
-   make run
+   make
    ```
 
    This builds the containers, creates a self-signed localhost certificate when needed, starts the services, links Laravel storage, and runs migrations and seeders.
@@ -66,25 +65,38 @@ The application consists of the `frontend`, `backend`, `db`, `nginx`, `queue`, `
 
 ### Use of AI
 
-AI assistance was used to help prepare this README by summarizing repository configuration and implementation details. The project code, individual AI-assisted tasks, and the parts of the implementation reviewed or written with AI assistance should be confirmed by the team and documented here accurately before submission. Do not claim AI was or was not used for code based on this README draft alone.
+AI assistance was used to help prepare this README by summarizing repository configuration and implementation details, and AI assistance was used to help understand technical concepts, clarify implementation details, and support testing and debugging, with AI serving as a learning and support tool.
 
 ## Team Information
 
-The repository identifies the four team members but does not document individual role assignments. Confirm each person's actual roles and responsibilities before evaluation.
-
 | Team member | Role(s) | Responsibilities |
 | --- | --- | --- |
-| aayad | To be confirmed | Add assigned role(s), such as PO, PM, Tech Lead, or Developer, and a brief description of actual responsibilities. |
-| abnaji-e | To be confirmed | Add assigned role(s), such as PO, PM, Tech Lead, or Developer, and a brief description of actual responsibilities. |
-| mohidbel | To be confirmed | Add assigned role(s), such as PO, PM, Tech Lead, or Developer, and a brief description of actual responsibilities. |
-| yadib | To be confirmed | Add assigned role(s), such as PO, PM, Tech Lead, or Developer, and a brief description of actual responsibilities. |
+| yadib | Product Owner (PO), Developer | Maintains the product backlog, Makes decisions on features and priorities, validates completed work, Communicates with stakeholders (evaluators, peers). |
+| aayad | Project Manager (PM) / Developer | Organizes team meetings and planning sessions, Tracks progress and deadlines, Ensures team communication, Manages risks and blockers. |
+| mohidbel | Developer | Write code for assigned features, Participates in code reviews, Test their implementations, and documents development work. |
+| abnaji-e | Developer | Write code for assigned features, Participates in code reviews, Test their implementations, and documents development work. |
+
+**Note:** All team members contribute to development, testing, and code reviews. Technical decisions are discussed and agreed upon by the team.
 
 ## Project Management
 
-- **Version control:** Git is used in this repository.
-- **Task distribution and meetings:** The repository does not record how tasks were divided or what meeting cadence the team used. Add the actual workflow here.
-- **Planning tools:** Not identifiable from the checked-in project files. Name the issue tracker or planning board used, if any.
-- **Communication:** Not identifiable from the checked-in project files. Add the team's actual communication channels.
+### Task Distribution and Meetings
+- Tasks were distributed among team members according to project requirements and individual responsibilities.
+- The team regularly meets at **1337 (E3)** to discuss progress, coordinate development, review completed tasks, and solve problems.
+- Team members collaborate to ensure tasks are completed and project deadlines are respected.
+
+### Project Management Tools
+- **Discord:** Used to organize team communication and coordinate project activities through dedicated channels:
+  - `#rules`: Team rules and guidelines.
+  - `#general`: General discussions and announcements.
+  - `#tasks`: Task assignments and progress updates.
+  - `#problems`: Reporting technical issues and discussing solutions.
+  - `#announcement`: Announce the meetings and deadlines.
+- **Git and GitHub:** Used for version control, collaboration, code reviews, and managing project changes.
+
+### Communication
+- **Discord:** Main communication platform for online discussions and coordination.
+- **1337 (E3):** Regular face-to-face meetings to discuss project progress and resolve technical problems.
 
 ## Technical Stack
 
@@ -98,79 +110,113 @@ The repository identifies the four team members but does not document individual
 | Web server and containers | Nginx 1.27, Docker Compose | Nginx routes frontend/API/WebSocket traffic; Compose starts the multi-service development environment. |
 | Other frontend libraries | Axios, Radix UI, Lucide React, SweetAlert2, qrcode.react | HTTP requests, accessible UI primitives, icons, dialogs/alerts, and QR code rendering. |
 
-These are the major technologies declared in the project manifests and Compose configuration. The database choice rationale describes the schema and local setup; confirm any additional team-specific decision criteria before submission.
 
 ## Database Schema
 
-The database is relational. The main relationships are:
-
-```mermaid
-erDiagram
-	USERS ||--o{ TRIPS : owns
-	USERS ||--o{ TRIP_MEMBERS : joins
-	TRIPS ||--o{ TRIP_MEMBERS : has
-	TRIPS ||--o{ ITINERARY_ITEMS : contains
-	USERS ||--o{ FRIENDS : connects
-	USERS ||--o{ FRIENDS_REQUESTS : sends_or_receives
-	TRIPS ||--o| CHANNELS : has
-	USERS ||--o{ CHANNEL_MEMBERS : joins
-	CHANNELS ||--o{ CHANNEL_MEMBERS : includes
-	CHANNELS ||--o{ MESSAGES : contains
-	USERS ||--o{ MESSAGES : sends
-	USERS ||--o{ NOTIFICATIONS : receives
-```
-
-Core tables and representative fields (types use Laravel migration terminology):
-
-| Table | Key fields and relationships |
-| --- | --- |
-| `users` | `id` (primary key), `name` and `email` (strings; email is unique), `password` (string), timestamps. Later migrations add profile, OAuth, two-factor, and ban fields. |
-| `trips` | `id`, `title`, `destination`, `visibility`, `stat`, and `cover` (strings), `crew` and `day_number` (integers), optional `start_date` and `end_date` (dates), `owner_id` (foreign key to `users`). |
-| `trip_members` | `trip_id` and `user_id` (foreign keys), `role` and `status` (enums); unique pair per trip and user. |
-| `itinerary_items` | `trip_id` (foreign key), `day_number` (integer), `location_name` and `detail` (strings), optional `start_time` (time). |
-| `friends`, `friends_requests` | User references for friend relationships and pending requests; `friends` has `user_id` and `friend_id` foreign keys to `users`. |
-| `channels`, `channel_members`, `messages` | Trip-linked channels, user/channel memberships, and channel messages. `channels.trip_id` is unique; memberships and messages link users to conversations. |
-| `notifications` | User-facing notification records associated with users. |
-| Supporting tables | Laravel authentication/session, password reset, job/queue, cache, personal access token, and role/permission tables. |
-
-The relationships shown are derived from migrations and models. Consult `backend/database/migrations/` for the complete field definitions and indexes.
+// add schema and relationship table
 
 ## Features List
 
 | Feature | Functionality | Individual contributor(s) |
 | --- | --- | --- |
-| Authentication and account security | Registration, login, password recovery, optional two-factor authentication, and profile management. | Team attribution to be confirmed. |
-| Trip discovery and management | Browse and manage trips, and view trips a user has joined. | Team attribution to be confirmed. |
-| Invitations and trip membership | Invite users, manage trip members, and represent owner/member/moderator roles and membership status. | Team attribution to be confirmed. |
-| Shared itinerary | Create, update, list, and delete itinerary items for a trip. | Team attribution to be confirmed. |
-| Friends | Send friend requests and manage friend relationships. | Team attribution to be confirmed. |
-| Chat and channels | Create/manage channels and members, and send/read messages. | Team attribution to be confirmed. |
-| Notifications | View, create, and remove notifications. | Team attribution to be confirmed. |
-| Administration | View dashboard data and manage users, bans, trips, and trip members. | Team attribution to be confirmed. |
-| Real-time infrastructure | Run Laravel Reverb and queue workers for broadcast/background work. | Team attribution to be confirmed. |
+| Authentication and account security | Registration, login, password recovery, optional two-factor authentication, and profile management. |  aayad |
+| Trip discovery and management | Browse and manage trips, and view trips a user has joined. | all members |
+| Invitations and trip membership | Invite users, manage trip members, and represent owner/member/moderator roles and membership status. | yadib & mohidbel |
+| Shared itinerary | Create, update, list, and delete itinerary items for a trip. | mohidbel |
+| Friends | Send friend requests and manage friend relationships. | abnaji-e & yadib |
+| Chat and channels | Create/manage channels and members, and send/read messages. | abnaji-e |
+| Notifications | View, create, and remove notifications. | abnaji-e |
+| Administration | View dashboard data and manage users, bans, trips, and trip members. | mohidbel |
+| Real-time infrastructure | Run Laravel Reverb and queue workers for broadcast/background work. | yadib |
+| Oauth 2.0 | Additional authentication methods. | aayad |
 
-This list reflects routes and components present in the repository; confirm which features are complete and replace the contributor notes with verified ownership.
 
 ## Modules
 
-The repository does not include the team's selected ft_transcendence module list or the official Major/Minor classification. The implementation areas below are visible in the code, but they must not be treated as the team's confirmed module selections or point total.
+The following table presents the modules selected by the team for the ft_transcendence project, their official classification, point values, implementation responsibilities, and assigned team members.
 
 | Module selected for evaluation | Classification | Points | Implementation | Team member(s) |
-| --- | --- | ---: | --- | --- |
-| Add each officially selected module | Major or Minor | 2 or 1 | Describe the actual implementation and evidence in this repository. | Confirm owner(s). |
+|---|---|---:|---|---|
+| Frontend and Backend Frameworks | Major | 2 | React for the frontend and Laravel for the backend. | All team members |
+| ORM for the Database | Minor | 1 | Laravel Eloquent ORM for database operations and relationships. | All team members |
+| Real-time Features | Major | 2 | Real-time communication using WebSockets or similar technology, including connection management and message broadcasting. | yadib |
+| Advanced Search | Minor | 1 | Search functionality with filters, sorting, and pagination. | yadib |
+| User Interaction | Major | 2 | Chat system, user profiles, and friends system (adding, removing, and listing friends). | abnaji-e  |
+| Standard User Management and Authentication | Major | 2 | User profile management, avatar uploads, default avatars, profile pages, friends functionality, and online status. | aayad |
+| Remote Authentication (OAuth 2.0) | Minor | 1 | Authentication through external providers such as Google, GitHub, or 42. | aayad |
+| Two-Factor Authentication (2FA) | Minor | 1 | A complete two-factor authentication system to improve account security. | aayad |
+| Advanced Permissions System | Major | 2 | User CRUD operations, role management (admin, user, guest, moderator), and role-based access control. | mohidbel |
+| Organization System | Major | 2 | Creating, editing, and deleting organizations, managing organization members, and controlling actions within organizations. | mohidbel |
 
-**Confirmed module point total:** pending the team's official module selection. Use 2 points per Major module and 1 point per Minor module, as required by the evaluation brief.
+### Team Responsibilities
 
-## Individual Contributions
+**All Team Members**
+- Major: Use a frontend framework (React) and a backend framework (Laravel).
+- Minor: Use an ORM (Laravel Eloquent) for database operations.
 
-Individual contributions, feature ownership, and challenges are not recorded in the source tree. Complete this section with the team's verified account; the entries below intentionally avoid assigning unverified work.
+**yadib**
+- Major: Implement real-time features.
+- Minor: Implement advanced search with filters, sorting, and pagination.
 
-| Team member | Specific contributions and components | Challenge and resolution |
-| --- | --- | --- |
-| yadib | PO, devlopper | To be completed by the team. |
-| aayad | PM , devlopper. | To be completed by the team. |
-| mohidbel | TC, devlopper. | To be completed by the team. |
-| abnaji-e | devlopper. | To be completed by the team. |
+**abnaji-e**
+- Major: Implement user interaction features, including chat, profiles, and friends management.
 
-## License
+**aayad**
+- Major: Implement standard user management and authentication.
+- Minor: Implement OAuth 2.0 remote authentication.
+- Minor: Implement a complete 2FA system.
+
+**mohidbel**
+- Major: Implement the advanced permissions system.
+- Major: Implement the organization system, including organization management and membership.
+
+### Point Summary
+
+| Classification | Number of Modules | Points |
+|---|---:|---:|
+| Major | 6 | 12 |
+| Minor | 4 | 4 |
+| **Total** | **10** | **16** |
+
+
+# Individual Contributions
+
+The project was developed collaboratively, with each team member taking responsibility for specific modules and features. Responsibilities were distributed according to the selected modules, while team members also collaborated during integration, testing, and debugging.
+
+## 1. yadib
+
+**Assigned modules:** Real-time Features, Advanced Search, and Friends System.
+
+**Contributions:**
+
+**Challenges and solutions:**
+
+
+## 2. abnaji-e
+
+**Assigned module:** User Interaction
+
+**Contributions:**
+
+
+**Challenges and solutions:**
+
+
+## 3. aayad
+
+**Assigned modules:** Standard User Management, OAuth 2.0, and Two-Factor Authentication.
+
+**Contributions:**
+
+
+**Challenges and solutions:**
+
+
+## 4. mohidbel
+**Assigned modules:** 
+
+**Contributions:**
+
+
+**Challenges and solutions:**
 
