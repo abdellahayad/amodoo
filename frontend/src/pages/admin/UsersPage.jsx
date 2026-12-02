@@ -158,7 +158,7 @@ const canManageUsers = (isAdmin || isModerator);
     <div className="space-y-6">
       <div>
         <p className="mb-2 text-sm text-slate-500">
-          WanderMatch / Admin
+          Amodoo / Admin
         </p>
 
         <h1 className="text-3xl font-semibold text-slate-900">

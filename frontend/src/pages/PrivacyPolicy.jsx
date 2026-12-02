@@ -1,3 +1,4 @@
+
 import LegalPage from "./LegalPage";
 
 const sections = [
@@ -5,110 +6,118 @@ const sections = [
     id: "who-we-are",
     heading: "1. Who we are",
     paragraphs: [
-      "amodoo is a social trip-planning web application that lets people create trips, build itineraries, find travel companions, and chat. It was built by a student team as part of the 42 curriculum and is operated by that team (“we”, “us”). This policy explains what personal data we collect, why, and what choices you have.",
-      "You can reach us through the administrators of this amodoo instance, using the administrator account shown in the application or the contact details of the project repository.",
+      "amodoo is a collaborative trip-planning web application that allows users to create trips, organize itineraries, discover travel companions, manage friendships, and communicate through direct and group messages. It was developed by a student team as part of the 42 curriculum.",
+      "In this policy, 'we', 'us', and 'our' refer to the team responsible for developing and operating amodoo. You can contact us through our project repository: [https://github.com/abdellahayad/WanderMatch].",
     ],
   },
   {
     id: "data-we-collect",
     heading: "2. Data we collect",
-    paragraphs: ["We only collect data that the application needs in order to work:"],
+    paragraphs: ["We collect information necessary to provide and maintain our services:"],
     items: [
-      "Account data: your name, email address, username, and password. Passwords are never stored in readable form; only a salted hash is kept.",
-      "Profile data you choose to add: avatar, biography, country, and gender.",
-      "Sign-in with Google: if you use Google sign-in, we receive your name, email address, profile picture, and your Google account identifier. We never receive your Google password.",
-      "Two-factor authentication: if you enable it, we store an encrypted secret used to verify your one-time codes.",
-      "Trip data: trip title, destination, dates, group size, visibility, cover image, itinerary activities, and the members of each trip with their role and status.",
-      "Social data: friend requests, friend connections, and notifications about activity related to you.",
-      "Messages: the content of direct and group messages you send, with sender, recipient or channel, and time.",
-      "Technical data: session cookies, and information the server keeps for sessions and security, such as IP address and browser type.",
+      "Account information: your name, email address, username, and password. Passwords are stored as secure hashes and are not kept in readable form.",
+      "Profile information: your avatar, biography, country, and gender, when provided.",
+      "Google authentication: if you sign in using Google, we receive information such as your name, email address, profile picture, and Google account identifier. We do not receive your Google password.",
+      "Two-factor authentication: if you enable two-factor authentication, we store an encrypted secret used to verify your authentication codes.",
+      "Trip information: trip titles, destinations, dates, group size, visibility settings, cover images, itineraries, activities, members, roles, and membership statuses.",
+      "Social information: friend requests, friendships, and notifications related to your activity.",
+      "Messages: direct and group messages you send, including their content, sender, recipient or group, and timestamps.",
+      "Technical information: session cookies, IP addresses, browser information, and other information required for security and application operation.",
     ],
   },
   {
     id: "how-we-use-data",
     heading: "3. Why we use your data",
     items: [
-      "To create and secure your account, sign you in, and keep you signed in.",
-      "To let you create trips, manage itineraries, invite members, and discover other trips.",
-      "To deliver messages, friend requests, and notifications in real time.",
-      "To send you an email containing a verification code when you ask to reset your password.",
-      "To protect the service, prevent abuse, enforce our Terms of Service, and fix errors.",
+      "To create and manage your account and authenticate your identity.",
+      "To allow you to create trips, manage itineraries, invite members, and discover other trips.",
+      "To manage friendships, friend requests, and user interactions.",
+      "To deliver direct messages, group messages, and notifications.",
+      "To send password recovery and verification emails when requested.",
+      "To protect the application, prevent abuse, enforce our rules, and resolve technical issues.",
     ],
-    paragraphs: ["We do not sell your data, we do not show advertising, and we do not use your data for profiling or automated decisions."],
+    paragraphs: [
+      "We do not sell your personal data or use it for advertising. We do not use analytics tools or advertising trackers.",
+    ],
   },
   {
     id: "what-others-see",
     heading: "4. What other users can see",
     paragraphs: [
-      "Your public profile shows your name, username, avatar, biography, country, gender, and the date you joined. Your email address and password are never shown to other users.",
-      "Trips marked public are listed for other signed-in users, including the title, destination, cover image, and the name and avatar of the organizer. Itineraries, member lists, and trip chats are visible only to the trip’s accepted members.",
-      "Direct messages are visible to you and the person you wrote to. Group messages are visible to the members of that trip chat. Messages are stored on our server and are not end-to-end encrypted, so do not share passwords, payment details, or identity documents in chats.",
-      "Administrators and moderators of this instance can see account details and trip information when needed to run and protect the service.",
-    ],
+      "Only authenticated users can access user profiles and trip information.",
+      "Your profile information, including your name, email address, username, avatar, biography, country, and gender, is visible to other authenticated users.",
+      "Both public and private trips are visible to authenticated users. The visibility setting determines how users can join a trip, not whether they can see it. Joining a private trip requires approval from its administrator.",
+      "other's user that are authenticated can see your state as online or offline on our website.",
+      "Direct messages are visible only to the two users participating in the conversation. Group messages are visible only to members of the corresponding group.",
+      "Individual messages cannot be deleted by users. When two users remove their friendship, their conversation and exchanged messages are deleted from the application.",
+      "When an account is deleted by an administrator, the associated data, including profile information, trips, memberships, friendships, messages, and notifications, is deleted from the application database."
+    ]
   },
   {
     id: "third-parties",
     heading: "5. Third-party services",
     items: [
-      "Google: used for optional sign-in. When you choose it, Google processes your data under its own privacy policy.",
-      "Google Fonts: the application loads its fonts from Google’s servers, so your browser sends a request, including your IP address, to Google when a page loads.",
-      "Email provider: password-reset emails are sent through the mail service configured by the administrators.",
-      "Hosting: the application and its database run on the infrastructure chosen by the administrators of this instance.",
+      "Google: used for optional authentication. When you choose Google sign-in, Google processes your information under its own privacy policy.",
+      "Email provider: used to send password recovery and verification emails through the mail service configured by the administrators.",
+      "Hosting provider: the application and its database are hosted using infrastructure selected by the project administrators.",
     ],
-    paragraphs: ["We do not use analytics tools or advertising trackers."],
   },
   {
     id: "cookies",
     heading: "6. Cookies",
     paragraphs: [
-      "amodoo uses only strictly necessary cookies: a session cookie that keeps you signed in and an anti-forgery (XSRF) cookie that protects your requests. These cookies are required for the service to work and do not track you across other websites, so no cookie consent banner is needed. You can delete them in your browser, but you will be signed out.",
+      "amodoo uses cookies required for the application to function securely. These include session cookies, which help maintain your authenticated session, and XSRF cookies, which help protect against cross-site request forgery attacks.",
+      "These cookies are necessary for the service to work. Deleting them through your browser may sign you out or affect application functionality.",
     ],
   },
   {
     id: "security",
     heading: "7. How we protect your data",
     items: [
-      "All connections to the application use HTTPS.",
-      "Passwords are hashed and salted; two-factor secrets are encrypted.",
-      "Access to trips, chats, and administration is restricted by roles and permissions.",
-      "Password-reset codes are stored hashed, expire after 10 minutes, and are limited in how often they can be requested.",
+      "Connections to the application use HTTPS to protect information transmitted between your browser and our servers.",
+      "Passwords are hashed rather than stored in readable form.",
+      "Two-factor authentication secrets are encrypted.",
+      "Access to trips, conversations, and administrative features is controlled through roles and permissions.",
+      "Password recovery codes are stored securely, expire after a limited period, and are subject to request limits.",
     ],
-    paragraphs: ["No online service is completely secure. Please choose a strong, unique password and enable two-factor authentication."],
+    paragraphs: [
+      "Although we take reasonable measures to protect your information, no online service can guarantee complete security. We encourage you to use a strong, unique password and enable two-factor authentication.",
+    ],
   },
   {
     id: "retention",
     heading: "8. How long we keep data",
     paragraphs: [
-      "We keep your data for as long as your account exists. When an account is deleted, the data linked to it, such as its profile, trips it owns, memberships, friend connections, messages, and notifications, is removed from the database. Copies in backups are removed when the backups are rotated. Password-reset codes are deleted once used or expired.",
-      "If we suspend an account for breaking the rules, we may keep the minimum information needed to enforce the suspension.",
+      "We retain personal information for as long as it is necessary to operate your account and provide the application's services.",
+      "Users cannot currently delete their accounts directly through the application. To request account deletion, you must contact the administrators.",
+      "When an account is deleted by the administrators, information associated with that account is handled according to the deletion process implemented by the application.",
+      "When two users remove their friendship, their direct conversation and exchanged messages are deleted from the application. This does not necessarily mean that copies in backups or other retained systems are immediately erased.",
+      "Password recovery codes are removed after they are used or expire.",
     ],
   },
   {
     id: "your-rights",
     heading: "9. Your rights and choices",
-    paragraphs: ["Depending on the law that applies to you, you have the right to:"],
-    items: [
-      "Access the personal data we hold about you. Most of it is visible on your profile page.",
-      "Correct your data. You can edit your name, biography, country, gender, avatar, and password in your profile.",
-      "Delete your account and data, or ask us to do so by contacting the administrators.",
-      "Receive a copy of your data in a readable format by asking the administrators.",
-      "Object to or restrict certain processing, and withdraw consent at any time, for example by disabling Google sign-in on your account or two-factor authentication.",
-      "Complain to your local data-protection authority if you believe your rights were not respected.",
-    ],
-    paragraphs: ["We will answer requests within a reasonable time, and we may ask you to confirm your identity first."],
-  },
-  {
-    id: "children",
-    heading: "10. Age requirement",
     paragraphs: [
-      "amodoo is intended for people aged 16 and over. We do not knowingly collect data from younger children. If you believe a child has created an account, contact the administrators and we will delete it.",
+      "You may have certain rights regarding your personal information under the data protection laws applicable to you.",
+      "Depending on the applicable law, you may request to:",
+    ],
+    items: [
+      "Access the personal information we hold about you.",
+      "Correct inaccurate or incomplete personal information.",
+      "Request deletion of your account and associated personal information by contacting the administrators.",
+      "Request information about how your personal data is processed.",
+    ],
+    paragraphs: [
+      "You can update available profile information through your account settings. For other requests, contact the administrators through the project repository. We may ask you to verify your identity before processing a request.",
     ],
   },
   {
     id: "changes",
-    heading: "11. Changes to this policy",
+    heading: "10. Changes to this policy",
     paragraphs: [
-      "We may update this policy when the application changes. The “Last updated” date at the top shows the latest version. If a change is significant, we will notify users in the application.",
+      "We may update this Privacy Policy when the application changes or when necessary. The 'Last updated' date displayed at the top of this page indicates the latest version.",
+      "If significant changes are made, we will make reasonable efforts to notify users through the application.",
     ],
   },
 ];
@@ -117,8 +126,8 @@ export default function PrivacyPolicy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      intro="Your privacy matters to us. This page explains in plain language what personal data amodoo collects, how it is used and protected, and how you can control it."
-      updatedAt="November 29, 2026"
+      intro="Your privacy matters to us. This policy explains what personal information amodoo collects, how it is used, who can access it, and how you can exercise your rights."
+      updatedAt="December 2, 2026"
       sections={sections}
       otherPage={{ to: "/terms-of-service", label: "Terms of Service" }}
     />

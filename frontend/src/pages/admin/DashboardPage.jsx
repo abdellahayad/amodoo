@@ -34,7 +34,7 @@ export default function DashboardPage() {
   return (
     <div>
       <div className="mb-7">
-        <p className="text-sm text-slate-500">WanderMatch / Admin</p>
+        <p className="text-sm text-slate-500">Amodoo / Admin</p>
         <h1 className="text-3xl font-semibold text-slate-900">
           Overview
         </h1>
