@@ -18,7 +18,7 @@ export default function AdminSidebare() {
           </span> */}
 
           {/* <div>
-            <p className="font-semibold">WanderMatch</p>
+            <p className="font-semibold">amodoo</p>
             <p className="text-xs text-slate-500">Administration</p>
           </div> */}
           <Logo color='text-black' textSize="text-lg"/>
