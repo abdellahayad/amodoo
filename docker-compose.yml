@@ -4,7 +4,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: wandermatch_backend
+    container_name: amodoo_backend
     volumes:
       - ./backend:/var/www/html
       - backend_vendor:/var/www/html/vendor
@@ -61,7 +61,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: wandermatch_frontend
+    container_name: amodoo_frontend
     env_file:
       - .env
     volumes:
@@ -74,7 +74,7 @@ services:
 
   nginx:
     image: nginx:1.27-alpine
-    container_name: wandermatch_nginx
+    container_name: amodoo_nginx
     restart: always
     ports:
       - "${APP_PORT}:443"
@@ -91,7 +91,7 @@ services:
 
   db:
     image: mysql:8.4
-    container_name: wandermatch_db
+    container_name: amodoo_db
     restart: always
     environment:
       MYSQL_DATABASE: ${DB_DATABASE}
@@ -110,7 +110,7 @@ services:
 
   phpmyadmin:
     image: phpmyadmin:latest
-    container_name: wandermatch_phpmyadmin
+    container_name: amodoo_phpmyadmin
     restart: unless-stopped
     environment:
       PMA_HOST: db

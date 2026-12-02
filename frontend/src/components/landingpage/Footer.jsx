@@ -61,7 +61,7 @@ export default function Footer() {
         <div className="mt-10 flex flex-col gap-3 border-t border-white/20 pt-6 text-xs text-[#a9b8b3] sm:flex-row sm:items-center sm:justify-between">
 
           <p>
-            © {new Date().getFullYear()} WanderMatch. All rights reserved.
+            © {new Date().getFullYear()} amodoo. All rights reserved.
           </p>
 
           <p>

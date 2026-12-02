@@ -160,7 +160,7 @@ export default function TripsPage() {
     <div>
       <div className="mb-7">
         <p className="mb-2 text-sm text-slate-500">
-          Amodoo / Admin
+          amodoo / Admin
         </p>
 
         <div className="flex flex-wrap items-end justify-between gap-3">

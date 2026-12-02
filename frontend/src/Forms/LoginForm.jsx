@@ -233,7 +233,7 @@ export default function LoginForm({ onLoginSuccess }) {
 
           <div className='border-t border-slate-200 mt-6 pt-6'>
             <p className='text-xs text-slate-400'>
-              By signing in you agree to WanderMatch's
+              By signing in you agree to amodoo's
               <Link to="/terms-of-service" className="underline hover:text-[#19B69F] transition-colors">
                 Terms of Service</Link> and {' '}
               <Link to="/privacy-policy" className="underline hover:text-[#19B69F] transition-colors">

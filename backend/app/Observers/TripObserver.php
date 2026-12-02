@@ -40,7 +40,7 @@ class TripObserver
             'action' => 'deleted',
             'message' => 'The trip and channel ' . $trip->title . ' has been deleted',
             'channel_id' => null,
-            'trip_id' => $trip->id,
+            'trip_id' => null,
         ]);
     }
 }
