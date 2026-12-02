@@ -20,7 +20,7 @@ Broadcast::channel('chat.{id1}.{id2}', function ($user, $id1, $id2) {
         if ($user->id != $id1 && $user->id != $id2)
             return false;
         $query = Friends::where("user_id", "=", $id1)->where("friend_id", "=", $id2);
-        if (empty($query->get()))
+        if (!$query->first())
             return false;
         else
             return true;

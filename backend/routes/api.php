@@ -47,7 +47,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
     //----
 
     Route::apiResource('trip/cards', TripCards::class);
-    Route::apiResource('trip/invite', TripInvitaion::class);
+    Route::apiResource('trip/invite', TripInvitaion::class)->except(['destroy']);
     Route::delete(
         'trip/invite/{tripId}/{userId}',
         [TripInvitaion::class, 'destroy']
