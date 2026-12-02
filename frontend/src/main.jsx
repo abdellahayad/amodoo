@@ -6,7 +6,6 @@ import { AuthProvider } from './features/auth/AuthContext.jsx'
 import "./index.css"
 import ErrorBoundary from './components/ErrorBoundary/Error-Boundary.jsx'
 
-
 createRoot(document.getElementById('root')).render(
   <>
     <ErrorBoundary>

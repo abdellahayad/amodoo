@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Friends;
 use Illuminate\Http\Request;
 use App\Events\test;
+use App\Models\FriendsRequest;
+
+
 class friendsController extends Controller
 {
     public function index(){
@@ -20,6 +23,7 @@ class friendsController extends Controller
             ) ->get();
         return response()->json($friends, 200);
     }
+
 
     public function store(Request $request)
     {
@@ -44,6 +48,20 @@ class friendsController extends Controller
                 'message' => 'This user is already friend of you'
             ], 409);
         }
+
+        $otherId = $validated['user_id'] == $current_user_id ? $validated['friend_id'] : $validated['user_id'];
+
+        $hasRequest = FriendsRequest::where('user_id', $otherId)
+            ->where('friend_id', $current_user_id)
+            ->exists();
+
+        if (!$hasRequest) {
+            return response()->json([
+                'message' => 'No pending friend request from this user'
+            ], 403);
+        }
+
+       
 
         $friends = Friends::create($validated);
         return response()->json($friends, 201);

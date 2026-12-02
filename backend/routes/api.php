@@ -47,7 +47,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
     //----
 
     Route::apiResource('trip/cards', TripCards::class);
-    Route::apiResource('trip/invite', TripInvitaion::class);
+    Route::apiResource('trip/invite', TripInvitaion::class)->except(['destroy']);
     Route::delete(
         'trip/invite/{tripId}/{userId}',
         [TripInvitaion::class, 'destroy']
@@ -80,10 +80,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
     Route::delete('/trips/{trip}/itinerary/{item}', [ItineraryItemController::class, 'destroy']);
 
     Route::get('/trips/{trip}/members', [TripMemberController::class, 'index']);
-    Route::post('/trips/{trip}/members', [TripMemberController::class, 'store']);
-    Route::put('/trips/{trip}/members/{member}', [TripMemberController::class, 'update']);
-    Route::delete('/trips/{trip}/members/{member}', [TripMemberController::class, 'destroy']);
-
+  
 
     // ****************** Messages
     Route::get('/messages/{type}/{id}', [MessagesController::class, 'index']);
@@ -106,9 +103,8 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
     Route::delete('/friends/{id}', [friendsController::class, 'destroy']);
 
     // ****************** Notifications
-    Route::get('/notifications', [NotificationsController::class, 'index'])->middleware('auth');
-    Route::post('/notifications', [NotificationsController::class, 'store'])->middleware('auth');
-    Route::delete('/notifications/{id}', [NotificationsController::class, 'destroy'])->middleware('auth');
+    Route::get('/notifications', [NotificationsController::class, 'index']);
+    Route::delete('/notifications/{id}', [NotificationsController::class, 'destroy']);
 
 
 

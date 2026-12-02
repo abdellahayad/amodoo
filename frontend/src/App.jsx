@@ -23,62 +23,94 @@ import AdminTripsPage from "./pages/admin/TripsPage";
 import TermsOfService from "./pages/TermsOfService.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import PublicProfilePage from "./pages/PublicProfilePage";
-
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { createContext, useContext, useEffect, useState } from "react";
+import Echo from "./services/Echo.jsx"
+import { UsersStatusContext } from "./context/UsersStatusContext.jsx"
 
 function App() {
-  
-  const { loading, user } = useAuth();
   const location = useLocation();
+  const { loading, user } = useAuth();
+  const [usersStatus, setUsersStatus] = useState(null);
   const isAdminArea = location.pathname.startsWith("/admin");
+
+  useEffect(
+    () => {
+      if (!user) return;
+      const state = Echo.connector.pusher.connection.state;
+      if (state !== 'connected') {
+        Echo.connect();
+      }
+      Echo.join("online")
+        .here((users) => setUsersStatus(users))
+        .joining((user) => { setUsersStatus((prev) => [...prev, user]) })
+        .leaving((user) => {
+          setUsersStatus((prev) => {
+            const index = prev.indexOf(user.userId);
+            prev.splice(index, 1)
+            return prev.splice(index, 1);
+          })
+        })
+      return () => {
+        Echo.leaveAllChannels();
+        Echo.disconnect();
+      }
+    }, [user])
+
   if (loading) {
     return <div className="p-8 text-center">Loading...</div>;
   }
-
   return (
     <div className="flex min-h-screen">
       {user && !isAdminArea && <Sidebare />}
       <div className="min-w-0 flex-1">
         {/* <ErrorBoundary> */}
-          <Routes>
-            <Route path="/trips" element={<TripPageNew />} />
-            <Route path="/discover" element={<DiscoverPage />} />
-            <Route
-              path="/admin"
-              element={
-                !user ? (
-                  <Navigate to="/login" replace />
-                ) : user.roles?.includes("admin") ? (
-                  <AdminSidebare />
-                ) : (
-                  <Navigate to="/profile" replace />
-                )
-              }
-            >
-              <Route index element={<DashboardPage />} />
-              <Route path="users" element={<UsersPage />} />
-              <Route path="trips" element={<AdminTripsPage />} />
-            </Route>
-            <Route path="/trips/:tripId/workspace" element={!user ? (<Navigate to="/login" replace />) : <WorkSpace />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/profile/:id" element={<PublicProfilePage />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-            <Route
-              path="/"
-              element={user ? <ProfilePage /> : <LandingPage />}
-            />
-            <Route path="*" element={<NotFoundPage />} />
-            <Route path="/chats" element={<Chat />} />
-            <Route path="/friends" element={<FriendsPage />} />
-            <Route path="/alerts" element={<Alerts />} />
-            <Route path="/terms-of-service" element={<TermsOfService />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          </Routes>
+        <Routes>
+          <Route path="/trips" element={<TripPageNew />} />
+          <Route path="/discover" element={<DiscoverPage />} />
+          <Route
+            path="/admin"
+            element={
+              !user ? (
+                <Navigate to="/login" replace />
+              ) : user.roles?.includes("admin") ? (
+                <AdminSidebare />
+              ) : (
+                <Navigate to="/profile" replace />
+              )
+            }
+          >
+            <Route index element={<DashboardPage />} />
+            <Route path="users" element={<UsersPage />} />
+            <Route path="trips" element={<AdminTripsPage />} />
+          </Route>
+          <Route path="/trips/:tripId/workspace" element={!user ? (<Navigate to="/login" replace />) : <WorkSpace />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/profile/:id" element={<PublicProfilePage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route
+            path="/"
+            element={user ? <ProfilePage /> : <LandingPage />}
+          />
+          <Route path="*" element={<NotFoundPage />} />
+          <Route path="/chats" element={<UsersStatusContext value={{ usersStatus, setUsersStatus }}><Chat /></UsersStatusContext>} />
+
+          <Route path="/friends" element={<UsersStatusContext value={{ usersStatus, setUsersStatus }}><FriendsPage /></UsersStatusContext>} />
+
+          <Route path="/alerts" element={<Alerts />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        </Routes>
         {/* </ErrorBoundary> */}
       </div>
       {user && !isAdminArea && <MobileNav />}
+      <>
+        <ToastContainer />
+      </>
     </div>
   );
 }

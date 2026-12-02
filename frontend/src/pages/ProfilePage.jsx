@@ -7,6 +7,7 @@ import TwoFactorSetup from '../Forms/TwoFactorSetup';
 import { Camera, LogOut, Pencil, Lock, ShieldCheck, X, Loader2 } from 'lucide-react';
 import countries from '../data/country-by-name.json'
 import { AlertCircle } from 'lucide-react';
+import { toast } from 'react-toastify';
 
 function getCsrfToken() {
     const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
@@ -18,9 +19,8 @@ export default function ProfilePage() {
     const [editing, setEditing] = useState(false);
     const [name, setName] = useState(user?.name || '');
     const [bio, setBio] = useState(user?.bio || '');
-    const [country, setCountry] = useState(user?.county || '');
+    const [country, setCountry] = useState(user?.country || '');
     const [gender, setGender] = useState(user?.gender || '');
-    const [error, setError] = useState('');
     const [uploading, setUploading] = useState(false);
     const [tab, setTab] = useState('profile');
     const [isPasswordModalOpen, setIsPasswordModalOpen] = useState();
@@ -33,7 +33,6 @@ export default function ProfilePage() {
 
     async function handleSave(e) {
         e.preventDefault();
-        setError('');
 
 
         try {
@@ -54,8 +53,9 @@ export default function ProfilePage() {
 
             setUser(res.data.user);
             setEditing(false);
+            toast.success("Success!");
         } catch (err) {
-            setError(err.response?.data?.message || 'Update failed.');
+            toast.error(err.response?.data?.message || 'Update failed.');
         }
     }
 
@@ -77,7 +77,7 @@ export default function ProfilePage() {
         }
 
         if (file.size > 2048 * 1024) {
-            setAvatarError('Image size must not exceed 2 MB.');
+            toast.error('Image size must not exceed 2 MB.');
             e.target.value = '';
             setTimeout(() => setAvatarError(''), 2500);
 
@@ -107,6 +107,7 @@ export default function ProfilePage() {
                 }
             );
             setUser(res.data.user);
+            toast.success("Avatar change Success!");
         }
         catch (err) {
             setAvatarError(err.response?.data?.message || 'Avatar upload failed.');
@@ -126,8 +127,9 @@ export default function ProfilePage() {
                 <button
                     onClick={logout}
                     className='absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-lg text-white
-                               bg-destructive/90  hover:bg-destructive hover:text-white text-xs font-medium transition'
+                               bg-destructive/70  hover:bg-destructive hover:text-white text-xs font-medium transition'
                 >
+                    
                     <LogOut size={13} />
                     Sign out
                 </button>
@@ -253,13 +255,6 @@ export default function ProfilePage() {
                                 </div>
                                 <div>
                                     <label className='block text-xs text-muted-foreground mb-1'>Country</label>
-                                    {/* <input
-                                        value={country}
-                                        onChange={(e) => setCountry(e.target.value)}
-                                        placeholder="Country"
-                                        maxLength={30}
-                                        className='w-full p-2 bg-input border border-border rounded-lg text-sm'
-                                    /> */}
                                     <select onChange={(e) => setCountry(e.target.value)}
                                         placeholder="Country"
                                         value={country}
@@ -286,10 +281,6 @@ export default function ProfilePage() {
                                         <option className='hover:bg-primary rounded-lg' value="male">Male</option>
                                         <option value="female">Female</option>
                                     </select>
-                                </div>
-
-                                <div className='min-h-5 my-1 text-center'>
-                                    {error && <p className='text-sm text-destructive'>{error}</p>}
                                 </div>
 
                                 <div className='flex justify-end gap-2'>
@@ -367,7 +358,7 @@ export default function ProfilePage() {
 
                                 <button
                                     onClick={() => setIsPasswordModalOpen(true)}
-                                    className='px-3 py-1.5 bg-primary/20 text-primary hover:bg-primary hover:text-primary-foreground rounded-lg text-xs font-medium transition'
+                                    className='px-3 py-1.5 bg-primary text-primary hover:bg-primary/90 text-white  rounded-lg text-xs font-medium transition'
                                 >
                                     Change
                                 </button>
@@ -390,7 +381,7 @@ export default function ProfilePage() {
 
                             <button
                                 onClick={() => setIsTwoFactorModelOpen(true)}
-                                className='px-3 py-1.5 bg-primary/20 text-primary hover:bg-primary hover:text-primary-foreground rounded-lg text-xs font-medium transition'
+                                className='px-3 py-1.5 bg-primary text-white hover:bg-primary/90  rounded-lg text-xs font-medium transition'
                             >
                                 Manage
                             </button>
@@ -450,7 +441,6 @@ export default function ProfilePage() {
                     </div>
                 </div>
             )}
-
         </div>
     );
 }   

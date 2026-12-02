@@ -9,6 +9,8 @@ use App\Models\Messages;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Events\joinTrip;
+use App\Models\Friends;
+
 class MessagesController extends Controller
 {
     public function index($type, $id){
@@ -102,10 +104,22 @@ class MessagesController extends Controller
                 ], 404);
             }
         }
-        else if ($validated['receiver_user_id'] === $current_user_id){
-           return response()->json([
-                'message' => 'Resource not found'
-            ], 404); 
+        else {
+            if ($validated['receiver_user_id'] === $current_user_id){
+               return response()->json([
+                    'message' => 'Resource not found'
+                ], 404); 
+            }
+
+            $isFreind = Friends::where('user_id', $current_user_id)
+                ->where('friend_id', $validated['receiver_user_id'])
+                ->exists();
+
+            if (!$isFreind) {
+                return response()->json([
+                    'message' => 'Not listed as a Friend of you'
+                ], 403);
+            }
         }
 
         // $user = User::findOrFail($current_user_id)->get();

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\InvitationSystem;
 
 use App\Models\Trip;
+use App\Models\TripMember;
 use App\Models\ChannelMembers;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -12,13 +13,6 @@ use Exception;
 
 class TripInvitaion extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -39,32 +33,34 @@ class TripInvitaion extends Controller
         $InviteCnt = new InvitationController($UserInvite);
         $op = $UserInvite["opperation"];
         $respond = null;
-        if ($op === "join") {
-
-            $respond = $InviteCnt->userJoinProcess($UserInvite);
+        if ($InviteCnt->isFull) {
+            $respond = $InviteCnt->fillRespondArray(409, "trip is full");
+        } else if ($op === "join") {
+            if ($UserInvite["role"] === "moderator")
+                $respond = $InviteCnt->fillRespondArray(401, "you can't join as a moderator");
+            else
+                $respond = $InviteCnt->userJoinProcess($UserInvite);
         } else if ($op === "add") {
             $respond = $InviteCnt->adminAdd($UserInvite);
         }
 
         // dd($UserInvite);
         if ($respond["status"] === 201 && $respond["tripStatus"]["userStatus"] === "accepted") {
-            $channelId = Trip::find($UserInvite["tripId"])->channel->id;
-            ChannelMembers::create([
-                "user_id" => $UserInvite["userId"],
-                "channel_id" => $channelId
-            ]);
-        }
+            $channel = Trip::find($UserInvite["tripId"])->channel;
+            if ($channel) {
+                ChannelMembers::create(
+                    [
+                        "user_id" => $UserInvite["userId"],
+                        "channel_id" => $channel->id
+                    ]
+                );
 
+            }
+
+        }
         return response()->json($respond, $respond["status"]);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
 
     /**
      * Update the specified resource in storage.
@@ -87,13 +83,18 @@ class TripInvitaion extends Controller
         $op = $UserInvite["opperation"];
         $respond = null;
         if ($op === "accept") {
-            $respond = $InviteCnt->adminAccept($UserInvite);
-            if ($respond["status"] === 200) {
-                $channelId = Trip::find($UserInvite["tripId"])->channel->id;
-                ChannelMembers::create([
-                    "user_id" => $UserInvite["userId"],
-                    "channel_id" => $channelId
-                ]);
+            if ($InviteCnt->isFull) {
+                $respond = $InviteCnt->fillRespondArray(409, "trip is full");
+            } else {
+
+                $respond = $InviteCnt->adminAccept($UserInvite);
+                if ($respond["status"] === 200) {
+                    $channelId = Trip::find($UserInvite["tripId"])->channel->id;
+                    ChannelMembers::create([
+                        "user_id" => $UserInvite["userId"],
+                        "channel_id" => $channelId
+                    ]);
+                }
             }
         } else {
             $respond = $InviteCnt->editRoleUser($UserInvite);
@@ -114,14 +115,19 @@ class TripInvitaion extends Controller
 
         if (!$member)
             return response()->json("user not found in trip", 404);
-        else if ($me->role === "viewer")
-            return response()->json("you are not admin", 401);
+        else if ($member && !$me)
+            return response()->json("you must be in trip to delete a user", 401);
         else if ($member->role === "owner")
             return response()->json("you can't delete owner", 401);
+        else if ($me->role === "viewer")
+            return response()->json("you are not admin", 401);
 
-        $channelId = Trip::find($tripId)->channel->id;
-        
-        $channelMember = ChannelMembers::where("user_id", $userId)->where("channel_id", $channelId)->first()->delete();
+        $channel = Trip::find($tripId)->channel;
+        if ($channel) {
+            $channelMem = ChannelMembers::where("user_id", $userId)->where("channel_id", $channel->id)->first();
+            if ($channelMem)
+                $channelMem->delete();
+        }
         $member->delete();
         return response()->json("user deleted by success", 200);
     }

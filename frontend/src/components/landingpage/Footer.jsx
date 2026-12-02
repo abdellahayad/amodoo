@@ -1,52 +1,76 @@
-import { Link } from 'react-router-dom'
+import Logo from './Logo';
+import { Link } from 'react-router-dom';
+
+const footerLinks = {
+  Explore: [
+    { label: 'Discover Trips', to: '/discover' },
+    { label: 'Travel Groups', to: '/discover' },
+  ],
+  Account: [
+    { label: 'My Trips', to: '/trips' },
+    { label: 'Create a Trip', to: '/trips' },
+    { label: 'Profile', to: '/profile' },
+  ],
+  Legal: [
+    { label: 'Privacy Policy', to: '/privacy-policy' },
+    { label: 'Terms of Service', to: '/terms-of-service' },
+  ],
+};
 
 export default function Footer() {
   return (
-    <footer className="rounded-t-[32px] bg-[#00401A] px-8 py-[60px] pb-6 text-center text-[#cfd8d4]">
+    <footer className="mt-12 rounded-t-[28px] bg-[#00401A] px-5 py-10 text-[#cfd8d4] sm:px-8 sm:py-12">
 
-        <div className="mx-auto max-w-[1180px]">
+      <div className="mx-auto max-w-[1180px]">
 
-          <div className="mb-2 text-xs font-bold tracking-wide text-[#2fd6a7]">
-            Ready?
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+          <div className="col-span-2 lg:col-span-1">
+            <Logo />
+
+            <p className="mt-3 max-w-[260px] text-sm leading-6 text-[#a9b8b3]">
+              Discover new places, connect with travelers, and make every
+              journey unforgettable.
+            </p>
           </div>
 
-          <h2 className="mx-auto mb-5 max-w-[420px] font-serif text-[30px] font-semibold text-white">
-            Your next adventure is waiting.
-          </h2>
+          {Object.entries(footerLinks).map(([title, links]) => (
+            <div key={title}>
+              <h3 className="mb-4 text-sm font-semibold text-white">
+                {title}
+              </h3>
 
-          <p className="text-[#a9b8b3]">
-            Find a trip, start exploring.
-          </p>
-
-
-          <div className="mt-5 flex justify-center gap-3">
-
-            <button className="rounded-full bg-[#2fd6a7] px-[22px] py-3 text-sm font-semibold text-[#05231c]">
-              <Link className="text-[#05231c]" to="/discover">Explore Trips</Link>
-            </button>
-
-            <button className="rounded-full border border-white/50 bg-transparent px-[22px] py-3 text-sm font-semibold text-white">
-              <Link  to="/trips">Create a Trip</Link>
-            </button>
-
-          </div>
-
-
-          <div className="mt-5 flex flex-wrap justify-between gap-2 border-t border-grey pt-[18px] text-xs">
-
-            <span>
-              © 2026 WanderMatch. All rights reserved.
-            </span>
-
-            <span>
-              Privacy Policy · Terms of Service
-            </span>
-
-          </div>
+              <ul className="space-y-3">
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      className="text-sm text-[#a9b8b3] transition hover:text-[#2fd6a7]"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
         </div>
 
-      </footer>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/20 pt-6 text-xs text-[#a9b8b3] sm:flex-row sm:items-center sm:justify-between">
+
+          <p>
+            © {new Date().getFullYear()} WanderMatch. All rights reserved.
+          </p>
+
+          <p>
+            Made for travelers, by travelers.
+          </p>
+
+        </div>
+
+      </div>
+    </footer>
   );
 }
-

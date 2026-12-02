@@ -5,8 +5,8 @@ export default function LegalPage({ title, intro, updatedAt, sections, otherPage
     <main className="min-h-screen px-4 py-10 pb-28 sm:px-6 md:py-14 md:pb-14">
       <article className="mx-auto max-w-4xl rounded-2xl border border-border bg-card px-5 py-8 shadow-sm sm:px-9 sm:py-10">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-          <Link to="/" className="text-sm font-semibold no-underline">
-            ← Back to WanderMatch
+          <Link to={-1} className="text-sm font-semibold no-underline">
+            ← Back
           </Link>
           <span className="rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground">
             Last updated: {updatedAt}

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Channel;
 use App\Models\ChannelMembers;
 use App\Models\Channels;
+use App\Models\Trip;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 
@@ -31,26 +32,24 @@ class ChannelsController extends Controller
         return response()->json($channels, 200);
     }
 
-    // old one
-    // public function index(){
-    //     $current_user_id = auth()->id();
-    //     $channels_id = ChannelMembers::where('user_id', $current_user_id)
-    //     ->pluck('channel_id');
-    //     $channels = Channels::whereIn('id', $channels_id)->get();
-    //     return response()->json($channels, 200);
-    // }
-
+    // may be i need to delete this store function
     public function store(Request $request){
         $current_user_id = auth()->id();
 
         $validated = $request->validate([
             'channel_name' => 'required|string|max:255',
+            'trip_id' => 'required|exists:trips,id|unique:channels,trip_id',
         ]);
+
+        $trip = Trip::findOrFail($validated['trip_id']);
+        if ($trip->owner_id !== $current_user_id) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
 
         $channel = Channels::create([
             'channel_name' => $validated['channel_name'],
             'channel_admin_id' => $current_user_id,
-            'trip_id' => $validated['trip_id'] // check on this
+            'trip_id' => $validated['trip_id']
         ]);
 
         ChannelMembers::create([

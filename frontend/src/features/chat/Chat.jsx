@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useContext } from 'react'
 import axios from 'axios';
 import HalfOneView from './HalfOneView';
 import HalfTwoView from './HalfTwoView';
@@ -7,7 +7,7 @@ import HalfOneViewUser from './HalfOneViewUser';
 import { useAuth } from '../auth/AuthContext';
 import { Navigate } from 'react-router-dom';
 import Echo from "../../services/Echo"
-
+import { UsersStatusContext } from '../../context/UsersStatusContext';
 function Chat() {
 
     const [channels, setChannels] = useState([]);
@@ -21,11 +21,19 @@ function Chat() {
     const [responsive, setResponsive] = useState("list");
     const [metadata, setMetadata] = useState([]);
     const [focused, setFocused] = useState(-1);
-
+    const { usersStatus } = useContext(UsersStatusContext);
     const { user } = useAuth();
     if (!user)
         return <Navigate to="/login" replace />;
 
+    function isUserOnline(userId) {
+        if (!usersStatus)
+            return false;
+        for (let i = 0; i < usersStatus.length; i++)
+            if (usersStatus[i].userId == userId)
+                return true;
+        return false;
+    }
     useEffect(() => {
 
         if (target === undefined) return;
@@ -127,8 +135,8 @@ function Chat() {
 
     return (
         <div className="h-svh max-w-svw  flex" >
-            <div className={`flex-col overflow-y-auto bg-card shadow-md border-r w-full sm:w-1/3
-                    ${responsive === 'list' ? 'block' : 'hidden sm:block'}`}
+            <div className={`flex-col overflow-y-auto bg-card shadow-md border-r w-full md:w-1/3
+                    ${responsive === 'list' ? 'block' : 'hidden md:block'}`}
             >
                 <div className="px-5 pt-5 pb-3">
                     <h1 className="text-xl">Messages</h1>
@@ -150,13 +158,13 @@ function Chat() {
                     <button
                         className={`transition duration-500 min-w-1/2 rounded-md  text--gray-300 h-8 flex justify-center items-center  ${chatType == 'user' ? "shadow-md  bg-primary text-card" : "bg-card/20"
                             }`}
-                        onClick={() => {setChatType('user'); setFocused(-1);}}> 
+                        onClick={() => { setChatType('user'); setFocused(-1); }}>
                         Friends
                     </button>
                     <button
                         className={`transition duration-500  min-w-1/2 rounded-md text--gray-300 h-8 flex justify-center items-center  ${chatType == 'channel' ? "shadow-md  bg-primary text-card" : "bg-card/20"
                             }`}
-                        onClick={() => {setChatType('channel'); setFocused(-1)}}>
+                        onClick={() => { setChatType('channel'); setFocused(-1) }}>
                         Channels
                     </button>
                 </div>
@@ -165,10 +173,9 @@ function Chat() {
                         <HalfOneView data={v} key={v.id} focused={focused}
                             onClick={() => { setFetchChat(true); setTarget(v.id); setResponsive("chat"); setMetadata(v); setFocused(v.id) }} />
                     ))}
-
                 {chatType === "user" &&
                     friendList.map((v) => (
-                        <HalfOneViewUser data={v} key={v.id} focused={focused}
+                        <HalfOneViewUser data={v} key={v.id} focused={focused} online={isUserOnline(v.friend_id)}
                             onClick={() => { setFetchChat(true); setTarget(v.friend_id); setResponsive("chat"); setMetadata(v); setFocused(v.friend_id) }} />
                     ))}
                 {
@@ -191,15 +198,15 @@ function Chat() {
 
 
             <div className={`relative w-full h-full
-                ${responsive === 'chat' ? 'block' : 'hidden sm:block'}`}
+                ${responsive === 'chat' ? 'block' : 'hidden md:block'}`}
             >
-                <img src="../../../public/images/menu1.png" className='absolute top-2 right-2 w-9 h-9 p-1 shadow-md  bg-primary/70 rounded-md sm:hidden' alt="menu"
+                <img src="../../../public/images/menu1.png" className='absolute top-2 right-2 w-9 h-9 p-1 shadow-md  bg-primary/70 rounded-md md:hidden' alt="menu"
                     onClick={() => { responsive == 'chat' ? setResponsive("list") : setResponsive('chat') }}
                 />
                 {Messages ? (
-                    <HalfTwoView data={Messages} chatType={chatType} target={target} newMessage={newMessae} metadata={metadata}/>
+                    <HalfTwoView data={Messages} chatType={chatType} target={target} newMessage={newMessae} metadata={metadata} />
                 ) : (
-                    <div className="hidden sm:flex flex-1 flex-col items-center justify-center px-8 text-center h-full">
+                    <div className="hidden md:flex flex-1 flex-col items-center justify-center px-8 text-center h-full">
                         <div className="mb-5 grid size-20 place-items-center rounded-xl from-primary bg-primary text-primary-foreground shadow-xl shadow-primary/50">
                             <img src="../../../public/images/chat.png" className="size-9" />
                         </div>
