@@ -175,7 +175,7 @@ class InvitationController extends Controller
         }
 
         $member = $this->members->firstWhere("user_id", $UserInvite["userId"]);
-        if ($member === "owner") {
+        if ($member->role === "owner") {
             $this->fillRespondArray(401, "you can't edit the Owner role");
             return;
         }
