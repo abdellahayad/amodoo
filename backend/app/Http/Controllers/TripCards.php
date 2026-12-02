@@ -61,18 +61,6 @@ class TripInfo
 class TripCards extends Controller
 {
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-
     private function getOnePageTrips($page, $total, $sortBy, $dest, $search)
     {
         $trips = Trip::orderBy('created_at', $sortBy)->skip(($page - 1) * $total)
@@ -119,21 +107,5 @@ class TripCards extends Controller
         }
 
         return response()->json($trips);
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
     }
 }

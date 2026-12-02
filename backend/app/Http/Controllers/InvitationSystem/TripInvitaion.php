@@ -13,13 +13,6 @@ use Exception;
 
 class TripInvitaion extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -68,13 +61,6 @@ class TripInvitaion extends Controller
         return response()->json($respond, $respond["status"]);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
 
     /**
      * Update the specified resource in storage.
