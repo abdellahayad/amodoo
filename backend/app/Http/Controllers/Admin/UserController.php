@@ -71,21 +71,28 @@ class UserController extends Controller
 
     public function update(Request $request, User $user)
     {
-            abort_unless(true, 403);
-
         $this->authorize('update', $user);
 
-        $validated = $request->validate(['role' => ['sometimes', 'string', 'exists:roles,name']]);
+        $validated = $request->validate([
+            'name' => ['sometimes', 'required', 'string', 'max:25', 'min:2', 'regex:/^[\pL\s\-.\']+$/u'],
+            'role' => ['sometimes', 'required', 'string', 'exists:roles,name'],
+        ]);
+
+        $user->update([
+            'name' => $validated['name'] ?? $user->name,
+        ]);
 
         if (isset($validated['role'])) {
             $this->authorize('changeRole', $user);
-
             $user->syncRoles([$validated['role']]);
         }
 
         $user->load('roles');
 
-        return response()->json($user);
+        return response()->json([
+            'message' => 'User updated successfully.',
+            'user' => $user,
+        ]);
     }
 
 

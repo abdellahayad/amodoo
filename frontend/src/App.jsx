@@ -74,7 +74,7 @@ function App() {
             element={
               !user ? (
                 <Navigate to="/login" replace />
-              ) : user.roles?.includes("admin") ? (
+              ) : (user.roles?.includes("admin") || user.roles?.includes("moderator")) ? (
                 <AdminSidebare />
               ) : (
                 <Navigate to="/profile" replace />

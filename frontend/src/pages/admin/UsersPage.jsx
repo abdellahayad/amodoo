@@ -96,6 +96,30 @@ const canManageUsers = (isAdmin || isModerator);
     setSelectedUser(null);
   }
 
+  async function handleSaveProfile(profile) {
+    if (!selectedUser) return;
+
+    setSaving(true);
+    setError("");
+    setNotice("");
+
+    try {
+      await updateAdminUser(selectedUser.id, profile);
+
+      setNotice("User profile updated successfully.");
+      setSelectedUser(null);
+
+      await loadUsers();
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        "Could not update the user's profile."
+      );
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function handleSaveRole() {
     if (!selectedUser || !isAdmin) return;
 
@@ -122,10 +146,6 @@ const canManageUsers = (isAdmin || isModerator);
     } finally {
       setSaving(false);
     }
-  }
-
-  async function handleCreateUser() {
-    
   }
 
   async function handleBan() {
@@ -179,12 +199,14 @@ const canManageUsers = (isAdmin || isModerator);
           {total.toLocaleString()} users
         </p>
       </div>
-      <button 
-        onClick={() => setAddUser(true)}
-        className="bg-[#19B69F] hover:bg-[#149582] disabled:opacity-60 text-white font-semibold px-4 py-3 rounded-lg transition-colors"
-      >
-        Add User
-      </button>
+      {isAdmin &&
+        <button 
+          onClick={() => setAddUser(true)}
+          className="bg-[#19B69F] hover:bg-[#149582] disabled:opacity-60 text-white font-semibold px-4 py-3 rounded-lg transition-colors"
+        >
+          Add User
+        </button>
+      }
 
       {error && (
         <AdminNotice>{error}</AdminNotice>
@@ -312,6 +334,7 @@ const canManageUsers = (isAdmin || isModerator);
         canManageUsers={canManageUsers}
         saving={saving}
         onSaveRole={handleSaveRole}
+        onSaveProfile={handleSaveProfile}
         onBan={handleBan}
         onClose={closeManage}
       />
