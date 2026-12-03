@@ -133,7 +133,7 @@ export default function ProfilePage() {
                     <LogOut size={13} />
                     Sign out
                 </button>
-                {user.roles?.includes('admin') && (
+                {user.roles?.includes('admin') || user.roles?.includes('moderator') && (
                     <Link to="/admin"
                     className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-lg text-white
                                bg-destructive/90  hover:bg-destructive hover:text-white text-xs font-medium transition">

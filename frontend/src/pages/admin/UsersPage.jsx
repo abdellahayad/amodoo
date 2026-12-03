@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import {Trash2} from 'lucide-react';
+import {Trash2, UserRoundPlus} from 'lucide-react';
+import AddUser  from "@/components/admin/AddUser"
 
 import { useAuth } from "@/features/auth/AuthContext";
 import {getAdminUsers, updateAdminUser, banAdminUser, deleteAdminUsers} from "@/api/adminApi";
@@ -50,6 +51,7 @@ const canManageUsers = (isAdmin || isModerator);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [addUser, setAddUser] = useState(false);
 
   const loadUsers = useCallback(async () => {
     setLoading(true);
@@ -92,6 +94,30 @@ const canManageUsers = (isAdmin || isModerator);
   function closeManage() {
     if (saving) return;
     setSelectedUser(null);
+  }
+
+  async function handleSaveProfile(profile) {
+    if (!selectedUser) return;
+
+    setSaving(true);
+    setError("");
+    setNotice("");
+
+    try {
+      await updateAdminUser(selectedUser.id, profile);
+
+      setNotice("User profile updated successfully.");
+      setSelectedUser(null);
+
+      await loadUsers();
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        "Could not update the user's profile."
+      );
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function handleSaveRole() {
@@ -173,6 +199,14 @@ const canManageUsers = (isAdmin || isModerator);
           {total.toLocaleString()} users
         </p>
       </div>
+      {isAdmin &&
+        <button 
+          onClick={() => setAddUser(true)}
+          className="bg-[#19B69F] hover:bg-[#149582] disabled:opacity-60 text-white font-semibold px-4 py-3 rounded-lg transition-colors"
+        >
+          Add User
+        </button>
+      }
 
       {error && (
         <AdminNotice>{error}</AdminNotice>
@@ -300,9 +334,15 @@ const canManageUsers = (isAdmin || isModerator);
         canManageUsers={canManageUsers}
         saving={saving}
         onSaveRole={handleSaveRole}
+        onSaveProfile={handleSaveProfile}
         onBan={handleBan}
         onClose={closeManage}
       />
+      {addUser && <AddUser         
+        onClose={() => setAddUser(false)}
+        onUserCreated={(newUser) => {
+            setUsers((prev) => [newUser, ...prev]);
+        }}/>}
     </div>
   );
 }
