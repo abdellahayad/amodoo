@@ -64,11 +64,13 @@ class SocialAuthController extends Controller
 
            return redirect($appUrl .'/login?2fa=pending');
         }
-        $user->assignRole('user');
+        if (!$user->hasAnyRole())
+            $user->assignRole('user');
 
         Auth::login($user);
         $request->session()->regenerate();
-
+        if ($user->hasAnyRole(['admin', 'moderator']))
+            return redirect($appUrl .'/admin');
         return redirect($appUrl .'/profile');
     }
 }
