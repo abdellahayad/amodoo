@@ -38,8 +38,8 @@ function TripPageNew() {
     }
 
     useEffect(() => {
-        if (user) load();
-    }, [user]);
+        load();
+    }, []);
 
     const cancelClick = () => {
         setShowForm(false)

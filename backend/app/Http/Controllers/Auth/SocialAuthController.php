@@ -51,8 +51,7 @@ class SocialAuthController extends Controller
                     'provider_id' => $socialUser->getId(),
                     'avatar' => $socialUser->getAvatar(),
                 ]);
-            }
-                
+            }         
         }
         
         if ($user->isBanned()) {
