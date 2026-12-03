@@ -101,7 +101,7 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
       <img src={friendData.friend_avatar ?
         friendData.friend_avatar.startsWith("https") ?
           friendData.friend_avatar
-          : "/storage/" + friendData.avatar
+          : "/storage/" + friendData.friend_avatar
         : "../../../public/images/default-avatar.png"
       }
         className=" w-[40px] h-[40px] md:w-[48px] md:h-[48px] select-none

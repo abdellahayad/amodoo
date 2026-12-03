@@ -29,8 +29,6 @@ export const addTripMember = (tripId, payload) => {
 };
 export const acceptTripMember = (tripId, memberId, payload) => {
   const UserInvite = { opperation: "accept", userId: memberId, role: payload.role, tripId: tripId };
-  console.log(payload)
-
   return axios.put(`/api/trip/invite/0`, { UserInvite }).then((res) => res.data);
 };
 

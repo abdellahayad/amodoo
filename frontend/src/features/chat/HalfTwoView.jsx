@@ -26,7 +26,6 @@ function HalfTwoView(props) {
 
   useEffect(() => {
     if (props.newMessage === null) return;
-    console.log(props)
     if (props.newMessage.sender_id !== user.id)
       setData((prev) => [...prev, props.newMessage])
   }, [props.newMessage])
