@@ -13,7 +13,7 @@ class EnsureUserIsNotBanned
     {
         $user = $request->user();
 
-        if ($user->isBanned()) {
+        if ($user && $user->isBanned()) {
             $message = $user->banMessage();
 
             Auth::guard('web')->logout();

@@ -27,7 +27,8 @@ class UserController extends Controller
         if (isset($validated['search']) && $validated['search'] !== '') {
             $search = $validated['search'];
 
-            $query->where('name', 'like', '%' . $search . '%')->orWhere('email', 'like', '%' . $search . '%');
+            $query->where('name', 'like', '%' . $search . '%');
+            $query->Where('email', 'like', '%' . $search . '%');
         }
 
 

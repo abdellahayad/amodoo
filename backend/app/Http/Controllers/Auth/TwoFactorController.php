@@ -75,7 +75,7 @@ class TwoFactorController extends Controller
         $google2fa = new Google2FA();
 
         $user = User::find($userId);
-        if ($user->isBanned()) {
+        if ($user && $user->isBanned()) {
             $request->session()->forget('2fa:user:id');
 
             return response()->json([

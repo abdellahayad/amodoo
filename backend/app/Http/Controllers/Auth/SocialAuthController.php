@@ -55,7 +55,7 @@ class SocialAuthController extends Controller
                 
         }
         
-        if ($user->isBanned()) {
+        if ($user && $user->isBanned()) {
             return redirect($appUrl .'/login?error=banned');
         }
 
