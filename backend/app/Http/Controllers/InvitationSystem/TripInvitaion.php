@@ -83,6 +83,7 @@ class TripInvitaion extends Controller
         $op = $UserInvite["opperation"];
         $respond = null;
         if ($op === "accept") {
+            // dd($op);
             if ($InviteCnt->isFull) {
                 $respond = $InviteCnt->fillRespondArray(409, "trip is full");
             } else {

@@ -22,7 +22,7 @@ export default function TripCard({ trip, onRefresh, canManage = true }) {
     if (!window.confirm("Delete this trip?")) return;
     try{
       await axios.delete(`/api/trips/${id}`, { withCredentials: true});
-        onRefresh();
+      onRefresh();
     }catch(err){
 
     }

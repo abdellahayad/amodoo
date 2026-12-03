@@ -27,7 +27,7 @@ class AuthController extends Controller
         ]);
         
         $user->assignRole('user');
-
+    
         Auth::login($user);
         $request->session()->regenerate();
 
@@ -98,8 +98,8 @@ class AuthController extends Controller
         if (! $user) {
             return response()->json([
                 'user' => null,
-        ]);
-    }
+            ]);
+        }
         return response()->json([
             'user' => $this->formatUser($user),
         ]);

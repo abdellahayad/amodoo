@@ -48,7 +48,7 @@ php artisan boost:install
 ## to install PDO MySQL driver
     sudo apt-get install -y php8.5-mysql
 ## to createa a user
-    sudo mysql -e "CREATE DATABASE IF NOT EXISTS wanderMatch; DROP USER IF EXISTS 'wandermatch'@'localhost'; CREATE USER 'wandermatch'@'localhost' IDENTIFIED BY ''; GRANT ALL PRIVILEGES ON wanderMatch.* TO 'wandermatch'@'localhost'; FLUSH PRIVILEGES;"
+    sudo mysql -e "CREATE DATABASE IF NOT EXISTS amodoo; DROP USER IF EXISTS 'amodoo'@'localhost'; CREATE USER 'amodoo'@'localhost' IDENTIFIED BY ''; GRANT ALL PRIVILEGES ON amodoo.* TO 'amodoo'@'localhost'; FLUSH PRIVILEGES;"
 
 Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 

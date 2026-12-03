@@ -15,7 +15,7 @@ export default function LegalPage({ title, intro, updatedAt, sections, otherPage
 
         <header className="mb-9 border-b border-border pb-7">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-            WanderMatch · Legal
+            amodoo · Legal
           </p>
           <h1 className="mb-4 text-3xl sm:text-4xl">{title}</h1>
           <p className="max-w-3xl text-sm leading-7 text-muted-foreground sm:text-base">

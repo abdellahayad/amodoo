@@ -8,7 +8,6 @@ export default function FriendSearch() {
         e.preventDefault();
         let user = e.target.friend.value.trim();
         if (user.length === 0) {
-            setError(null);
             return;
         }
 
@@ -16,14 +15,14 @@ export default function FriendSearch() {
         try {
             let { dataTmp } = await axios.post(`api/friends/requests`, { username: user })
             toast.success("request sent", {
-                position: "top-left",
+                position: window.innerWidth < 640 ? "bottom-center" : "top-center",
             });
 
         }
         catch (e) {
             if (e.status !== 201) {
                 toast.error(e.response.data.message, {
-                    position: window.innerWidth < 640 ? "bottom-center" : "top-left",
+                    position: window.innerWidth < 640 ? "bottom-center" : "top-center",
                 });
             }
         }
