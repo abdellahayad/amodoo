@@ -185,12 +185,34 @@ The project was developed collaboratively, with each team member taking responsi
 
 ## 1. yadib
 
-**Assigned modules:** Real-time Features, Advanced Search, and Friends System.
+**Assigned modules:** Real-time Features, Advanced Search with Pagination, and Friends System.
 
-**Contributions:**
+### Contributions
 
-**Challenges and solutions:**
+- **Real-time Features:**
+  - Implemented real-time communication using Laravel Reverb and Laravel Echo.
+  - Developed WebSocket event broadcasting to enable real-time messaging between clients.
+  - Implemented online presence indicators to display users' connection status.
 
+- **Advanced Search:**
+  - Developed backend search functionality with filtering, sorting, and pagination.
+  - Implemented dynamic search requests between the React frontend and Laravel backend.
+
+- **Friends System:**
+  - Implemented friend requests, including sending, accepting, and rejecting requests, as well as friendship management.
+  - Developed backend logic to prevent duplicate friendships and handle friendship relationships in both directions.
+  - Integrated the friends interface with the backend API.
+
+### Challenges and Solutions
+
+- **WebSocket Configuration and Connection Management:** Configuring Laravel Reverb to work correctly with Laravel Echo was challenging. I had to understand how WebSockets work within Laravel, including channel routing, the differences between public, private, and presence channels, and the roles of events and listeners. I also had to ensure that real-time updates were delivered to the correct users.
+  - **Solution:** Studied Laravel's broadcasting system and WebSocket architecture, configured Laravel Reverb and Laravel Echo, organized channel subscriptions, and implemented authorization checks for private channels.
+
+- **Friendship Relationship Validation:** Preventing duplicate friendships when two users could initiate requests toward each other.
+  - **Solution:** Implemented database queries that check friendship records in both directions before creating a new relationship.
+
+- **Advanced Search Performance:** Combining multiple filters, sorting options, and pagination while keeping search results consistent.
+  - **Solution:** Used Laravel Eloquent query building to apply filters and sorting on the backend before retrieving paginated results.
 
 ## 2. abnaji-e
 
