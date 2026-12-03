@@ -33,7 +33,7 @@ export default function FriendsList() {
     }
 
     if (array.length === 0)
-        return <div className="flex flex-col items-center justify-center  p-8 min-h-64 text-center bg-white border border-slate-200 rounded-xl">
+        return <div className=" flex flex-col items-center justify-center  p-8 min-h-64 text-center bg-white border border-slate-200 rounded-xl">
             <div key={0} className="p-4 rounded-full bg-sky-100 text-sky-600">
                 {obj.choice.pending ? "📩" : "👥"}
             </div>
