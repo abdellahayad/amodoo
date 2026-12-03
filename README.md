@@ -112,8 +112,9 @@ AI assistance was used to help prepare this README by summarizing repository con
 
 
 ## Database Schema
-
-// add schema and relationship table
+<p align="center">
+  <img src="frontend/public/databaseSchema.jpg" alt="Project Screenshot" width="1500">
+</p>
 
 ## Features List
 

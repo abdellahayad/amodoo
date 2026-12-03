@@ -45,13 +45,6 @@ services:
       - backend_bootstrap_cache:/var/www/html/bootstrap/cache
     env_file:
       - ./backend/.env
-    # environment:
-    #   REVERB_APP_ID: "605366"
-    #   REVERB_APP_KEY: "uhhn97ispchryierebri"
-    #   REVERB_APP_SECRET: "uzfnnfx7ubmhg6refboo"
-    #   REVERB_HOST: "0.0.0.0"
-    #   REVERB_PORT: "9090"
-    #   REVERB_SCHEME: "http"
     depends_on:
       - backend
     networks:
