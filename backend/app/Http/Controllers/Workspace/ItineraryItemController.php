@@ -48,8 +48,8 @@ class ItineraryItemController extends Controller
 
         $data = $request->validate([
             'day_number' => ['sometimes', 'integer', 'min:1', 'max:' . $trip->day_number],
-            'location_name' => ['sometimes', 'required', 'string', 'max:255'],
-            'detail' => ['sometimes', 'nullable', 'string', 'max:1000'],
+            'location_name' => ['sometimes', 'required', 'string', 'max:125'],
+            'detail' => ['sometimes', 'nullable', 'string', 'max:255'],
             'start_time' => ['sometimes', 'nullable', 'date_format:H:i'],
         ]);
 
