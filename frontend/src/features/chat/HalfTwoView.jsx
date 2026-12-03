@@ -29,7 +29,6 @@ function HalfTwoView(props) {
     if (props.newMessage.sender_id !== user.id)
       setData((prev) => [...prev, props.newMessage])
   }, [props.newMessage])
-  console.log(metadata)
 
   return (
     <div className="flex flex-col h-full">
@@ -91,7 +90,7 @@ function HalfTwoView(props) {
               setData((prev) => [...prev, data]);
               setMessageInput("");
             } catch (err) {
-              console.log(err);
+              toast.error(err.response?.data?.message || "Something Went Wrong");
             }
           }}
           className="flex items-center gap-3 shadow-xl rounded-xl border border-border bg-card p-2"

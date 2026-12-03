@@ -55,23 +55,3 @@ export default function TripCard({ Trip }) {
     </div>
   );
 }
-
-
-
-//  <div className="flex flex-col gap-3 text-sm">
-
-//           <div className="flex items-center gap-3">
-//             <CalendarDays className="text-blue-500" size={20} />
-//             <div>
-//               <p className="text-xs text-muted-foreground">Start date</p>
-//               <p className="font-medium">{Trip.startDate}</p>
-//             </div>
-//           </div>
-
-//           <div className="flex items-center gap-3">
-//             <CalendarCheck className="text-green-500" size={20} />
-//             <div>
-//               <p className="text-xs text-muted-foreground">End date</p>
-//               <p className="font-medium">{Trip.endDate}</p>
-//             </div>
-//           </div>

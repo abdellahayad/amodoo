@@ -52,16 +52,14 @@ function StartTrip(props){
                 withCredentials: true,
             });
 
-            console.log("Trip created:", data.data);
             setImgLoadError("");
             props.onCreate();
             props.cancelClick();
             toast.success("Trip Created Successfully")
         } catch (err) {
-            console.log(err.response?.data || err.message);
             setHide(false);
             setImgLoadError(err.response?.data.message);
-            toast.error(err.response.data.message);
+            toast.error(err.response?.data?.message || "Something Went Wrong");
         }
     }
 

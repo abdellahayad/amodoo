@@ -59,9 +59,8 @@ function Chat() {
                     withCredentials: true,
                 });
                 setChannels(data);
-                console.log(data);
             } catch (err) {
-                console.log(err);
+                toast.error(err.response?.data?.message || "Something Went Wrong");
             }
         }
         load();
@@ -73,10 +72,8 @@ function Chat() {
                     withCredentials: true,
                 });
                 setFriends(data);
-                console.log("user ", + token);
-                console.log(data);
             } catch (err) {
-                console.log(err);
+                toast.error(err.response?.data?.message || "Something Went Wrong");
             }
         }
         load();
@@ -88,39 +85,14 @@ function Chat() {
                     withCredentials: true,
                 });
                 setMessages(data);
-                console.log(data);
             } catch (err) {
-                console.log(err);
+                toast.error(err.response?.data?.message || "Something Went Wrong");
             }
         }
         if (fetchChat)
             load();
         setFetchChat(false);
     }, [fetchChat]);
-
-    // function listenToTheChannel() {
-    //     if (target === undefined && fetchChat === false)
-    //         return;
-    //     console.log("target, ", target);
-    //     let channel = `group_chat.${target}`;
-    //     if (chatType === "user") {
-    //         let arr = [user.id, target].sort();
-    //         channel = `chat.${arr[0]}.${arr[1]}`;
-    //     }
-    //     // const { leaveChannel, leave, stopListening, listen } = useEcho(
-    //     //     channel,
-    //     //     "broadcastMessage",
-    //     //     (e) => {
-    //     //         // if (e.sender_id !== user.id) setData((prev) => [...prev, e]);
-    //     //     },
-    //     // );
-    // }
-
-    // if (oldTarget != target) {
-    //     listenToTheChannel();
-    //     setOldTarget(target);
-    // }
-
 
     const q = search.toLowerCase();
     const channelList = (channels || []).filter((v) => !q || v.channel_name.toLowerCase().includes(q));

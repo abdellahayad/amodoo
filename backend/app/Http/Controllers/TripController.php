@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Trip;
-// use App\Models\TripMember;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -39,8 +38,7 @@ class TripController extends Controller
         if ($request->hasFile('cover')) {
             $validated['cover'] = $request->file('cover')->store('trips', 'public');
         }
-
-        // create trip
+        
         $trip = $request->user()->trips()->create($validated);
 
         return response()->json(['message' => 'Trip created successfully.', 'data' => $trip], 201);
