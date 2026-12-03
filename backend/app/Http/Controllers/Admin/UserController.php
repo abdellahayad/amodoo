@@ -19,24 +19,38 @@ class UserController extends Controller
 
         $validated = $request->validate([
             'search' => 'sometimes|string|max:100',
-            'role' => 'sometimes|string|max:100',
+            'role' => 'sometimes|string|in:admin,moderator,user',
         ]);
 
         $query = User::with('roles');
 
-        if (isset($validated['search']) && $validated['search'] !== '') {
+        if (!empty($validated['search'])) {
             $search = $validated['search'];
 
-            $query->where('name', 'like', '%' . $search . '%')->orWhere('email', 'like', '%' . $search . '%');
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                ->orWhere('email', 'like', "%{$search}%");
+            });
         }
 
-
-        if (isset($validated['role']) && $validated['role'] !== '') {
+        if (!empty($validated['role'])) {
             $role = $validated['role'];
 
-            $query->whereHas('roles', function ($roles) use ($role) {
-                $roles->where('name', $role);
+            $query->whereHas('roles', function ($q) use ($role) {
+                $q->where('name', $role);
             });
+
+            if ($role === 'user') {
+                $query->whereDoesntHave('roles', function ($q) {
+                    $q->whereIn('name', ['admin', 'moderator']);
+                });
+            }
+
+            if ($role === 'moderator') {
+                $query->whereDoesntHave('roles', function ($q) {
+                    $q->where('name', 'admin');
+                });
+            }
         }
 
         $users = $query->latest()->get();

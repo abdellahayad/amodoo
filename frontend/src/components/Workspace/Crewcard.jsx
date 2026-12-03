@@ -8,7 +8,6 @@ function MemberRow({ member, user, canManageMembers, onChangeRole, onRemove, onL
   const isMe = Number(member.user_id) === Number(user?.id);
   const isOwnerRow = member.role === "owner";
   const isPending = member.status === "pending"
-  // console.log(isPending)
 
   let roleView;
   if (isOwnerRow) {
@@ -122,7 +121,6 @@ export default function Crewcard({ tripId, user, members = [], trip, loadCrew, l
 
   const handleAccept = (member) =>
     run(async () => {
-      console.log("member => ", member)
       await acceptTripMember(tripId, member.user_id, { status: "accepted" });
       await loadCrew();
     }, "Could not accept this invitation.");

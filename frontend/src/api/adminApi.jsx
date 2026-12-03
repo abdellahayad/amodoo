@@ -4,7 +4,7 @@ export const getAdminStats = () =>
   client.get('/admin/stats',).then((res) => res.data);
 
 export const getAdminUsers = (params = {}) =>
-  client.get('/admin/users', params ).then((res) => res.data);
+  client.get('/admin/users', {params} ).then((res) => res.data);
 
 export const deleteAdminUsers = (id) =>
   client.delete(`/admin/users/${id}`).then((res) => res.data);
@@ -17,7 +17,7 @@ export const banAdminUser = (id, duration) =>
     .then((res) => res.data);
 
 export const getAdminTrips = (params = {}) =>
-  client.get('/admin/trips',params ).then((res) => res.data);
+  client.get('/admin/trips',{params} ).then((res) => res.data);
 
 export const deleteAdminTrip = (id) =>
   client.delete(`/admin/trips/${id}`,).then((res) => res.data);

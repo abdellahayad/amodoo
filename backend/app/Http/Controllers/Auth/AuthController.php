@@ -51,7 +51,7 @@ class AuthController extends Controller
 
         $user = Auth::user();
 
-        if ($user->isBanned()) {
+        if ($user && $user->isBanned()) {
             $message = $user->banMessage();
             Auth::guard('web')->logout();
             $request->session()->invalidate();
