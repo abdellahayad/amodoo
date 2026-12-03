@@ -25,9 +25,6 @@ export default function WorkSpace() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  console.log("user: ", user)
-
-
   useEffect(() => {
     let active = true;
     setLoading(true);

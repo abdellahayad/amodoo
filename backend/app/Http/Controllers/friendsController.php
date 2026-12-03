@@ -93,5 +93,3 @@ class friendsController extends Controller
         ], 200);
     }
 }
-
-// first : return one eloquent model | but get : return and array of eloquent model 

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-// use App\Models\Channels;
 use App\Models\Notifications;
 use Illuminate\Http\Request;
 

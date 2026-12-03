@@ -4,6 +4,7 @@ import DisplayCard from "./DisplayCard";
 
 import { useAuth } from "../auth/AuthContext";
 import { Navigate } from 'react-router-dom';
+import { toast } from "react-toastify";
 
 function Alerts(){
     const [notifications, setNotifications] = useState([]);
@@ -19,10 +20,8 @@ function Alerts(){
                     withCredentials: true
                 });
                 setNotifications(data);
-                console.log(data);
-                console.log("notification");
             } catch (err){
-                console.log(err);
+                toast.error(err.response?.data?.message || "Something Went Wrong");
             }
         }
         load();

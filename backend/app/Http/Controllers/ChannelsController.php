@@ -32,7 +32,6 @@ class ChannelsController extends Controller
         return response()->json($channels, 200);
     }
 
-    // may be i need to delete this store function
     public function store(Request $request){
         $current_user_id = auth()->id();
 
