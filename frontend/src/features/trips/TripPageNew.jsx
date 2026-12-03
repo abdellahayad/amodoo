@@ -28,7 +28,7 @@ function TripPageNew() {
                 withCredentials: true,
             });
 
-            setTrips(hosted.data);
+            setTrips(hosted);
             setOwnedTrips(hosted);
             setJoinedTrips(joined);
 

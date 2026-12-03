@@ -34,7 +34,7 @@ export default function DashboardPage() {
   return (
     <div>
       <div className="mb-7">
-        <p className="text-sm text-slate-500">Amodoo / Admin</p>
+        <p className="text-sm text-slate-500">amodoo / Admin</p>
         <h1 className="text-3xl font-semibold text-slate-900">
           Overview
         </h1>
@@ -149,7 +149,7 @@ export default function DashboardPage() {
             <div>
               <h2 className="font-semibold">Recent trips</h2>
               <p className="mt-1 text-xs text-slate-500">
-                Recently added to WanderMatch
+                Recently added to amodoo
               </p>
             </div>
 

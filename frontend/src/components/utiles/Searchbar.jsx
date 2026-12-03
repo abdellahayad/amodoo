@@ -41,9 +41,9 @@ export default function SearchBar({
                     className="rounded-lg border bg-white px-3 py-2.5 text-sm"
                 >
                     <option value="">All roles</option>
-                    <option>User</option>
-                    <option>Moderator</option>
-                    <option>Admin</option>
+                    <option>user</option>
+                    <option>moderator</option>
+                    <option>admin</option>
                 </select>}
             {isTrips && <div className="flex flex-wrap gap-2">
             <select

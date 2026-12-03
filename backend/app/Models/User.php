@@ -93,6 +93,8 @@ class User extends Authenticatable
             'two_factor_secret' => 'encrypted',
             'two_factor_recovery_codes' => 'encrypted:array',
             'two_factor_confirmed_at' => 'datetime',
+            'banned_at' => 'datetime',
+            'banned_until' => 'datetime',
         ];
     }
 
@@ -117,7 +119,12 @@ class User extends Authenticatable
 
     public function banMessage(): string
     {
-        return 'Your account is suspended until ' . $this->banned_until->toDayDateTimeString() . '.';
+        if ($this->banned_until === null) {
+            return 'Your account has been permanently banned.';
+        }
+
+        return 'Your account is banned until ' .
+            $this->banned_until->toDayDateTimeString() . '.';
     }
     
 }

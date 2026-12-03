@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
+
 
 class UserController extends Controller
 {
@@ -17,24 +19,38 @@ class UserController extends Controller
 
         $validated = $request->validate([
             'search' => 'sometimes|string|max:100',
-            'role' => 'sometimes|string|max:100',
+            'role' => 'sometimes|string|in:admin,moderator,user',
         ]);
 
         $query = User::with('roles');
 
-        if (isset($validated['search']) && $validated['search'] !== '') {
+        if (!empty($validated['search'])) {
             $search = $validated['search'];
 
-            $query->where('name', 'like', '%' . $search . '%')->orWhere('email', 'like', '%' . $search . '%');
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                ->orWhere('email', 'like', "%{$search}%");
+            });
         }
 
-
-        if (isset($validated['role']) && $validated['role'] !== '') {
+        if (!empty($validated['role'])) {
             $role = $validated['role'];
 
-            $query->whereHas('roles', function ($roles) use ($role) {
-                $roles->where('name', $role);
+            $query->whereHas('roles', function ($q) use ($role) {
+                $q->where('name', $role);
             });
+
+            if ($role === 'user') {
+                $query->whereDoesntHave('roles', function ($q) {
+                    $q->whereIn('name', ['admin', 'moderator']);
+                });
+            }
+
+            if ($role === 'moderator') {
+                $query->whereDoesntHave('roles', function ($q) {
+                    $q->where('name', 'admin');
+                });
+            }
         }
 
         $users = $query->latest()->get();
@@ -45,23 +61,52 @@ class UserController extends Controller
         ]);
     }
 
+    public function store(Request $request) {
+        $this->authorize('create', User::class);    
 
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:25', 'min:2', 'regex:/^[\pL\s\-.\']+$/u'],
+            'email' => ['required','email:rfc', 'string', 'max:40', 'unique:users,email'],
+            'password' => ['required', 'string', 'confirmed', Password::min(12)->letters()->mixedCase()->numbers()->symbols()],
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+        ]);
+        
+        $user->assignRole('user');
+
+        return response()->json([
+            'user' => $this->formatUser($user),
+        ], 201);
+    }
 
     public function update(Request $request, User $user)
     {
         $this->authorize('update', $user);
 
-        $validated = $request->validate(['role' => ['sometimes', 'string', 'exists:roles,name']]);
+        $validated = $request->validate([
+            'name' => ['sometimes', 'required', 'string', 'max:25', 'min:2', 'regex:/^[\pL\s\-.\']+$/u'],
+            'role' => ['sometimes', 'required', 'string', 'exists:roles,name'],
+        ]);
+
+        $user->update([
+            'name' => $validated['name'] ?? $user->name,
+        ]);
 
         if (isset($validated['role'])) {
             $this->authorize('changeRole', $user);
-
             $user->syncRoles([$validated['role']]);
         }
 
         $user->load('roles');
 
-        return response()->json($user);
+        return response()->json([
+            'message' => 'User updated successfully.',
+            'user' => $user,
+        ]);
     }
 
 
@@ -105,6 +150,7 @@ class UserController extends Controller
             'user' => $user,
         ]);
     }
+    
     public function destroy(User $user)
     {
         $this->authorize('delete', $user);
@@ -114,5 +160,15 @@ class UserController extends Controller
         return response()->json([
             'message' => 'User deleted successfully.',
         ]);
+    }
+
+    private function formatUser(User $user)
+    {
+        return array_merge(
+            $user->toArray(),
+            [
+                'roles' => $user->getRoleNames(),
+            ]
+        );
     }
 }

@@ -40,7 +40,6 @@ function Chat() {
         let channel = `group_chat.${target}`;
         if (chatType === "user") {
             let arr = [user.id, target].sort((A, B) => A - B);
-            console.log("arr=> ", arr);
             channel = `chat.${arr[0]}.${arr[1]}`;
         }
 

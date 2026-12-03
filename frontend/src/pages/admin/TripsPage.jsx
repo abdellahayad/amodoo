@@ -160,7 +160,7 @@ export default function TripsPage() {
     <div>
       <div className="mb-7">
         <p className="mb-2 text-sm text-slate-500">
-          Amodoo / Admin
+          amodoo / Admin
         </p>
 
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -184,39 +184,10 @@ export default function TripsPage() {
       <AdminNotice type="success">{notice}</AdminNotice>
 
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-        {/* <div className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:items-center"> */}
-
           <SearchBar search={search} setSearch={setSearch} admin="trips" placeholder="Search title, destination or owner"
           filter={{ "visibility": visibility, "status": status }} 
           onFilterChange={{ "setVisibility": setVisibility, "setStatus": setStatus }}/>
-          {/* <div className="flex flex-wrap gap-2">
-            <select
-              value={status}
-              onChange={(event) => {
-                setStatus(event.target.value);
-              }}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#19B69F]"
-            >
-              <option value="">All statuses</option>
-              <option value="planning">Planning</option>
-              <option value="confirmed">Confirmed</option>
-              <option value="past">Past</option>
-            </select>
-
-            <select
-              value={visibility}
-              onChange={(event) => {
-                setVisibility(event.target.value);
-              }}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#19B69F]"
-            >
-              <option value="">All visibility</option>
-              <option value="public">Public</option>
-              <option value="private">Private</option>
-            </select>
-          </div> */}
-        {/* </div> */}
-
+        
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] text-left text-sm">
             <thead className="bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500">

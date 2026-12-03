@@ -27,7 +27,7 @@ class AuthController extends Controller
         ]);
         
         $user->assignRole('user');
-
+    
         Auth::login($user);
         $request->session()->regenerate();
 
@@ -51,7 +51,7 @@ class AuthController extends Controller
 
         $user = Auth::user();
 
-        if ($user->isBanned()) {
+        if ($user && $user->isBanned()) {
             $message = $user->banMessage();
             Auth::guard('web')->logout();
             $request->session()->invalidate();
@@ -98,8 +98,8 @@ class AuthController extends Controller
         if (! $user) {
             return response()->json([
                 'user' => null,
-        ]);
-    }
+            ]);
+        }
         return response()->json([
             'user' => $this->formatUser($user),
         ]);

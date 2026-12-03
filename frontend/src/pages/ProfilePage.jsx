@@ -123,7 +123,7 @@ export default function ProfilePage() {
         <div className='min-h-screen bg-background pb-[3.5rem] md:pb-0'>
            
 
-            <div className='relative h-52 w-full bg-gradient-to-br from-primary via-primary/80 to-primary/60'>
+            <div className='relative h-52 w-full bg-linear-to-br from-primary via-primary/80 to-primary/60'>
                 <button
                     onClick={logout}
                     className='absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-lg text-white
@@ -133,7 +133,7 @@ export default function ProfilePage() {
                     <LogOut size={13} />
                     Sign out
                 </button>
-                {user.roles?.includes('admin') && (
+                {(user.roles?.includes('admin') || user.roles?.includes('moderator')) && (
                     <Link to="/admin"
                     className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-lg text-white
                                bg-destructive/90  hover:bg-destructive hover:text-white text-xs font-medium transition">

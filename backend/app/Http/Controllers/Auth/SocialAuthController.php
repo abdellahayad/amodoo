@@ -22,12 +22,13 @@ class SocialAuthController extends Controller
 
     public function callback(Request $request, string $provider)
     {
+        $appUrl = rtrim(config('app.url'), '/');
         try {
             $socialUser = Socialite::driver($provider)->user();
         } catch (InvalidStateException $e) {
-            return redirect('https://localhost:8080/login?error=invalid_state');
+            return redirect($appUrl .'/login?error=invalid_state');
         } catch (Exception $e) {
-            return redirect('https://localhost:8080/login?error=auth_failed');
+            return redirect($appUrl .'/login?error=auth_failed');
         }
 
         $user = User::where('provider', $provider)
@@ -54,20 +55,22 @@ class SocialAuthController extends Controller
                 
         }
         
-        if ($user->isBanned()) {
-            return redirect('https://localhost:8080/login?error=banned');
+        if ($user && $user->isBanned()) {
+            return redirect($appUrl .'/login?error=banned');
         }
 
         if ($user->two_factor_confirmed_at) {
             $request->session()->put('2fa:user:id', $user->id);
 
-           return redirect('https://localhost:8080/login?2fa=pending');
+           return redirect($appUrl .'/login?2fa=pending');
         }
-        $user->assignRole('user');
+        if (!$user->hasAnyRole())
+            $user->assignRole('user');
 
         Auth::login($user);
         $request->session()->regenerate();
-
-        return redirect('https://localhost:8080/profile');
+        if ($user->hasAnyRole(['admin', 'moderator']))
+            return redirect($appUrl .'/admin');
+        return redirect($appUrl .'/profile');
     }
 }

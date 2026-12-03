@@ -12,7 +12,7 @@ export default function LoginPage() {
     function handleLoginSuccess(user) {
         setUser(user);
 
-        if (user.roles?.includes("admin")) {
+        if (user.roles?.includes("admin") || user.roles?.includes("moderator")) {
             navigate("/admin", { replace: true });
         } else {
             navigate("/profile", { replace: true });
@@ -20,7 +20,7 @@ export default function LoginPage() {
     }
 
     if (user)
-        return  <Navigate to={user.roles?.includes("admin") ? "/admin" : "/profile"} replace/>;
+        return  <Navigate to={(user.roles?.includes("admin") || user.roles?.includes("moderator")) ? "/admin" : "/profile"} replace/>;
 
     return (
         <div>

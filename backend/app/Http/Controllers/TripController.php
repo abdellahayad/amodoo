@@ -41,34 +41,34 @@ class TripController extends Controller
         }
 
         // create trip
-        $trip = $request->user()->trips()->create($validated);  // create trip
+        $trip = $request->user()->trips()->create($validated);
 
         return response()->json(['message' => 'Trip created successfully.', 'data' => $trip], 201);
     }
 
-    // public function update(Request $request, Trip $trip)
-    // {
-    //     Gate::authorize('update', $trip);
+    public function update(Request $request, Trip $trip)
+    {
+        Gate::authorize('update', $trip);
 
-    //     $validated = $request->validate([
-    //         'title' => 'sometimes|string|max:50',
-    //         'destination' => 'sometimes|string|max:50',
-    //         'crew' => 'sometimes|integer',
-    //         'visibility' => 'sometimes|in:public,private',
-    //         'stat' => 'sometimes|in:all,planning,confirmed,past',
-    //         'cover' => 'sometimes|mimes:jpeg,png,jpg,gif|max:2048',
-    //         'day_number' => 'sometimes|integer',
-    //         'start_date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:today'],
-    //         'end_date' => ['sometimes', 'date_format:Y-m-d', 'after:start_date'],
-    //     ]);
+        $validated = $request->validate([
+            'title' => 'sometimes|string|max:50',
+            'destination' => 'sometimes|string|max:50',
+            'crew' => 'sometimes|integer',
+            'visibility' => 'sometimes|in:public,private',
+            'stat' => 'sometimes|in:all,planning,confirmed,past',
+            'cover' => 'sometimes|mimes:jpeg,png,jpg,gif|max:2048',
+            'day_number' => 'sometimes|integer',
+            'start_date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'end_date' => ['sometimes', 'date_format:Y-m-d', 'after:start_date'],
+        ]);
         
-    //     if ($request->hasFile('cover')) {
-    //         $validated['cover'] = $request->file('cover')->store('photos', 'public');
-    //     }
+        if ($request->hasFile('cover')) {
+            $validated['cover'] = $request->file('cover')->store('photos', 'public');
+        }
 
-    //     $trip->update($validated);
-    //     return response()->json(['message' => 'Trip updated successfully.', 'data' => $trip]);
-    // }
+        $trip->update($validated);
+        return response()->json(['message' => 'Trip updated successfully.', 'data' => $trip]);
+    }
 
     public function destroy(Request $request, Trip $trip)
     {
@@ -76,7 +76,7 @@ class TripController extends Controller
         $trip->delete();
         return response()->json(['message' => 'Trip deleted successfully.']);
     }
-
+    
     // public function stats(Request $request)
     // {
     //     $user = $request->user();

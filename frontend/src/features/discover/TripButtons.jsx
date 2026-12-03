@@ -26,7 +26,6 @@ export default function TripButtons({ tripId, userStatus, tripType, isFull }) {
     try {
       res = await axios.post(endPoint, { UserInvite });
       let TripStatus = res.data.tripStatus;
-      console.log(TripStatus)
       if (TripStatus.userStatus === "accepted")
         toast.success("you joined the trip");
       if (TripStatus.userStatus === "pending")
