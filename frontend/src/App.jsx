@@ -42,10 +42,11 @@ function App() {
       if (state !== 'connected') {
         Echo.connect();
       }
+
       Echo.join("online")
         .here((users) => setUsersStatus(users))
         .joining((user) => { setUsersStatus((prev) => [...prev, user]) })
-        .leaving((user) => {
+        .leaving(() => {
           setUsersStatus((prev) => {
             const index = prev.indexOf(user.userId);
             prev.splice(index, 1)
@@ -53,10 +54,13 @@ function App() {
           })
         })
       return () => {
-        Echo.leaveAllChannels();
-        Echo.disconnect();
+        const state = Echo.connector.pusher.connection.state;
+        if (state === 'connected') {
+          Echo.leave("online");
+          Echo.disconnect();
+        }
       }
-    }, [user])
+    }, [user?.id])
 
   if (loading) {
     return <div className="p-8 text-center">Loading...</div>;
