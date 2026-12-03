@@ -3,10 +3,10 @@ import Pusher from 'pusher-js';
 
 const EchoInstance = new Echo({
     broadcaster: 'reverb',
-    key: "uhhn97ispchryierebri",
-    wsHost: "localhost",
-    wsPort: 8080,
-    wssPort: 8080,
+    key: import.meta.env.VITE_REVERB_APP_KEY,
+    wsHost: import.meta.env.VITE_REVERB_HOST,
+    wsPort: import.meta.env.VITE_REVERB_PORT,
+    wssPort: import.meta.env.VITE_REVERB_PORT,
 })
 
 export default EchoInstance;
