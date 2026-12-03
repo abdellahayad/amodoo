@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import {Trash2} from 'lucide-react';
+import {Trash2, UserRoundPlus} from 'lucide-react';
+import AddUser  from "@/components/admin/AddUser"
 
 import { useAuth } from "@/features/auth/AuthContext";
 import {getAdminUsers, updateAdminUser, banAdminUser, deleteAdminUsers} from "@/api/adminApi";
@@ -50,6 +51,7 @@ const canManageUsers = (isAdmin || isModerator);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [addUser, setAddUser] = useState(false);
 
   const loadUsers = useCallback(async () => {
     setLoading(true);
@@ -122,6 +124,10 @@ const canManageUsers = (isAdmin || isModerator);
     }
   }
 
+  async function handleCreateUser() {
+    
+  }
+
   async function handleBan() {
     if (!selectedUser || !canManageUsers) return;
 
@@ -173,6 +179,12 @@ const canManageUsers = (isAdmin || isModerator);
           {total.toLocaleString()} users
         </p>
       </div>
+      <button 
+        onClick={() => setAddUser(true)}
+        className="bg-[#19B69F] hover:bg-[#149582] disabled:opacity-60 text-white font-semibold px-4 py-3 rounded-lg transition-colors"
+      >
+        Add User
+      </button>
 
       {error && (
         <AdminNotice>{error}</AdminNotice>
@@ -303,6 +315,11 @@ const canManageUsers = (isAdmin || isModerator);
         onBan={handleBan}
         onClose={closeManage}
       />
+      {addUser && <AddUser         
+        onClose={() => setAddUser(false)}
+        onUserCreated={(newUser) => {
+            setUsers((prev) => [newUser, ...prev]);
+        }}/>}
     </div>
   );
 }

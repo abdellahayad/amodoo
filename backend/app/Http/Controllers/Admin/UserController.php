@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
+
 
 class UserController extends Controller
 {
@@ -45,10 +47,32 @@ class UserController extends Controller
         ]);
     }
 
+    public function store(Request $request) {
+        $this->authorize('create', User::class);    
 
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:25', 'min:2', 'regex:/^[\pL\s\-.\']+$/u'],
+            'email' => ['required','email:rfc', 'string', 'max:40', 'unique:users,email'],
+            'password' => ['required', 'string', 'confirmed', Password::min(12)->letters()->mixedCase()->numbers()->symbols()],
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+        ]);
+        
+        $user->assignRole('user');
+
+        return response()->json([
+            'user' => $this->formatUser($user),
+        ], 201);
+    }
 
     public function update(Request $request, User $user)
     {
+            abort_unless(true, 403);
+
         $this->authorize('update', $user);
 
         $validated = $request->validate(['role' => ['sometimes', 'string', 'exists:roles,name']]);
@@ -105,6 +129,7 @@ class UserController extends Controller
             'user' => $user,
         ]);
     }
+    
     public function destroy(User $user)
     {
         $this->authorize('delete', $user);
@@ -114,5 +139,15 @@ class UserController extends Controller
         return response()->json([
             'message' => 'User deleted successfully.',
         ]);
+    }
+
+    private function formatUser(User $user)
+    {
+        return array_merge(
+            $user->toArray(),
+            [
+                'roles' => $user->getRoleNames(),
+            ]
+        );
     }
 }

@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 
-const roles = ["User", "Moderator", "Admin"];
+const roles = ["user", "moderator", "admin"];
 
 const banDurations = [
   { value: "24_hours", label: "24 hours" },
