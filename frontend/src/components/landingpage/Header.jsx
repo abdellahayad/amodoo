@@ -15,20 +15,20 @@ export default function Header() {
           <div className="items-center gap-8 text-sm md:flex">
             <Link
               href="/"
-              className="hidden transition-colors hover:text-[#17b98d]"
+              className="hidden md:block transition-colors hover:text-[#17b98d]"
             >
               Home
             </Link>
 
-            <Link to="/trips" className="hidden transition-colors hover:text-[#17b98d]">
+            <Link to="/trips" className="hidden md:block transition-colors hover:text-[#17b98d]">
               Trips
             </Link>
 
-            <Link to="/discover" className="hidden transition-colors hover:text-[#17b98d]">
+            <Link to="/discover" className="hidden md:block transition-colors hover:text-[#17b98d]">
               Groups
             </Link>
 
-            <Link to="/about" className="hidden transition-colors hover:text-[#17b98d]">
+            <Link to="/about" className="hidden md:block transition-colors hover:text-[#17b98d]">
               About
             </Link>
           </div>
