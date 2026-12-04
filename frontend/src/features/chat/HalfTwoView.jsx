@@ -26,8 +26,13 @@ function HalfTwoView(props) {
 
   useEffect(() => {
     if (props.newMessage === null) return;
-    if (props.newMessage.sender_id !== user.id)
-      setData((prev) => [...prev, props.newMessage])
+
+    setData((prev) => {
+      let r = null;
+      let length = prev.length;
+      length > 0 ? (prev[length - 1].id < props.newMessage.id ? r = [...prev, props.newMessage] : r = prev) : r = prev;
+      return r;
+    })
   }, [props.newMessage])
 
   return (
@@ -44,13 +49,13 @@ function HalfTwoView(props) {
             <Link to={`/profile/${v.sender_id}`} className="order-2">
               <img src={`
                   ${v.avatar ?
-                      v.avatar.startsWith("https") ?
-                        v.avatar
-                        : "/storage/" + v.avatar
-                    : v.sender_id == user?.id && user?.avatar ?
-                      user?.avatar.startsWith("https")?
-                        user?.avatar
-                        : "/storage/" + user?.avatar
+                  v.avatar.startsWith("https") ?
+                    v.avatar
+                    : "/storage/" + v.avatar
+                  : v.sender_id == user?.id && user?.avatar ?
+                    user?.avatar.startsWith("https") ?
+                      user?.avatar
+                      : "/storage/" + user?.avatar
                     : "../../../public/images/default-avatar.png"}
                 `}
                 alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2 hover:w-8 hover:h-8`}
