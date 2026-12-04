@@ -13,7 +13,6 @@ const sections = [
     id: "eligibility-accounts",
     heading: "2. Eligibility and accounts",
     items: [
-      "You must be at least 16 years old to use amodoo.",
       "You must provide accurate information when you register and keep it up to date.",
       "You are responsible for keeping your password and two-factor codes secret, and for everything done through your account.",
       "One person may not run several accounts to abuse the service. Tell us immediately if you think your account has been compromised.",
@@ -84,7 +83,7 @@ const sections = [
     id: "third-party-services",
     heading: "9. Third-party services",
     paragraphs: [
-      "amodoo uses third-party services such as Google for optional sign-in and Google Fonts for typography. Your use of those services is subject to their own terms and privacy policies. We are not responsible for them.",
+      "amodoo uses third-party services such as Google for optional sign-in. Your use of those services is subject to their own terms and privacy policies. We are not responsible for them.",
     ],
   },
   {
@@ -132,7 +131,7 @@ const sections = [
     heading: "14. Governing law and contact",
     paragraphs: [
       "These terms are governed by the laws applicable where the project’s administrators are based, and any dispute should first be handled in good faith between the parties. Mandatory consumer rights that apply where you live are not affected.",
-      "For questions, reports of abuse, or account requests, contact the administrators of this amodoo instance through the administrator account in the application or the project repository.",
+      "For questions, reports of abuse, or account requests, contact us using this mail [amodoo1337@gmail.com].",
     ],
   },
 ];
