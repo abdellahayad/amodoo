@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from 'axios';
+import { toast } from "react-toastify";
 
 function DisplayCard(props) {
     const [data, setData] = useState(props.data);
