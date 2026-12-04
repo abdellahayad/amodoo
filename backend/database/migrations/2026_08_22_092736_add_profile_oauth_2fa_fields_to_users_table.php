@@ -25,8 +25,7 @@ return new class extends Migration
             $table->string('provider_id')->nullable()->after('provider');
 
             $table->text('two_factor_secret')->nullable()->after('provider_id');
-            $table->text('two_factor_recovery_codes')->nullable()->after('two_factor_secret');
-            $table->timestamp('two_factor_confirmed_at')->nullable()->after('two_factor_recovery_codes');
+            $table->timestamp('two_factor_confirmed_at')->nullable()->after('two_factor_secret');
 
         });
     }

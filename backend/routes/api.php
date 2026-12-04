@@ -115,8 +115,8 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
 });
 
 
-Route::middleware('throttle:5,1')->group(function () {
-    Route::post('/forgot-password', [PasswordResetController::class, 'sendCode']);
-    Route::post('/verify-reset-code', [PasswordResetController::class, 'verifyCode']);
-    Route::post('/reset-password', [PasswordResetController::class, 'resetPassword']);
-});
+
+Route::post('/forgot-password', [PasswordResetController::class, 'sendCode']);
+Route::post('/verify-reset-code', [PasswordResetController::class, 'verifyCode']);
+Route::post('/reset-password', [PasswordResetController::class, 'resetPassword']);
+

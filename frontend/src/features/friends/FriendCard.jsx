@@ -95,7 +95,7 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
   friendData.friend_avatar === undefined ? friendData.friend_avatar = friendData.avatar : true;
   return (
     <div className="flex   p-2  rounded-sm hover:bg-slate-200  transition-all duration-300 ease-in-out" >
-      <img src={friendData.friend_avatar ?
+      <img referrerPolicy="no-referrer" src={friendData.friend_avatar ?
         friendData.friend_avatar.startsWith("https") ?
           friendData.friend_avatar
           : "/storage/" + friendData.friend_avatar

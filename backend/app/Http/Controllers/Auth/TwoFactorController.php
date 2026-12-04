@@ -83,13 +83,14 @@ class TwoFactorController extends Controller
             ], 403);
         }
 
-        if (! $google2fa->verifyKey($user->two_factor_secret, $request->code, 2)){
+        if (! $google2fa->verifyKey($user->two_factor_secret, $request->code, 1)){
             return response()->json([
                 'message' => 'Invalid 2FA code.'
                 ], 422);
         }
 
         $request->session()->forget('2fa:user:id');
+        
         Auth::login($user);
         $request->session()->regenerate();
 
