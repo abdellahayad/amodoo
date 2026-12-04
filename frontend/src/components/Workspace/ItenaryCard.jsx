@@ -33,7 +33,7 @@ function ActivityRow({ item, canEdit, onEdit, onDelete }) {
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
               <MapPin size={14} className="shrink-0 text-[#299b72]" />
-              <span className="truncate">{item.location_name}</span>
+              <span title={item.location_name} className="truncate">{item.location_name}</span>
             </div>
             {item.detail && (
               <p className="mt-1.5 whitespace-pre-wrap text-xs leading-5 text-slate-500">{item.detail}</p>
@@ -226,7 +226,7 @@ export default function ItenaryCard({ day, trip, items = [], canEdit, onSave, on
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-3 wrap-break-word">
             {items.map((item) => (
               <ActivityRow
                 key={item.id}
