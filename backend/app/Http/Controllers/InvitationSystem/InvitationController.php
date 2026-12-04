@@ -38,7 +38,7 @@ class InvitationController extends Controller
     public function __construct(array &$UserInvite)
     {
         $this->isFull = false;
-        $superUser = false;
+        $this->superUser = false;
         $this->json = ["message" => "ok", "success" => true, "status" => 200, "tripStatus" => ["userStatus" => "undefined"]];
         if ($this->userExist($UserInvite))
             $this->fillTripMembers($UserInvite["tripId"]);
@@ -87,7 +87,7 @@ class InvitationController extends Controller
             return false;
         }
         if ($member->role === "owner") {
-            $superUser = true;
+            $this->superUser = true;
             return true;
         } else if ($member->role === "moderator")
             return true;
@@ -119,13 +119,11 @@ class InvitationController extends Controller
         if ($this->json["success"] === true) {
             if ($this->isUserExistInTrip($UserInvite) == true)
                 $this->fillRespondArray(409, "confilict user is already in trip");
-            else
-            {
-                if ($isAdmin === false && $UserInvite["userId"] !== auth()->id())
-                {
+            else {
+                if ($isAdmin === false && $UserInvite["userId"] !== auth()->id()) {
                     $this->fillRespondArray(401, "sign in with your account to join");
                     return $this->json;
-                }   
+                }
                 $this->userJoin($UserInvite, $isAdmin);
             }
         }
@@ -177,6 +175,10 @@ class InvitationController extends Controller
         $member = $this->members->firstWhere("user_id", $UserInvite["userId"]);
         if ($member->role === "owner") {
             $this->fillRespondArray(401, "you can't edit the Owner role");
+            return;
+        }
+        if ($this->superUser === false) {
+            $this->fillRespondArray(401, "you must be the owner of trip to edit roles member");
             return;
         }
         $member->role = $UserInvite["role"];
