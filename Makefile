@@ -32,6 +32,7 @@ run: build up
 	$(MAKE) artisan cmd="storage:link --force"
 	$(MAKE) artisan cmd="migrate"
 	$(MAKE) artisan cmd="key:generate"
+	$(MAKE) artisan cmd="db:seed --class='AdminUserSeeder'"
 
 
 seed:

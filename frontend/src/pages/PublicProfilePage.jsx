@@ -25,7 +25,7 @@ export default function PublicProfilePage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-background flex items-center justify-center">
+            <div className="min-h-screen  flex items-center justify-center">
                 <Loader2 size={32} className="text-primary animate-spin" />
             </div>
         );
@@ -33,7 +33,7 @@ export default function PublicProfilePage() {
 
     if (error || !profile) {
         return (
-            <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
+            <div className="min-h-screen  flex flex-col items-center justify-center p-4">
                 <div className="bg-card border border-border rounded-2xl p-6 text-center max-w-md w-full shadow-lg">
                     <AlertCircle size={32} className="text-destructive mx-auto mb-2" />
                     <p className="text-sm font-medium mb-4">{error}</p>
@@ -46,7 +46,7 @@ export default function PublicProfilePage() {
     }
 
     return (
-        <div className="min-h-screen bg-background pb-[3.5rem] md:pb-0">
+        <div className="min-h-screen  pb-[3.5rem] md:pb-0">
             <div className="relative h-52 w-full bg-linear-to-br from-primary via-primary/80 to-primary/60">
                 <Link to={-1} className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-lg text-white bg-black/30 hover:bg-black/50 text-xs font-medium transition">
                     <ArrowLeft size={14} /> Back
@@ -75,7 +75,7 @@ export default function PublicProfilePage() {
                     </div>
                     <div className="py-2 border-b border-border">
                         <p className="text-xs text-muted-foreground mb-0.5">Email</p>
-                        <p className="text-sm">{profile.email}</p>
+                        <p className="text-sm wrap-break-word">{profile.email}</p>
                     </div>
                     <div className="py-2 border-b border-border">
                         <p className="text-xs text-muted-foreground mb-0.5">Username</p>
@@ -83,7 +83,7 @@ export default function PublicProfilePage() {
                     </div>
                     <div className="py-2 border-b border-border">
                         <p className="text-xs text-muted-foreground mb-0.5">Bio</p>
-                        <p className="text-sm">{profile.bio || 'No bio yet.'}</p>
+                        <p className="text-sm  wrap-break-word">{profile.bio || 'No bio yet.'}</p>
                     </div>
                     <div className="py-2 border-b border-border">
                         <p className="text-xs text-muted-foreground mb-0.5">Country</p>

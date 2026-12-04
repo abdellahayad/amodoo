@@ -25,7 +25,7 @@ export default function ProfilePage() {
     const [tab, setTab] = useState('profile');
     const [isPasswordModalOpen, setIsPasswordModalOpen] = useState();
     const [isTwoFactorModelOpen, setIsTwoFactorModelOpen] = useState();
-    const [avatarError, setAvatarError] = useState();
+
 
 
     if (!user)
@@ -70,16 +70,14 @@ export default function ProfilePage() {
         ];
 
         if (!allowedTypes.includes(file.type)) {
-            setAvatarError('Only JPEG, PNG, JPG and WEBP images are allowed.');
-            e.target.value = '';
-            setTimeout(() => setAvatarError(''), 2500);
+            toast.error('Only JPEG, PNG, JPG and WEBP images are allowed.');
+
             return;
         }
 
         if (file.size > 2048 * 1024) {
             toast.error('Image size must not exceed 2 MB.');
-            e.target.value = '';
-            setTimeout(() => setAvatarError(''), 2500);
+
 
             return;
         }
@@ -110,8 +108,8 @@ export default function ProfilePage() {
             toast.success("Avatar change Success!");
         }
         catch (err) {
-            setAvatarError(err.response?.data?.message || 'Avatar upload failed.');
-            setTimeout(() => setAvatarError(''), 2500);
+            toast.error(err.response?.data?.message || 'Avatar upload failed.');
+
         }
         finally {
             setUploading(false);
@@ -120,7 +118,7 @@ export default function ProfilePage() {
 
     return (
         
-        <div className='min-h-screen bg-background pb-[3.5rem] md:pb-0'>
+        <div className='min-h-screen  pb-[3.5rem] md:pb-0'>
            
 
             <div className='relative h-52 w-full bg-linear-to-br from-primary via-primary/80 to-primary/60'>
@@ -182,12 +180,6 @@ export default function ProfilePage() {
                     </div>
                             
                 </div>
-                 {avatarError && (
-                               <div className="mt-3 mb-3 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
-                                   <AlertCircle size={18} className="shrink-0" />
-                                   <span>{avatarError}</span>
-                               </div>
-                           )}
                 <div className='flex gap-1 p-1 bg-muted/50 rounded-xl mb-6 w-fit'>
                     <button
                         onClick={() => setTab('profile')}
@@ -204,7 +196,7 @@ export default function ProfilePage() {
                             ${tab == 'security'
                                 ? 'bg-card text-foreground shadow-sm border border-border'
                                 : 'text-muted-foreground hover:text-foreground'}`}
-                    >
+                    > 
                         Security
                     </button>
                 </div>
@@ -250,7 +242,7 @@ export default function ProfilePage() {
                                         placeholder="Bio"
                                         maxLength={500}
                                         rows={3}
-                                        className='w-full p-2 bg-input border border-border rounded-lg text-sm resize-none'
+                                        className='  w-full p-2 bg-input  border border-border rounded-lg text-sm resize-none'
                                     />
                                 </div>
                                 <div>
@@ -311,11 +303,11 @@ export default function ProfilePage() {
                                 </div>
                                 <div className='py-2 border-b border-border'>
                                     <p className='text-xs text-muted-foreground mb-0.5'>Email</p>
-                                    <p className='text-sm'>{user.email}</p>
+                                    <p className='text-sm wrap-break-word'>{user.email}</p>
                                 </div>
                                 <div className='py-2'>
                                     <p className='text-xs text-muted-foreground mb-0.5'>Bio</p>
-                                    <p className='text-sm'>{user.bio || 'No bio yet.'}</p>
+                                    <p className='text-sm  wrap-break-word'>{user.bio || 'No bio yet.'}</p>
                                 </div>
                                 <div className='py-2'>
                                     <p className='text-xs text-muted-foreground mb-0.5'>Country</p>
