@@ -11,7 +11,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative bg-[url('/public/images/image.png')]  bg-cover bg-center pb-14 text-white">
+    <section className="relative bg-[url('/public/hero.png')]  bg-cover bg-center pb-14 text-white">
       <div className="mx-auto max-w-[1180px] px-8">
         <div className="flex flex-wrap items-start gap-10 pt-[70px]">
           <div className="min-w-[280px] flex-1">
