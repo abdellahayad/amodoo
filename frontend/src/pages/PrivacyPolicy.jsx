@@ -7,7 +7,7 @@ const sections = [
     heading: "1. Who we are",
     paragraphs: [
       "amodoo is a collaborative trip-planning web application that allows users to create trips, organize itineraries, discover travel companions, manage friendships, and communicate through direct and group messages. It was developed by a student team as part of the 42 curriculum.",
-      "In this policy, 'we', 'us', and 'our' refer to the team responsible for developing and operating amodoo. You can contact us through our project repository: [https://github.com/abdellahayad/WanderMatch].",
+      "In this policy, 'we', 'us', and 'our' refer to the team responsible for developing and operating amodoo. You can contact us using this mail [amodoo1337@gmail.com].",
     ],
   },
   {
