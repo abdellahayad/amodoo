@@ -24,7 +24,7 @@ export default function FriendsList() {
     let array = [];
     for (const key in friendsReq) {
         {
-            array.push(<div  key={friendsReq[key].id}>
+            array.push(<div  key={friendsReq[key].friend_id}>
                 <FriendCard  pending={obj.choice.pending} setFriends={setFriendsReq} friendData={friendsReq[key]} />
                 {/* <hr className="mb-3 mt-1"></hr> */}
             </div>);
