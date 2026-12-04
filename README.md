@@ -256,15 +256,37 @@ The project was developed collaboratively, with each team member taking responsi
   - **Solution:** Implemented responsive React layouts with separate desktop sidebar and mobile navigation components.
 
 
-## 3. aayad
+## 3. Aayad
 
 **Assigned modules:** Standard User Management, OAuth 2.0, and Two-Factor Authentication.
 
-**Contributions:**
+### Contributions
+
+#### Standard User Management
+- Implemented user registration, login, and logout using Laravel authentication.
+- Developed profile management features, including viewing and updating user information and changing passwords.
+- Implemented server-side validation and secure password hashing.
+- Integrated the user management interface in React with the Laravel backend API.
+
+#### OAuth 2.0
+- Implemented third-party authentication using Laravel Socialite (e.g., Google/GitHub).
+- Handled the OAuth redirect and callback flow, and retrieved user profile data from the provider.
+- Developed backend logic to create new accounts or link social accounts to existing users by email.
+
+#### Two-Factor Authentication
+- Implemented TOTP-based two-factor authentication compatible with authenticator apps such as Google Authenticator.
+- Developed the setup process, including secret key generation, QR code display, and code verification.
+- Implemented the ability to enable or disable 2FA from user settings.
+- Integrated the 2FA verification step into the login flow.
 
 
-**Challenges and solutions:**
+### Challenges and solutions
 
+  - **Integrating 2FA into the Login Flow:** Making sure the second factor could not be bypassed, including when users log in through OAuth.
+    - **Solution:** Added an intermediate verification step after the first login and only granted full access once the 2FA code was validated.
+
+  - **Password Reset for OAuth Users:** Users who sign up with Google have no local password, so the forgot password and reset password features do not apply to them and could cause errors or confusion.
+    - **Solution:** Detected accounts created through Google and prevented them from using the forgot and reset password flows.
 
 ## 4. mohidbel
 

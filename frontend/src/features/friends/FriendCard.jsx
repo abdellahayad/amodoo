@@ -43,7 +43,6 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
   }
 
   async function removeFriend(isPending) {
-    console.log(friendData);
     if (isPending) {
       let { data } = await axios.delete(`api/friends/requests/${friendData.friend_id}`)
       setFriends(data);
@@ -52,8 +51,6 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
       await axios.delete(`api/friends/${friendData.friend_id}`);
 
       setFriends((prev) => prev.filter((friend) => {
-        console.log(friend.friend_id);
-        console.log("test");
         return friend.friend_id !== friendData.friend_id
       })
       );
@@ -98,7 +95,7 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
   friendData.friend_avatar === undefined ? friendData.friend_avatar = friendData.avatar : true;
   return (
     <div className="flex   p-2  rounded-sm hover:bg-slate-200  transition-all duration-300 ease-in-out" >
-      <img src={friendData.friend_avatar ?
+      <img referrerPolicy="no-referrer" src={friendData.friend_avatar ?
         friendData.friend_avatar.startsWith("https") ?
           friendData.friend_avatar
           : "/storage/" + friendData.friend_avatar

@@ -13,10 +13,8 @@ export default function TripCard({ Trip }) {
     bgMode = "bg-primary text-white";
   else
     bgMode = "bg-blue-400  text-white";
-
-  console.log(Trip)
   return (
-    <div className="shadow-xl rounded-lg  bg-white md:max-w-120 max-w-fit md:w-full w-100 box-border mx-1">
+    <div className="shadow-xl rounded-lg  bg-white md:max-w-120 max-w-fit md:w-full w-98 box-border ">
       <img
         src={Trip.cover}
         onError={(e) => {

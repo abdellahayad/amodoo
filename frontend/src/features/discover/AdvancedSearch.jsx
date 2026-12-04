@@ -30,7 +30,7 @@ export default function AdvancedSearch({ setPageOption, setFechData }) {
                         <label className="mb-1 flex items-center gap-1  text-md">
                             <MapPin className="inline-block size-[12px] md:size-[16px] " />Destination
                         </label>
-                        <select name="destination" className="bg-slate-50 inline-block w-full rounded-xl border-black/10 border px-3 py-1 md:py-2 md:px-4 ">
+                        <select name="destination" className="bg-slate-50 hover:bg-slate-200  inline-block w-full rounded-xl border-black/10 border px-3 py-1 md:py-2 md:px-4 ">
                             <option value="all" className="w-30 rounded-md inline-block" >all</option>
                             {
                                 cities.map((v) => <option key={v.id} value={v.ville}>{v.ville}</option>)
@@ -41,7 +41,7 @@ export default function AdvancedSearch({ setPageOption, setFechData }) {
                         <label className="mb-1 flex items-center gap-1  text-md">
                             <ArrowDownUp className="inline-block size-[12px] md:size-[16px] " />Sort By
                         </label>
-                        <select name="sort_by" className="bg-slate-50 inline-block w-full rounded-xl border-black/10 border px-3 py-1 md:py-2 md:px-4 ">
+                        <select name="sort_by" className="bg-slate-50 hover:bg-slate-200  inline-block w-full rounded-xl border-black/10 border px-3 py-1 md:py-2 md:px-4 ">
 
                             <option value="asc" className="w-30 rounded-md inline-block" defaultValue>Oldest to Newest</option>
                             <option value="desc" className="w-30 rounded-md inline-block">Newest to Oldest</option>
@@ -52,13 +52,13 @@ export default function AdvancedSearch({ setPageOption, setFechData }) {
                         <label className="mb-1 flex items-center gap-1  text-md">
                             <Columns3 className="inline-block size-[12px] md:size-[16px] " />Trips Per Page
                         </label>
-                        <select name="trip_cards" className="bg-slate-50 inline-block w-full rounded-xl border-black/10 border px-3 py-1 md:py-2 md:px-4 ">
+                        <select name="trip_cards" className="bg-slate-50 hover:bg-slate-200  inline-block w-full rounded-xl border-black/10 border px-3 py-1 md:py-2 md:px-4 ">
                             <option value="10" className="w-30 rounded-md inline-block" defaultValue>10</option>
                             <option value="20" className="w-30 rounded-md inline-block">20</option>
                             <option value="30" className="w-30 rounded-md inline-block">30</option>
                         </select>
                     </div>
-                    <button className=" border md:mt-auto lg:ml-auto lg:w-auto lg:px-7 md:w-[calc(50%-4px)] block bg-primary text-white  py-1 rounded-xl  w-full text-md">
+                    <button className=" hover:bg-primary/90 hover:shadow-md transition-all duration-200 border md:mt-auto lg:ml-auto lg:w-auto lg:px-7 md:w-[calc(50%-4px)] block bg-primary text-white  py-1 rounded-xl  w-full text-md">
                         <Search  className="inline-block mr-2" />Apply Filters
                     </button>
 

@@ -55,8 +55,7 @@ function App() {
       return () => {
         const state = Echo.connector.pusher.connection.state;
         if (state === 'connected') {
-          Echo.leave("online");
-          Echo.disconnect();
+          Echo.leaveAllChannels();
         }
       }
     }, [user?.id])
