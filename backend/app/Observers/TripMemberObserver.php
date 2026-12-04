@@ -20,9 +20,7 @@ class TripMemberObserver
             'sender_id' => $trip->owner_id,
             'receiver_id' => $tripMember->user_id,
             'action' => 'created',
-            'message' => $msg,
-            'channel_id' => null,
-            'trip_id' => $trip->id,
+            'message' => $msg
         ]);
     }
 
@@ -34,9 +32,7 @@ class TripMemberObserver
             'sender_id' => $trip->owner_id,
             'receiver_id' => $tripMember->user_id,
             'action' => 'updated',
-            'message' => $msg,
-            'channel_id' => null,
-            'trip_id' => $trip->id,
+            'message' => $msg
         ]);
     }
 
@@ -49,9 +45,7 @@ class TripMemberObserver
             'sender_id' => $trip->owner_id,
             'receiver_id' => $tripMember->user_id,
             'action' => 'deleted',
-            'message' => 'The Owners of the Trip ' . $trip->title . ' rejected you from their trip',
-            'channel_id' => null,
-            'trip_id' => $trip->id,
+            'message' => 'The Owners of the Trip ' . $trip->title . ' rejected you from their trip'
         ]);
     }
 }

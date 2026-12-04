@@ -14,9 +14,7 @@ class TripObserver
             'sender_id' => $trip->owner_id,
             'receiver_id' => $trip->owner_id,
             'action' => 'created',
-            'message' => 'You are create Trip and Channel ' . $trip->title,
-            'channel_id' => null,
-            'trip_id' => $trip->id,
+            'message' => 'You are create Trip and Channel ' . $trip->title
         ]);
     }
 
@@ -26,9 +24,7 @@ class TripObserver
             'sender_id' => $trip->owner_id,
             'receiver_id' => $trip->owner_id,
             'action' => 'updated',
-            'message' => 'The trip ' . $trip->title . ' has been updated',
-            'channel_id' => null,
-            'trip_id' => $trip->id,
+            'message' => 'The trip ' . $trip->title . ' has been updated'
         ]);
     }
 
@@ -38,9 +34,7 @@ class TripObserver
             'sender_id' => $trip->owner_id,
             'receiver_id' => $trip->owner_id,
             'action' => 'deleted',
-            'message' => 'The trip and channel ' . $trip->title . ' has been deleted',
-            'channel_id' => null,
-            'trip_id' => null,
+            'message' => 'The trip and channel ' . $trip->title . ' has been deleted'
         ]);
     }
 }

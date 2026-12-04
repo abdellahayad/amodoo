@@ -27,12 +27,6 @@ Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify']);
 Route::get('/ping', function () {
     return response()->json(['message' => 'Laravel is connected!']);
 });
-// compent by yadib until we add trip
-
-// ****************** Trips    
-// Route::get('/trips/stats',    [TripController::class, 'stats']);
-// Route::get('/trips/joined',   [TripMemberController::class, 'joinedTrips']);
-// Route::apiResource('trips', TripController::class);
 
 Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
 
