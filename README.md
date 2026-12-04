@@ -241,7 +241,6 @@ The project was developed collaboratively, with each team member taking responsi
   - Developed the application sidebar to provide navigation between the main application sections.
   - Implemented a responsive mobile navigation bar to improve usability on smaller screens.
   - Developed responsive layouts to ensure a consistent user experience across desktop and mobile devices.
-  - Implemented Error Boundaries in React to handle component errors and prevent unexpected application crashes.
 
 ### Challenges and Solutions
 

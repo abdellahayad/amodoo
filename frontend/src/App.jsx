@@ -8,7 +8,6 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ProfilePage from "./pages/ProfilePage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
-import ErrorBoundary from "./components/ErrorBoundary/Error-Boundary";
 import { useAuth } from "./features/auth/AuthContext";
 import NotFoundPage from "./features/auth/NotFoundPage";
 import Chat from "./features/chat/Chat";
@@ -69,7 +68,6 @@ function App() {
     <div className="flex min-h-screen">
       {user && !isAdminArea && <Sidebare />}
       <div className="min-w-0 flex-1">
-        {/* <ErrorBoundary> */}
         <Routes>
           <Route path="/trips" element={<TripPageNew />} />
           <Route path="/discover" element={<DiscoverPage />} />
@@ -109,7 +107,6 @@ function App() {
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         </Routes>
-        {/* </ErrorBoundary> */}
       </div>
       {user && !isAdminArea && <MobileNav />}
       <>

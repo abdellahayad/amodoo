@@ -170,8 +170,3 @@ export default function WorkSpace() {
     </main>
   );
 }
-
-// -87 btr + 23
-// -93 res + 18
-// -43 onic + 59 
-// +0 lyon + 40

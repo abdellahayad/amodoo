@@ -79,7 +79,6 @@ function TripPageNew() {
             <div className="mt-8 flex flex-col gap-3 border-b-1 pb-3 md:mt-10 md:flex-row md:items-center md:justify-between">
                 <h1 className="text-2xl font-bold md:text-[2rem]">Your Trips</h1>
                 <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center md:gap-3.5 rounded-md">
-                    {/* Start Trip moves above the filters on mobile, back to the end from sm */}
                     <button
                         className="order-first w-full shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm md:order-last md:ml-3.5 md:w-auto"
                         onClick={() => { setShowForm(true) }}>
@@ -131,7 +130,7 @@ function TripPageNew() {
                             </button>
                         ) : (
                             <NavLink to={`/discover`}
-                                onClick={() => setShowForm(true)} // nzid nav link 
+                                onClick={() => setShowForm(true)}
                                 className="shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm"
                             >
                                 Join a trip
