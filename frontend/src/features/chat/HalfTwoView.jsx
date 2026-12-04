@@ -59,7 +59,7 @@ function HalfTwoView(props) {
                       : "/storage/" + user?.avatar
                     : "../../../public/images/default-avatar.png"}
                 `}
-                alt="profileImg" className={`w-7 h-7 rounded-2xl m-1.5 order-2 hover:w-8 hover:h-8`}
+                alt="profileImg" referrerPolicy="no-referrer" className={`w-7 h-7 rounded-2xl m-1.5 order-2 hover:w-8 hover:h-8`}
               />
             </Link>
             <div className={`${Number(v.sender_id) === Number(user?.id) ? "order-1" : "order-2"}`}>

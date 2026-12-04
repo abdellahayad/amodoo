@@ -33,7 +33,7 @@ export default function Detailcard({
             <MapPin size={12} />
             {trip.destination}
           </p>
-          <h1 className="text-3xl font-normal text-white drop-shadow-sm sm:text-4xl">{trip.title}</h1>
+          <h1 className="truncate text-3xl font-normal text-white drop-shadow-sm sm:text-4xl">{trip.title}</h1>
         </div>
         {canEdit && (
             <button

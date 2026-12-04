@@ -39,8 +39,6 @@ export default function AddUser({ onClose, onUserCreated }) {
             onClose();
 
         } catch (err) {
-            console.error(err.response?.data);
-
             if (err.response?.status === 422) {
                 const errors = err.response.data.errors;
 

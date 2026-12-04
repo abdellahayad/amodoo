@@ -56,7 +56,7 @@ function TripPageNew() {
         <div className="w-full min-w-0 p-4 md:p-6">
             <div className="grid">
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between order-3 md:order-1">
-                    <p className="text-primary font-mono text-[0.6rem] tracking-[0.2rem] uppercase hidden md:block">Your travel workspace</p>
+                    <p className="text-primary text-[0.6rem] tracking-[0.2rem] uppercase hidden md:block">Your travel workspace</p>
                     <div className="flex w-full shadow-md bg-gray-300/30 rounded-md md:w-auto mt-3">
                         <button
                             onClick={() => setTab("hosted")}
@@ -73,11 +73,11 @@ function TripPageNew() {
                     </div>
                 </div>
 
-                <h1 className="mt-3 text-4xl md:mt-2 md:text-5xl lg:text-[3.5rem] order-1 md:order-1">Trips</h1>
+                <h1 className="text-2xl md:text-3xl order-1 md:order-1">Trips</h1>
                 <p className="text-sm text-gray-600/70 md:text-base order-2 md:order-1">Trips you started — manage who joins, plan together, keep everyone moving.</p>
             </div>
             <div className="mt-8 flex flex-col gap-3 border-b-1 pb-3 md:mt-10 md:flex-row md:items-center md:justify-between">
-                <h1 className="text-2xl font-bold md:text-[2rem]">Your Trips</h1>
+                <h1 className="text-2xl font-bold md:text-[1.7rem]">Your Trips</h1>
                 <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center md:gap-3.5 rounded-md">
                     <button
                         className="order-first w-full shadow-md hover:bg-primary/80 rounded-md bg-primary text-card px-4 py-2 text-sm md:order-last md:ml-3.5 md:w-auto"
