@@ -184,9 +184,21 @@ export default function TripsPage() {
       <AdminNotice type="success">{notice}</AdminNotice>
 
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-          <SearchBar search={search} setSearch={setSearch} admin="trips" placeholder="Search title, destination or owner"
-          filter={{ "visibility": visibility, "status": status }} 
-          onFilterChange={{ "setVisibility": setVisibility, "setStatus": setStatus }}/>
+          
+        <SearchBar
+            search={search}
+            onSearchChange={setSearch}
+            admin="trips"
+            placeholder="Search title, destination or owner"
+            Filter={{
+                visibility: visibility,
+                status: status
+            }}
+            onFilterChange={{
+                setVisibility: setVisibility,
+                setStatus: setStatus
+            }}
+        />
         
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] text-left text-sm">
