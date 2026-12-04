@@ -23,7 +23,6 @@ export default function DiscoverTrips({ pageOption, setPageOption, fetchDataValu
         setResponse(Fullfiled);
 
     } catch (e) {
-      // console.log(e);
     }
 
   }

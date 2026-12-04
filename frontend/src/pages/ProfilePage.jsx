@@ -125,7 +125,7 @@ export default function ProfilePage() {
                 <button
                     onClick={logout}
                     className='absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-lg text-white
-                               bg-destructive/70  hover:bg-destructive hover:text-white text-xs font-medium transition'
+                               bg-destructive/80  hover:bg-destructive hover:text-white text-xs font-medium transition'
                 >
                     
                     <LogOut size={13} />
