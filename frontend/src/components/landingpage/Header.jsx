@@ -8,38 +8,27 @@ export default function Header() {
         <nav className="flex h-[76px] items-center justify-between ">
 
           <div className="flex h-[76px] items-center justify-between gap-7">
-            <div className="relative h-5 w-2">
-              <div className="absolute left-0  h-5 w-5 rounded-full bg-[#EB001B]" />
 
-              <div className="absolute left-3 h-5 w-5 rounded-full bg-[#F79E1B] mix-blend-multiply" />
-            </div>
-            <a
-              href="/"
-              className="flex items-center font-serif text-[20px] font-bold text-[black]"
-            >
-              <span className="hidden sm:inline text-[#EB001B]">amo</span>
-              <span className="hidden sm:inline text-[#F79E1B]">doo</span>
-            </a>
-
+            <Logo color="text-black"/>
           </div>
 
           <div className="items-center gap-8 text-sm md:flex">
             <Link
               href="/"
-              className="transition-colors hover:text-[#17b98d]"
+              className="hidden transition-colors hover:text-[#17b98d]"
             >
               Home
             </Link>
 
-            <Link to="/trips" className="transition-colors hover:text-[#17b98d]">
+            <Link to="/trips" className="hidden transition-colors hover:text-[#17b98d]">
               Trips
             </Link>
 
-            <Link to="/discover" className="transition-colors hover:text-[#17b98d]">
+            <Link to="/discover" className="hidden transition-colors hover:text-[#17b98d]">
               Groups
             </Link>
 
-            <Link to="/about" className="transition-colors hover:text-[#17b98d]">
+            <Link to="/about" className="hidden transition-colors hover:text-[#17b98d]">
               About
             </Link>
           </div>
