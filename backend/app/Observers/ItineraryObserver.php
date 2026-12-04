@@ -19,9 +19,7 @@ class ItineraryObserver
                 'sender_id' => $trip->owner_id,
                 'receiver_id' => $member->user_id,
                 'action' => 'created',
-                'message' => 'The owners added a new itinerary of trip ' . $trip->title,
-                'channel_id' => null,
-                'trip_id' => $trip->id,
+                'message' => 'The owners added a new itinerary of trip ' . $trip->title
             ]);
         }
     }
@@ -36,9 +34,7 @@ class ItineraryObserver
                 'sender_id' => $trip->owner_id,
                 'receiver_id' => $member->user_id,
                 'action' => 'updated',
-                'message' => 'The owners update the itinerary of trip ' . $trip->title,
-                'channel_id' => null,
-                'trip_id' => $trip->id,
+                'message' => 'The owners update the itinerary of trip ' . $trip->title
             ]);
         }
     }
@@ -53,9 +49,7 @@ class ItineraryObserver
                 'sender_id' => $trip->owner_id,
                 'receiver_id' => $member->user_id,
                 'action' => 'deleted',
-                'message' => 'The owners delete the itinerary of trip ' . $trip->title,
-                'channel_id' => null,
-                'trip_id' => $trip->id,
+                'message' => 'The owners delete the itinerary of trip ' . $trip->title
             ]);
         }
     }

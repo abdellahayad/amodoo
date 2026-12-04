@@ -10,7 +10,6 @@ class Channels extends Model
         'channel_name',
         'channel_admin_id',
         'trip_id'
-        // compent by yadib until we add trip
     ];
 
     public function channelMembers()
@@ -28,12 +27,6 @@ class Channels extends Model
         return $this->hasMany(Messages::class, 'receiver_channel_id', 'id');
     }
 
-    public function notification_request()
-    {
-        return $this->hasMany(Notifications::class, 'channel_id', 'id');
-    }
-
-    // compent by yadib until we add trip
     public function trip() {
         return $this->belongsTo(Trip::class, 'trip_id');
     }

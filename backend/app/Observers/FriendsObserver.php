@@ -15,9 +15,7 @@ class FriendsObserver
             'sender_id' => $friends->friend_id,
             'receiver_id' => $friends->user_id,
             'action' => 'created',
-            'message' => 'You have new friend ' . $userName,
-            'channel_id' => null,
-            'trip_id' => null,
+            'message' => 'You have new friend ' . $userName
         ]);
     }
 
@@ -28,9 +26,7 @@ class FriendsObserver
             'sender_id' => $friends->friend_id,
             'receiver_id' => $friends->user_id,
             'action' => 'deleted',
-            'message' => 'The user ' . $userName . ' deleted from your friend list',
-            'channel_id' => null,
-            'trip_id' => null
+            'message' => 'The user ' . $userName . ' deleted from your friend list'
         ]);
     }
 
