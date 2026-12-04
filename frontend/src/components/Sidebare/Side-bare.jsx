@@ -1,11 +1,10 @@
 import { NavLink } from "react-router-dom";
 import { Bell, Compass, Users, Map as MapIcon, MessageCircle, User } from "lucide-react";
 
-const baseLink =
-  "flex flex-col items-center gap-1 rounded-[0.9375rem] px-2 py-2.5 text-[0.5938rem] text-muted-foreground transition-colors duration-150";
+const baseStyle = "flex flex-col items-center gap-1 rounded-[0.9375rem] px-2 py-2.5 text-[0.5938rem] text-muted-foreground transition-colors duration-150";
 
 const linkClass = ({ isActive }) =>
-  isActive ? `${baseLink} bg-primary/10 text-primary` : baseLink;
+  isActive ? `${baseStyle} bg-primary/10 text-primary` : baseStyle;
 
 export default function Sidebare() {
   return (
@@ -43,7 +42,7 @@ export default function Sidebare() {
 
       <NavLink
         to="/profile"
-        className={`${baseLink} mt-auto text-primary`}
+        className={`${baseStyle} mt-auto text-primary`}
       >
         <User className="w-[1.25rem] h-[1.25rem]" />
         Profile

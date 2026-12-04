@@ -105,7 +105,7 @@ export default function WorkSpace() {
   const days = Array.from({ length: dayCount }, (_, i) => i + 1);
 
   return (
-    <main className="min-h-screen bg-[#f4faf7] px-4 pb-24 pt-3 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#f4faf7]/60 px-4 pb-24 pt-3 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <WorkspaceHeader trip={trip} />
 

@@ -10,7 +10,7 @@ export default function Logo({
       to={to}
       className={`inline-flex items-center font-bold tracking-tight mb-2 ${color} ${textSize} `}
     >
-      Wander<span className="text-[#2fd6a7]">Match</span>
+      amo<span className="text-[#2fd6a7]">doo</span>
     </Link>
   );
 }
