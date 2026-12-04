@@ -82,14 +82,13 @@ function StartTrip(props){
                 onSubmit={send}
             >
                 <h1>Create Trip</h1>
-                <p className="text-[0.6rem]">publish the shape of it - dates and stops can shift once your crew joins.</p>
+                <p className="text-[0.6rem]">Publish your trip now and let the adventure begin</p>
                 <div className="flex">
                     <label className="w-1/2 m-2 text-[1rem]">Trip Name</label>
                     <label className="w-1/2 m-2 text-[1rem]">Trip Location</label>
                 </div>
                 <div className="flex">
-                    <input type="text" onChange={(e) => setTitle(e.target.value)} maxLength="30" required className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
-                    {/* <input type="text" onChange={(e) => setDestination(e.target.value)} maxlength="30" required  className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/> */}
+                    <input type="text" onChange={(e) => setTitle(e.target.value)} maxLength="50" required className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"/>
                     <select onChange={(e) => setDestination(e.target.value)} required  
                         className="w-1/2 mx-2 bg-accent/50 shadow-sm border rounded-sm h-9 p-2 text-[0.8rem] border-primary/10 transition-colors duration-300 focus:outline-none focus:border-primary"
                     >

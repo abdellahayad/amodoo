@@ -74,19 +74,4 @@ class TripController extends Controller
         $trip->delete();
         return response()->json(['message' => 'Trip deleted successfully.']);
     }
-    
-    // public function stats(Request $request)
-    // {
-    //     $user = $request->user();
-    //     $hostedIds = $user->trips()->pluck('id');
-    //     $joined = TripMember::where('user_id', $user->id)
-    //         ->whereNotIn('trip_id', $hostedIds)->count();
-
-    //     return response()->json([
-    //         'total' => $hostedIds->count() + $joined,
-    //         'hosted' => $hostedIds->count(),
-    //         'joined' => $joined,
-    //     ]);
-    // }
-
 }

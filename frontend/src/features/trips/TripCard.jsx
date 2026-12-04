@@ -3,9 +3,6 @@ import { NavLink } from "react-router-dom";
 import { EarthLock, Earth } from "lucide-react";
 import axios from 'axios'
 
-
-
-
 export default function TripCard({ trip, onRefresh, canManage = true }) {
 
 
@@ -64,7 +61,7 @@ export default function TripCard({ trip, onRefresh, canManage = true }) {
       <div className="overflow-hidden relative h-52 bg-muted rounded-t-2xl">
 
         {trip.cover_url ? (
-          <img src={trip.cover_url} alt={trip.title} className="h-full w-full object-cover" />) // object-cover
+          <img src={trip.cover_url} alt={trip.title} className="h-full w-full object-cover" />)
           : (< div className='h-full w-full bg-muted' referrerPolicy="no-referrer"/>)
         }
 
