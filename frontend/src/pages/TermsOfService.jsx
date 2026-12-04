@@ -46,7 +46,6 @@ const sections = [
       "Publishing violent, illegal, or harmful content.",
       "Impersonating other users or misleading members.",
       "Using the platform to conduct fraudulent activities.",
-      "Publishing content that insults, mocks, or deliberately attacks Islam, the Quran, Prophet Muhammad (peace be upon him), or Islamic beliefs.",
       "Publishing content that violates applicable Moroccan laws or regulations.",
     ],
     paragraphs: [
@@ -143,7 +142,7 @@ export default function TermsOfService() {
     <LegalPage
       title="Terms of Service"
       intro="These terms set the rules for using amodoo. Please read them carefully: they explain what you can expect from us and what we expect from you."
-      updatedAt="November 29, 2026"
+      updatedAt="Dec 04, 2026"
       sections={sections}
       otherPage={{ to: "/privacy-policy", label: "Privacy Policy" }}
     />
