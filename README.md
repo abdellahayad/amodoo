@@ -73,7 +73,7 @@ AI assistance was used to help prepare this README by summarizing repository con
 | --- | --- | --- |
 | yadib | Product Owner (PO), Developer | Maintains the product backlog, Makes decisions on features and priorities, validates completed work, Communicates with stakeholders (evaluators, peers). |
 | aayad | Project Manager (PM) / Developer | Organizes team meetings and planning sessions, Tracks progress and deadlines, Ensures team communication, Manages risks and blockers. |
-| mohidbel | Developer | Write code for assigned features, Participates in code reviews, Test their implementations, and documents development work. |
+| mohidbel | Technical Lead / Architect, Developer | Write code for assigned features, Participates in code reviews, Test their implementations, and documents development work. |
 | abnaji-e | Developer | Write code for assigned features, Participates in code reviews, Test their implementations, and documents development work. |
 
 **Note:** All team members contribute to development, testing, and code reviews. Technical decisions are discussed and agreed upon by the team.
@@ -179,6 +179,8 @@ The following table presents the modules selected by the team for the ft_transce
 | Minor | 4 | 4 |
 | **Total** | **10** | **16** |
 
+**Note**: In amodoo, a trip represents an organization—users organize trips, invite a crew, manage trip members and roles, and plan itineraries together.
+
 
 # Individual Contributions
 
@@ -265,10 +267,36 @@ The project was developed collaboratively, with each team member taking responsi
 
 
 ## 4. mohidbel
-**Assigned modules:** 
 
-**Contributions:**
+**Assigned modules:** Advanced Permissions System and Organization System.
 
+### Contributions
 
-**Challenges and solutions:**
+- **Advanced Permissions System:**
+  - Implemented role-based access control using Spatie Laravel Permission.
+  - Developed user management functionality, including creating, editing, deleting, and managing users.
+  - Implemented role management for Admin, Moderator, User roles.
+  - Developed backend authorization using Laravel Policies, Gates, and middleware to restrict access based on user roles and permissions.
+  - Created administration pages for managing users, trips, and trip members.
+  - Implemented user banning and unbanning functionality with configurable ban durations.
 
+- **Organization System:**
+  - Designed and implemented organization management functionality.
+  - Developed organization creation, editing, and deletion.
+  - Implemented organization membership management.
+  - Added role-based access control for organization members.
+  - Integrated the organization system with the Laravel backend and React frontend.
+
+### Challenges and Solutions
+
+- **Role and Permission Management:** Managing multiple roles and ensuring that each role has the correct access rights was challenging.
+  - **Solution:** Used Spatie Laravel Permission to organize roles and permissions, combined with Laravel Policies, Gates, and middleware to enforce authorization rules.
+
+- **Authorization and Access Control:** Preventing unauthorized users from accessing administrative features and modifying resources.
+  - **Solution:** Implemented backend authorization checks and protected API routes to ensure that only users with the appropriate permissions can perform specific actions.
+
+- **Organization Membership Management:** Managing organization members and controlling which actions they can perform.
+  - **Solution:** Implemented membership relationships and role-based authorization to control access to organization resources.
+
+- **Frontend and Backend Integration:** Synchronizing role management and administrative actions between React and Laravel.
+  - **Solution:** Integrated React administration pages with Laravel APIs and handled API responses and validation errors to maintain consistent user management.
