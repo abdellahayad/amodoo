@@ -83,7 +83,7 @@ class TripCards extends Controller
         $page = (int) $id;
         $validated = $request->validate([
             'search' => "nullable|string|min:1|max:255",
-            'dest' => 'string|min:3|max:255',
+            'dest' => 'nullable|string|min:3|max:255',
             'sortBy' => 'string|in:asc,desc',
             'total' => 'integer|in:10,20,30',
         ]);
