@@ -54,17 +54,12 @@ class TripController extends Controller
         $validated = $request->validate([
             'title' => 'sometimes|string|max:50',
             'destination' => 'sometimes|string|max:50',
-            'crew' => 'sometimes|integer',
             'visibility' => 'sometimes|in:public,private',
-            'stat' => 'sometimes|in:all,planning,confirmed,past',
             'cover' => 'sometimes|mimes:jpeg,png,jpg,gif|max:2048',
-            'day_number' => 'sometimes|integer',
-            'start_date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:today'],
-            'end_date' => ['sometimes', 'date_format:Y-m-d', 'after:start_date'],
         ]);
         
         if ($request->hasFile('cover')) {
-            $validated['cover'] = $request->file('cover')->store('photos', 'public');
+            $validated['cover'] = $request->file('cover')->store('trips', 'public');
         }
 
         $trip->update($validated);
