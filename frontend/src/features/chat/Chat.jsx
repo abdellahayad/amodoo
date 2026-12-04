@@ -3,7 +3,6 @@ import axios from 'axios';
 import HalfOneView from './HalfOneView';
 import HalfTwoView from './HalfTwoView';
 import HalfOneViewUser from './HalfOneViewUser';
-// import Echo from "../../services/Echo"
 import { useAuth } from '../auth/AuthContext';
 import { Navigate } from 'react-router-dom';
 import Echo from "../../services/Echo"

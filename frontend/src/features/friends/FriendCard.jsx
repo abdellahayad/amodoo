@@ -43,7 +43,6 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
   }
 
   async function removeFriend(isPending) {
-    console.log(friendData);
     if (isPending) {
       let { data } = await axios.delete(`api/friends/requests/${friendData.friend_id}`)
       setFriends(data);
@@ -52,8 +51,6 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
       await axios.delete(`api/friends/${friendData.friend_id}`);
 
       setFriends((prev) => prev.filter((friend) => {
-        console.log(friend.friend_id);
-        console.log("test");
         return friend.friend_id !== friendData.friend_id
       })
       );

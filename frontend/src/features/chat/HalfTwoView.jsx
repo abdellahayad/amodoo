@@ -28,10 +28,11 @@ function HalfTwoView(props) {
     if (props.newMessage === null) return;
 
     setData((prev) => {
-      let r = null;
-      let length = prev.length;
-      length > 0 ? (prev[length - 1].id < props.newMessage.id ? r = [...prev, props.newMessage] : r = prev) : r = prev;
-      return r;
+      let res;
+      prev.some(message => message.id === props.newMessage.id)
+        ? res = prev
+        : res = [...prev, props.newMessage];
+      return res;
     })
   }, [props.newMessage])
 
