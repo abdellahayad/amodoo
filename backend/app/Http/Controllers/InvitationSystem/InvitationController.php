@@ -89,7 +89,7 @@ class InvitationController extends Controller
         if ($member->role === "owner") {
             $this->superUser = true;
             return true;
-        } else if ($member->role === "moderator")
+        } else if ($member->role === "moderator" && $member->status === "accepted")
             return true;
         $this->fillRespondArray(401, "can't add user or edit role you must be an admin");
         return false;
