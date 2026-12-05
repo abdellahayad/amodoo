@@ -74,7 +74,7 @@ class TripInvitaion extends Controller
             'UserInvite.email' => ['required_without:UserInvite.userId', 'email', 'max:255'],
             'UserInvite.userId' => ['required_without:UserInvite.email', 'numeric', 'min:0'],
             'UserInvite.tripId' => ['required', 'numeric', 'min:0'],
-            'UserInvite.role' => ['required_if:opperation,editRole', 'string', "in:member,moderator"],
+            'UserInvite.role' => ['required_if:UserInvite.opperation,editRole', 'string', "in:member,moderator"],
         ];
         Validator::make($data, $rules)->validate();
         $UserInvite = $data["UserInvite"];
