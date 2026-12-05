@@ -45,11 +45,9 @@ function App() {
       Echo.join("online")
         .here((users) => setUsersStatus(users))
         .joining((user) => { setUsersStatus((prev) => [...prev, user]) })
-        .leaving(() => {
+        .leaving((leaver) => {
           setUsersStatus((prev) => {
-            const index = prev.indexOf(user.userId);
-            prev.splice(index, 1)
-            return prev.splice(index, 1);
+            return prev.filter((obj) => obj.userId !== leaver.userId)
           })
         })
       return () => {
