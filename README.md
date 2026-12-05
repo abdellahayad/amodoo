@@ -113,7 +113,7 @@ AI assistance was used to help prepare this README by summarizing repository con
 
 ## Database Schema
 <p align="center">
-  <img src="frontend/public/databaseSchema.jpg" alt="Project Screenshot" width="1500">
+  <img src="frontend/public/database_schema.jpg" alt="Project Screenshot" width="1500">
 </p>
 
 ## Features List
