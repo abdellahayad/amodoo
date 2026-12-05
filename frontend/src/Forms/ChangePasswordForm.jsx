@@ -14,7 +14,6 @@ export default function ChangePasswordForm({ onSuccess }) {
     const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    // const [error, toast.error] = useState('');
     const [success, setSuccess] = useState(false);
 
 

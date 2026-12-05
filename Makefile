@@ -31,13 +31,7 @@ run: build up
 	$(DC) exec backend chmod -R 775 storage bootstrap/cache
 	$(MAKE) artisan cmd="storage:link --force"
 	$(MAKE) artisan cmd="migrate"
-	$(MAKE) artisan cmd="key:generate"
-	$(MAKE) artisan cmd="db:seed --class='AdminUserSeeder'"
-
-
-seed:
-	$(MAKE) artisan cmd="db:seed --force"
-	
+	$(MAKE) artisan cmd="db:seed --class='AdminUserSeeder'"	
 
 up:
 	$(DC) up -d

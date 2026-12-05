@@ -44,7 +44,6 @@ class TripInvitaion extends Controller
             $respond = $InviteCnt->adminAdd($UserInvite);
         }
 
-        // dd($UserInvite);
         if ($respond["status"] === 201 && $respond["tripStatus"]["userStatus"] === "accepted") {
             $channel = Trip::find($UserInvite["tripId"])->channel;
             if ($channel) {
@@ -75,7 +74,7 @@ class TripInvitaion extends Controller
             'UserInvite.email' => ['required_without:UserInvite.userId', 'email', 'max:255'],
             'UserInvite.userId' => ['required_without:UserInvite.email', 'numeric', 'min:0'],
             'UserInvite.tripId' => ['required', 'numeric', 'min:0'],
-            'UserInvite.role' => ['required_if:opperation,editRole', 'string', "in:member,moderator"],
+            'UserInvite.role' => ['required_if:UserInvite.opperation,editRole', 'string', "in:member,moderator"],
         ];
         Validator::make($data, $rules)->validate();
         $UserInvite = $data["UserInvite"];
@@ -119,8 +118,10 @@ class TripInvitaion extends Controller
             return response()->json("you must be in trip to delete a user", 401);
         else if ($member->role === "owner")
             return response()->json("you can't delete owner", 401);
-        else if ($me->role === "viewer")
-            return response()->json("you are not admin", 401);
+        else if ($me->user_id !== $member->user_id && $me->role === "member")
+        {
+            return response()->json("you must be an admin to deleted a user", 403);
+        }
 
         $channel = Trip::find($tripId)->channel;
         if ($channel) {

@@ -102,7 +102,6 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
 
 
 
-    // compent by yadib until we add trip
 
     // ****************** Trip Members
     Route::apiResource('trips.members', TripMemberController::class)->except(['show']);

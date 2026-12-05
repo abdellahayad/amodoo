@@ -37,7 +37,7 @@ services:
   reverb:
     container_name: reverb
     image: backend:1337
-    command: [ "php", "artisan", "reverb:start", "--debug" ]
+    command: [ "php", "artisan", "reverb:start"]
     volumes:
       - ./backend:/var/www/html
       - backend_vendor:/var/www/html/vendor

@@ -14,7 +14,6 @@ export default function RegisterForm({ onRegisterSuccess }) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [passwordConfirmation, setPasswordConfirmation] = useState('');
-    // const [error, toast.error] = useState('');
     const [showPassword, setShowPassword] = useState(false);
 
     async function handleSubmit(e) {
