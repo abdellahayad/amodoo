@@ -28,9 +28,6 @@ export default function Header() {
               Groups
             </Link>
 
-            <Link to="/about" className="hidden md:block transition-colors hover:text-[#17b98d]">
-              About
-            </Link>
           </div>
 
           <div className="flex items-center gap-3 text-sm">
