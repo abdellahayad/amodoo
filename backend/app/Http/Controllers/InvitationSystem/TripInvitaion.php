@@ -44,7 +44,6 @@ class TripInvitaion extends Controller
             $respond = $InviteCnt->adminAdd($UserInvite);
         }
 
-        // dd($UserInvite);
         if ($respond["status"] === 201 && $respond["tripStatus"]["userStatus"] === "accepted") {
             $channel = Trip::find($UserInvite["tripId"])->channel;
             if ($channel) {

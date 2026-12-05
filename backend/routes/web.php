@@ -10,8 +10,6 @@ Route::get('/', function () {
 
 
 Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect']);
-// Route::post('/broadcasting/auth', function () {
-//     return "hello world";
-// });
+
 Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback']);
 

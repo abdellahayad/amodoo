@@ -13,7 +13,7 @@ class TripInfo
     public string $avatar;
     public string $description;
     public string $visibility;
-    // public bool $isLiked;
+
     public string $destination;
     public string $link;
     public int $owner_id;
@@ -31,7 +31,7 @@ class TripInfo
 
         $this->id = $trip->id;
         $this->title = $trip->title;
-        // test solution
+
         if ($trip->cover[0] !== 'h')
             $this->cover = "/storage/" . $trip->cover;
         else
@@ -39,7 +39,7 @@ class TripInfo
 
         $this->visibility = $trip->visibility;
         $this->destination = $trip->destination;
-        // dd($trip->owner());
+
         $this->owner_id = $trip->owner_id;
         $this->userName = $trip->owner->name;
         if ($trip->owner->avatar === NULL)
@@ -48,12 +48,7 @@ class TripInfo
             $this->avatar = $trip->owner->avatar;
         $member = $trip->members->firstWhere("user_id", auth()->id());
         $this->userStatus = ($member !== NULL) ? $member->status : "unjoined";
-        // $this->userName = $userModel->name;
 
-        // $this->userName = $trip->; 
-        // $this->avatar = $data["avatar"];
-        // $this->description = $data["description"];
-        // $this->link = $data["link"];
     }
 }
 ;
@@ -77,7 +72,7 @@ class TripCards extends Controller
 
     public function show(Request $request, string $id)
     {
-        // add a filter here
+
         $trips = array();
 
         $page = (int) $id;

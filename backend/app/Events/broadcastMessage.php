@@ -26,8 +26,7 @@ class broadcastMessage implements ShouldBroadcast
     public $avatar;
     public $username;
     public int $userId;
-    // public $updated_at;
-    // public $created_at;
+
     public int $id;
 
     public function __construct($messageObj, int $id, $avatar, string $username, int $userId)

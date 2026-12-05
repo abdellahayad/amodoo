@@ -10,8 +10,7 @@ import { Navigate } from "react-router-dom"
 export default function FriendsPage() {
   let [choice, setChoice] = useState({ pending: false, friends: true });
   const { user } = useAuth();
-  // let test = useContext(choiceContext);
-  // test = useContext(choiceContext);
+
   if (!user)
         return <Navigate to="/login" replace />;
   return (
