@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\TripMember;
+use App\Models\ChannelMembers;
 use App\Models\Trip;
 use App\Models\Notifications;
 
@@ -39,6 +40,11 @@ class TripMemberObserver
     public function deleted(TripMember $tripMember): void
     {
         $trip = Trip::findOrFail($tripMember->trip_id);
+        if ($trip->channel) {
+            ChannelMembers::where('user_id', $tripMember->user_id)
+                ->where('channel_id', $trip->channel->id)
+                ->delete();
+        }
         if ($trip->owner_id == $tripMember->user_id)
             return ;
         Notifications::create([
