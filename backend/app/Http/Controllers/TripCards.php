@@ -10,7 +10,7 @@ class TripInfo
     public string $title;
     public string $userName;
     public string $cover;
-    public string $avatar;
+    public $avatar;
     public string $description;
     public string $visibility;
 
@@ -42,10 +42,8 @@ class TripInfo
 
         $this->owner_id = $trip->owner_id;
         $this->userName = $trip->owner->name;
-        if ($trip->owner->avatar === NULL)
-            $this->avatar = "/images/default-avatar.png";
-        else
-            $this->avatar = $trip->owner->avatar;
+
+        $this->avatar = $trip->owner->avatar ?? null;
         $member = $trip->members->firstWhere("user_id", auth()->id());
         $this->userStatus = ($member !== NULL) ? $member->status : "unjoined";
 
@@ -86,7 +84,7 @@ class TripCards extends Controller
         $totalCards = $request->query("total");
         $dest = $request->query("dest");
         $sortBy = $request->query("sortBy");
-        $search = (string)$request->query("search");
+        $search = (string) $request->query("search");
         $tripModel = $this->getOnePageTrips($page, $totalCards, $sortBy, $dest, $search);
         $length = $tripModel->count();
         if ($length == 0) {
