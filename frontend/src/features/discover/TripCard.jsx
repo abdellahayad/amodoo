@@ -14,7 +14,7 @@ export default function TripCard({ Trip }) {
   else
     bgMode = "bg-blue-400  text-white";
   return (
-    <div className="shadow-xl rounded-lg  bg-white md:max-w-120 max-w-fit md:w-full w-98 box-border ">
+    <div className="shadow-xl rounded-lg  bg-white md:max-w-120 md:w-full w-98 box-border ">
       <img
         src={Trip.cover}
         onError={(e) => {
@@ -24,7 +24,7 @@ export default function TripCard({ Trip }) {
         referrerPolicy="no-referrer"
         className=" object-cover aspect-9/6 rounded-t-lg w-full"
       ></img>
-      <div className="p-[1rem] flex flex-col gap-3 w-full">
+      <div className="p-[1rem] flex flex-col gap-3  w-full">
 
         <div className="title flex justify-between items-center w-full">
           <p className="md:h-[2rem] shrink w-full truncate text-md md:text-lg">

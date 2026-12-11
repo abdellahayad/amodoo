@@ -13,6 +13,13 @@ class TwoFactorController extends Controller
     public function setup(Request $request)
     {
         $user = $request->user();
+
+        if ($user->two_factor_confirmed_at) {
+            return response()->json([
+                'message' => '2FA is already enabled.'
+            ], 409);
+        }
+
         $google2fa = new Google2FA();
         $secret = $google2fa->generateSecretKey();
 
@@ -75,12 +82,15 @@ class TwoFactorController extends Controller
         $google2fa = new Google2FA();
 
         $user = User::find($userId);
-        if ($user && $user->isBanned()) {
-            $request->session()->forget('2fa:user:id');
 
-            return response()->json([
-                'message' => $user ? $user->banMessage() : 'User not found.',
-            ], 403);
+        if (! $user) {
+            $request->session()->forget('2fa:user:id');
+            return response()->json(['message' => 'User not found.'], 404);
+        }
+
+        if ($user->isBanned()) {
+            $request->session()->forget('2fa:user:id');
+            return response()->json(['message' => $user->banMessage()], 403);
         }
 
         if (! $google2fa->verifyKey($user->two_factor_secret, $request->code, 1)){
@@ -101,16 +111,27 @@ class TwoFactorController extends Controller
         ]);
     }
 
-    public function disable(Request $request){
+    public function disable(Request $request)
+    {
+        $request->validate([
+            'code' => 'required|string',
+        ]);
+
         $user = $request->user();
 
+        if (! (new Google2FA())->verifyKey($user->two_factor_secret, $request->code, 1)) {
+            return response()->json([
+                'message' => 'Invalid 2FA code.'
+            ], 422);
+        }
+
         $user->forceFill([
-             'two_factor_secret' => null,
+            'two_factor_secret' => null,
             'two_factor_confirmed_at' => null,
         ])->save();
 
         return response()->json([
-            'message' => '2FA has been desabled.'
+            'message' => '2FA has been disabled.'
         ]);
     }
 }

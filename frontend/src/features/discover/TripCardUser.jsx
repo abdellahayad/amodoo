@@ -1,7 +1,6 @@
-export default function TripCardUser({ profileImage = "./image.png", userName = "default" }) {
+export default function TripCardUser({ profileImage = null, userName = "default" }) {
 
-  let bgMode;
-
+  console.log(profileImage);
   return (
     <div className="flex gap-[0.7rem] items-center text-red">
 
