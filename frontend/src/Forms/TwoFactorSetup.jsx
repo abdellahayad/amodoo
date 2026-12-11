@@ -15,6 +15,7 @@ export default function TwoFactorSetup({ onSuccess }) {
     const { user, setUser } = useAuth();
     const [qrCodeUrl, setQrCodeUrl] = useState(null);
     const [code, setCode] = useState('');
+    const [showDisableForm, setShowDisableForm] = useState(false);
 
     async function handleStartSetup() {
 
@@ -52,14 +53,13 @@ export default function TwoFactorSetup({ onSuccess }) {
             setQrCodeUrl(null);
             setCode('');
             setUser({ ...user, two_factor_confirmed_at: new Date().toISOString() });
-            setTimeout(() => { if (onSuccess) onSuccess; }, 1000)
         } catch (err) {
             toast.error(err.response?.data?.message || 'Invalid code.');
         }
     }
 
-    async function handleDisable() {
-
+    async function handleDisable(e) {
+        e.preventDefault();
 
         try {
             await axios.get('/sanctum/csrf-cookie', { withCredentials: true });
@@ -67,15 +67,16 @@ export default function TwoFactorSetup({ onSuccess }) {
 
             await axios.post(
                 '/api/2fa/disable',
-                {},
+                { code },
                 { withCredentials: true, headers: { 'X-XSRF-TOKEN': token } }
             );
 
             setUser({ ...user, two_factor_confirmed_at: null });
+            setCode('');
+            setShowDisableForm(false);
             toast.success('2FA has been disabled.');
-            setTimeout(() => { if (onSuccess) onSuccess; }, 1000)
         } catch (err) {
-            toast.error('Could not disable 2FA.');
+            toast.error(err.response?.data?.message || 'Could not disable 2FA.');
         }
     }
 
@@ -89,19 +90,46 @@ export default function TwoFactorSetup({ onSuccess }) {
 
     if (isTwoFactorEnabled) {
         return (
-            <div className='space-y-4 text-center py-2 '>
-
+            <div className='space-y-4 text-center py-2'>
                 <div>
-                    <h3 className='text-lg font-bold text-card-foreground '>Two-Factor Authentication Active</h3>
-                    <p className='text-xs text-muted-foreground mt-1'>Your account is protected with an authenticator ap</p>
+                    <h3 className='text-lg font-bold text-card-foreground'>Two-Factor Authentication Active</h3>
+                    <p className='text-xs text-muted-foreground mt-1'>Your account is protected with an authenticator app</p>
                 </div>
-                <button
-                    onClick={handleDisable}
-                    className='w-full px-4 py-2.5 bg-destructive/10 hover:bg-destructive text-destructive hover:text-white text-xs rounded-lg transition gap-2'
-                >Disable 2FA</button>
 
+                {showDisableForm ? (
+                    <form onSubmit={handleDisable} className='space-y-3'>
+                        <input
+                            type="text"
+                            inputMode='numeric'
+                            maxLength={6}
+                            minLength={6}
+                            pattern='[0-9]{6}'
+                            value={code}
+                            onChange={(e) => setCode(e.target.value)}
+                            placeholder="Enter 6-digit code"
+                            required
+                            className='w-full border border-slate-200 rounded-lg text-center px-4 py-3 text-slate-700 focus:outline-none focus:border-primary font-mono tracking-[0.5em]'
+                        />
+                        <div className='flex gap-2'>
+                            <button
+                                type="button"
+                                onClick={() => { setShowDisableForm(false); setCode(''); }}
+                                className='w-1/2 px-3 py-2.5 bg-muted text-muted-foreground text-xs rounded-lg'
+                            >Cancel</button>
+                            <button
+                                type="submit"
+                                className='w-1/2 px-3 py-2.5 bg-destructive text-white text-xs rounded-lg'
+                            >Confirm disable</button>
+                        </div>
+                    </form>
+                ) : (
+                    <button
+                        onClick={() => setShowDisableForm(true)}
+                        className='w-full px-4 py-2.5 bg-destructive/10 hover:bg-destructive text-destructive hover:text-white text-xs rounded-lg transition'
+                    >Disable 2FA</button>
+                )}
             </div>
-        )
+        );
     }
 
     if (qrCodeUrl) {
@@ -166,7 +194,7 @@ export default function TwoFactorSetup({ onSuccess }) {
                 <p className='text-xs text-muted-foreground mt-0.5 mb-4'>Add extra security to your account using google authenticator</p>
             </div>
 
-     
+
 
             <button
                 onClick={handleStartSetup}
