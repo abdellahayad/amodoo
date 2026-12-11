@@ -82,7 +82,10 @@ class AdminTripController extends Controller
                 'message' => 'Membership not found for this trip.',
             ], 404);
         }
-
+        
+        if ($membership->role === 'owner' || $membership->user_id === $trip->owner_id) {
+            return response()->json(['message' => 'The trip owner cannot be removed.'], 403);
+        }
         $membership->delete();
 
         return response()->json([
