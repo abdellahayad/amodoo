@@ -16,6 +16,7 @@ export default function LoginForm({ onLoginSuccess }) {
   const [needsTwoFactor, setNeedsTwoFactor] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const [code, setCode] = useState('');
+  const [Loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (searchParams.get('2fa') === 'pending')
@@ -24,6 +25,8 @@ export default function LoginForm({ onLoginSuccess }) {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (Loading) return
+    setLoading(true);
 
     try {
       await axios.get('/sanctum/csrf-cookie', {
@@ -42,7 +45,7 @@ export default function LoginForm({ onLoginSuccess }) {
       );
 
       if (res.data.two_factor_required) {
-        setSearchParams({'2fa': 'pending'});
+        setSearchParams({ '2fa': 'pending' });
         setNeedsTwoFactor(true);
 
         return;
@@ -61,6 +64,8 @@ export default function LoginForm({ onLoginSuccess }) {
       } else {
         toast.error('Login failed. Check your details..');
       }
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -111,7 +116,7 @@ export default function LoginForm({ onLoginSuccess }) {
                 className="w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#19B69F] text-center text-lg tracking-widest"
               />
 
-             
+
 
               <button
                 type="submit"
@@ -123,7 +128,10 @@ export default function LoginForm({ onLoginSuccess }) {
               <div className='text-center'>
                 <button
                   type='button'
-                  onClick={() => {setNeedsTwoFactor(false); window.history.replaceState({}, '', '/login');}}
+                  onClick={() => {
+                    setNeedsTwoFactor(false); setCode('');
+                    setSearchParams({});
+                  }}
 
                   className='inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#19B69F] transition-colors'
                 >
@@ -138,7 +146,7 @@ export default function LoginForm({ onLoginSuccess }) {
     );
   }
   return (
-    <div className="min-h-screen bg-leanear-to-br from-sky-50 to-sky-100 relative">
+    <div className="min-h-screen bg-linear-to-br from-sky-50 to-sky-100 relative">
 
       <div className="flex items-center justify-center min-h-screen px-4">
 
@@ -210,13 +218,14 @@ export default function LoginForm({ onLoginSuccess }) {
               </button>
             </div>
 
-         
+
             <button
               type="submit"
+              disabled={Loading}
               className='bg-[#19B69F] hover:bg-[#149582] text-white font-semibold px-4 
               py-3 rounded-lg transition-colors'
             >
-              Log in
+              {!Loading ? 'Log in' : 'Loading...'}
             </button>
 
             <div className="text-center mt-1">

@@ -15,16 +15,18 @@ export default function RegisterForm({ onRegisterSuccess }) {
     const [password, setPassword] = useState('');
     const [passwordConfirmation, setPasswordConfirmation] = useState('');
     const [showPassword, setShowPassword] = useState(false);
+    const [Loading, setLoading] = useState(false);
 
     async function handleSubmit(e) {
         e.preventDefault();
+        if (Loading) return ;
 
         if (passwordConfirmation !== password)
         {
             toast.error('The password field confirmation does not match.');
             return;
         }
-
+        setLoading(true);
         try {
             await axios.get('/sanctum/csrf-cookie', {
                 withCredentials: true,
@@ -60,6 +62,8 @@ export default function RegisterForm({ onRegisterSuccess }) {
             } else {
                 toast.error('Registration failed. Check your details.');
             }
+        }finally{
+            setLoading(false);
         }
     }
 
@@ -164,8 +168,8 @@ export default function RegisterForm({ onRegisterSuccess }) {
                         </label>
 
 
-                        <button type="submit" className='bg-[#19B69F] hover:bg-[#149582] text-white font-semibold px-4 
-                          py-3 rounded-lg transition-colors'>Sign up</button>
+                        <button type="submit" disabled={Loading} className='bg-[#19B69F] hover:bg-[#149582] text-white font-semibold px-4 
+                          py-3 rounded-lg transition-colors'>{!Loading ? 'Sign up' : 'Loading...'}</button>
                     </form>
                 </div>
             </div>
