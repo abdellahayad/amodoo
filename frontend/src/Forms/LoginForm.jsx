@@ -54,8 +54,9 @@ export default function LoginForm({ onLoginSuccess }) {
       onLoginSuccess(res.data.user);
       toast.success("Login success!");
     } catch (err) {
-
-      if (err.response && err.response.status === 422) {
+      if (err.response?.status === 429) {
+        toast.error('Too many attempts');}
+      else if(err.response && err.response.status === 422) {
         const validationErrors = err.response.data.errors;
         const firstErrorKey = Object.keys(validationErrors)[0];
         const firstErrorMessage = validationErrors[firstErrorKey][0];
@@ -84,7 +85,9 @@ export default function LoginForm({ onLoginSuccess }) {
       onLoginSuccess(res.data.user);
       toast.success("Login success!");
     } catch (err) {
-      if (err.response && err.response.data && err.response.data.message) {
+      if (err.response?.status === 429) {
+        toast.error('Too many attempts');}
+      else if (err.response && err.response.data && err.response.data.message) {
         toast.error(err.response.data.message);
       } else {
         toast.error('Invalid 2FA code. Please try again.');

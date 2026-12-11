@@ -18,11 +18,23 @@ use App\Http\Controllers\Admin\AdminTripController;
 use App\Http\Controllers\FriendsRequestController;
 use App\Http\Controllers\TripCards;
 use App\Http\Controllers\InvitationSystem\TripInvitaion;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
+
+
+RateLimiter::for('login', function(Request $request){
+    return Limit::perMinute(5)->by($request->ip() . '|' . strtolower((string) $request->input('email')));
+});
+
+RateLimiter::for('twofa', function(Request $request){
+    return Limit::perMinute(5)->by($request->user()?->id ?: $request->ip());
+});
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::get('/me', [AuthController::class, 'me']);
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify'])->middleware('throttle:login');
 
 Route::get('/ping', function () {
     return response()->json(['message' => 'Laravel is connected!']);
@@ -59,8 +71,8 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
 
 
     Route::post('/2fa/setup', [TwoFactorController::class, 'setup']);
-    Route::post('/2fa/confirm', [TwoFactorController::class, 'confirm']);
-    Route::post('/2fa/disable', [TwoFactorController::class, 'disable']);
+    Route::post('/2fa/confirm', [TwoFactorController::class, 'confirm'])->middleware('throttle:twofa');
+    Route::post('/2fa/disable', [TwoFactorController::class, 'disable'])->middleware('throttle:twofa');
 
     // ****************** Trips
     Route::get('/trips/joined', [TripMemberController::class, 'joinedTrips']);
@@ -116,6 +128,6 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
 
 
 Route::post('/forgot-password', [PasswordResetController::class, 'sendCode']);
-Route::post('/verify-reset-code', [PasswordResetController::class, 'verifyCode']);
-Route::post('/reset-password', [PasswordResetController::class, 'resetPassword']);
+Route::post('/verify-reset-code', [PasswordResetController::class, 'verifyCode'])->middleware('throttle:login');
+Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])->middleware('throttle:login');
 
