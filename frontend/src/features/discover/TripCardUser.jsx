@@ -1,6 +1,5 @@
 export default function TripCardUser({ profileImage = null, userName = "default" }) {
 
-  console.log(profileImage);
   return (
     <div className="flex gap-[0.7rem] items-center text-red">
 

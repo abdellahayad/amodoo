@@ -2,6 +2,7 @@
 
 namespace App\Events;
 
+use App\Models\ChannelMembers;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;
@@ -29,6 +30,19 @@ class broadcastMessage implements ShouldBroadcast
 
     public int $id;
 
+    public function broadcastAs(): string
+    {
+        if ($this->receiver_channel_id)
+            return "group_chat.$this->receiver_channel_id";
+
+        if ($this->userId > $this->receiver_user_id) {
+            $max = $this->userId;
+            $this->userId = $this->receiver_user_id;
+            $this->receiver_user_id = $max;
+        }
+
+        return "chat.$this->userId.$this->receiver_user_id";
+    }
     public function __construct($messageObj, int $id, $avatar, string $username, int $userId)
     {
         $this->body = $messageObj["body"];
@@ -49,18 +63,18 @@ class broadcastMessage implements ShouldBroadcast
      */
     public function broadcastOn(): array
     {
-        if ($this->receiver_channel_id)
+        if ($this->receiver_channel_id) {
+            $channels = array();
+
+            $channelMembers = ChannelMembers::where("channel_id", $this->receiver_channel_id)->get();
+            foreach ($channelMembers as $member)
+                array_push($channels, new PrivateChannel("user.$member->user_id"));
+
+            return $channels;
+        } else {
             return [
-                new PrivateChannel("group_chat.$this->receiver_channel_id")
-            ];
-        else {
-            if ($this->userId > $this->receiver_user_id) {
-                $max = $this->userId;
-                $this->userId = $this->receiver_user_id;
-                $this->receiver_user_id = $max;
-            }
-            return [
-                new PrivateChannel("chat.$this->userId.$this->receiver_user_id")
+                new PrivateChannel("user.$this->userId"),
+                new PrivateChannel("user.$this->receiver_user_id")
             ];
         }
     }

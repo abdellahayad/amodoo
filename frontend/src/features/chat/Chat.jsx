@@ -33,21 +33,33 @@ function Chat() {
                 return true;
         return false;
     }
+    let channel = `user.${user.id}`;
+    let [channelEcho, setChannelEcho] = useState(null);
     useEffect(() => {
+        setChannelEcho(Echo.private(channel));
+        return () => {
+            if (channelEcho !== null)
+                Echo.leave(channel);
+            setChannelEcho(null)
+        }
+    }, [])
 
-        if (target === undefined) return;
-        let channel = `group_chat.${target}`;
+
+    useEffect(() => {
+        if (target === undefined || channelEcho === null) return;
+
+        let event = `.group_chat.${target}`;
         if (chatType === "user") {
             let arr = [user.id, target].sort((A, B) => A - B);
-            channel = `chat.${arr[0]}.${arr[1]}`;
+            event = `.chat.${arr[0]}.${arr[1]}`; // the first dot mean don't add a preffix to the vent
         }
 
-        Echo.private(channel).listen("broadcastMessage", (e) => {
-            setNewMessage(e);
+        channelEcho.listen(event, (e) => {
+            setNewMessage(e);  
         });
 
         return () => {
-            Echo.leave(channel);
+            channelEcho.stopListening(event);
         }
     }, [target])
 
