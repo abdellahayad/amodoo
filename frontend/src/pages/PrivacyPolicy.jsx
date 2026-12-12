@@ -45,7 +45,7 @@ const sections = [
     heading: "4. What other users can see",
     paragraphs: [
       "Only authenticated users can access user profiles and trip information.",
-      "Your profile information, including your name, email address, username, avatar, biography, country, and gender, is visible to other authenticated users.",
+      "Your profile information, including your name, username, avatar, biography, country, and gender, is visible to other authenticated users.",
       "Both public and private trips are visible to authenticated users. The visibility setting determines how users can join a trip, not whether they can see it. Joining a private trip requires approval from its administrator.",
       "other's user that are authenticated can see your state as online or offline on our website.",
       "Direct messages are visible only to the two users participating in the conversation. Group messages are visible only to members of the corresponding group.",

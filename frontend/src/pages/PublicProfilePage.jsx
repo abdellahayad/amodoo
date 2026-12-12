@@ -73,10 +73,6 @@ export default function PublicProfilePage() {
                         <p className="text-xs text-muted-foreground mb-0.5">Name</p>
                         <p className="text-sm">{profile.name}</p>
                     </div>
-                    {/* <div className="py-2 border-b border-border">
-                        <p className="text-xs text-muted-foreground mb-0.5">Email</p>
-                        <p className="text-sm wrap-break-word">{profile.email}</p>
-                    </div> */}
                     <div className="py-2 border-b border-border">
                         <p className="text-xs text-muted-foreground mb-0.5">Username</p>
                         <p className="text-sm">{profile.username}</p>

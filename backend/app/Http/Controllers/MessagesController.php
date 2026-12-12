@@ -36,7 +36,6 @@ class MessagesController extends Controller
                 'messages.*',
                 'users.name',
                 'users.username',
-                'users.email',
                 'users.avatar',
             )
             ->orderBy('messages.id')
@@ -60,7 +59,6 @@ class MessagesController extends Controller
                 'messages.*',
                 'users.name',
                 'users.username',
-                'users.email',
                 'users.avatar',
             )
             ->orderBy('messages.id')

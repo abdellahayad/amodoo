@@ -67,7 +67,6 @@ class ProfileController extends Controller
             'user' => [
                 'id'         => $user->id,
                 'name'       => $user->name,
-                'email'       => $user->email,
                 'username'   => $user->username,
                 'bio'        => $user->bio,
                 'avatar_url' => $user->avatar_url,
