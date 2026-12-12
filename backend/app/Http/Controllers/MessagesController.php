@@ -39,6 +39,7 @@ class MessagesController extends Controller
                 'users.email',
                 'users.avatar',
             )
+            ->orderBy('messages.id')
             ->get();
             return response()->json($message);
         }
