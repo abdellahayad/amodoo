@@ -6,6 +6,7 @@ import { useAuth } from "../auth/AuthContext";
 import { MapPinCheck } from "lucide-react";
 import { Navigate } from 'react-router-dom';
 import { NavLink } from "react-router-dom";
+import { toast } from "react-toastify";
 
 function TripPageNew() {
     const [tab, setTab] = useState("hosted");
