@@ -2,7 +2,6 @@ import { Trash, User, UserX, UserCheck } from "lucide-react";
 import axios from "axios"
 import { useAuth } from "../auth/AuthContext";
 import { NavLink } from "react-router-dom";
-import Echo from "../../services/Echo"
 import { useContext, useEffect, useState } from "react"
 import { UsersStatusContext } from "../../context/UsersStatusContext";
 import { toast } from "react-toastify";

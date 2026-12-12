@@ -34,6 +34,7 @@ function HalfTwoView(props) {
         : res = [...prev, props.newMessage];
       return res;
     })
+    console.log(props.newMessage)
   }, [props.newMessage])
 
   return (

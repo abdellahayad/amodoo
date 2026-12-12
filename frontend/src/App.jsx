@@ -25,21 +25,77 @@ import PublicProfilePage from "./pages/PublicProfilePage";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { createContext, useContext, useEffect, useState } from "react";
-import Echo from "./services/Echo.jsx"
 import { UsersStatusContext } from "./context/UsersStatusContext.jsx"
+import { EchoContext } from "./context/EchoContext.jsx"
+import LaravelEcho from "laravel-echo"
+import Pusher from 'pusher-js';
+
 
 function App() {
   const location = useLocation();
   const { loading, user } = useAuth();
   const [usersStatus, setUsersStatus] = useState(null);
+  const [websocketStatus, setWebSocketStatus] = useState(false);
+  const [Echo, setEcho] = useState(null);
   const isAdminArea = location.pathname.startsWith("/admin");
+
+  useEffect(() => {
+    if (user) {
+      window.pusher = Pusher;
+      const echoInstance = new LaravelEcho({
+        broadcaster: 'reverb',
+        key: import.meta.env.VITE_REVERB_APP_KEY,
+        wsHost: import.meta.env.VITE_REVERB_HOST,
+        wsPort: import.meta.env.VITE_REVERB_PORT,
+        wssPort: import.meta.env.VITE_REVERB_PORT,
+        enabledTransports: ['ws', 'wss'],
+      });
+      setEcho(echoInstance);
+    }
+    else if (!user && Echo) {
+      echoInstance.disconnect();
+      setEcho(null);
+    }
+  }, [user?.id])
+  useEffect(() => {
+    if (Echo === null)
+      return;
+    function reconnectEchoJob() {
+      if (websocketStatus === false) {
+        let state = Echo.connector.pusher.connection.state;
+        if (state === "connecting") {
+          return;
+        }
+        else if (state === "connected") {
+          setWebSocketStatus(true);
+          return;
+        }
+        Echo.connect();
+      }
+    }
+    function checkIsWsStillConnected() {
+      let state = Echo.connector.pusher.connection.state;
+      if (state !== "connected") {
+        setWebSocketStatus(false);
+        reconnectEchoJob();
+      }
+      else {
+        setWebSocketStatus(true);
+      }
+    }
+
+    let interval = setInterval(checkIsWsStillConnected, 1500)
+
+    return () => clearInterval(interval)
+  }, [Echo])
 
   useEffect(
     () => {
-      if (!user) return;
-      const state = Echo.connector.pusher.connection.state;
-      if (state !== 'connected') {
-        Echo.connect();
+      if (!user || !Echo) return;
+
+      if (websocketStatus === false) {
+        setUsersStatus(null)
+        return;
       }
 
       Echo.join("online")
@@ -51,12 +107,11 @@ function App() {
           })
         })
       return () => {
-        const state = Echo.connector.pusher.connection.state;
-        if (state === 'connected') {
+        if (websocketStatus === true) {
           Echo.leaveAllChannels();
         }
       }
-    }, [user?.id])
+    }, [user?.id, websocketStatus, Echo])
 
   if (loading) {
     return <div className="p-8 text-center">Loading...</div>;
@@ -95,7 +150,7 @@ function App() {
             element={user ? <ProfilePage /> : <LandingPage />}
           />
           <Route path="*" element={<NotFoundPage />} />
-          <Route path="/chats" element={<UsersStatusContext value={{ usersStatus, setUsersStatus }}><Chat /></UsersStatusContext>} />
+          <Route path="/chats" element={<EchoContext value={{ Echo, websocketStatus }}> <UsersStatusContext value={{ usersStatus, setUsersStatus }}><Chat /></UsersStatusContext> </EchoContext>} />
 
           <Route path="/friends" element={<UsersStatusContext value={{ usersStatus, setUsersStatus }}><FriendsPage /></UsersStatusContext>} />
 

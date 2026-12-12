@@ -5,8 +5,8 @@ import HalfTwoView from './HalfTwoView';
 import HalfOneViewUser from './HalfOneViewUser';
 import { useAuth } from '../auth/AuthContext';
 import { Navigate } from 'react-router-dom';
-import Echo from "../../services/Echo"
 import { UsersStatusContext } from '../../context/UsersStatusContext';
+import { EchoContext } from '../../context/EchoContext';
 function Chat() {
 
     const [channels, setChannels] = useState([]);
@@ -21,6 +21,7 @@ function Chat() {
     const [metadata, setMetadata] = useState([]);
     const [focused, setFocused] = useState(-1);
     const { usersStatus } = useContext(UsersStatusContext);
+    const { Echo, websocketStatus } = useContext(EchoContext);
     const { user } = useAuth();
     if (!user)
         return <Navigate to="/login" replace />;
@@ -35,18 +36,23 @@ function Chat() {
     }
     let channel = `user.${user.id}`;
     let [channelEcho, setChannelEcho] = useState(null);
+
     useEffect(() => {
+        if (!Echo || !websocketStatus)
+            return;
         setChannelEcho(Echo.private(channel));
         return () => {
             if (channelEcho !== null)
                 Echo.leave(channel);
             setChannelEcho(null)
         }
-    }, [])
+    }, [Echo, websocketStatus])
 
 
     useEffect(() => {
-        if (target === undefined || channelEcho === null) return;
+        if (!Echo)
+            return;
+        if (target === undefined || channelEcho === null || websocketStatus === false) return;
 
         let event = `.group_chat.${target}`;
         if (chatType === "user") {
@@ -55,13 +61,13 @@ function Chat() {
         }
 
         channelEcho.listen(event, (e) => {
-            setNewMessage(e);  
+            setNewMessage(e);
         });
 
         return () => {
             channelEcho.stopListening(event);
         }
-    }, [target])
+    }, [target, Echo, websocketStatus, channelEcho])
 
     useEffect(() => {
         async function load() {
