@@ -6,15 +6,19 @@ import { SlidersHorizontal, MapPin, ArrowDownUp, Columns3, Search } from "lucide
 export default function AdvancedSearch({ setPageOption, setFechData }) {
     const [search, setSearch] = useState("");
 
+
     function submitForm(e) {
         e.preventDefault();
         let dest = e.target.destination.value;
         let sort_by = e.target.sort_by.value;
         let trip_cards = e.target.trip_cards.value;
-        setPageOption((prev) => { return { page: 1, total: trip_cards, sortBy: sort_by, dest: dest, search: search } });
+        const cleanSearch = typeof search === "string"
+            ? encodeURIComponent(search.trim())
+            : "";
+
+        setPageOption((prev) => { return { page: 1, total: trip_cards, sortBy: sort_by, dest: dest, search: cleanSearch } });
         setFechData(true);
     }
-
     return (
         <div className=" bg-white   p-4 gap-2 flex flex-col flex-wrap w-full rounded-md">
             <form method="GET" onSubmit={submitForm}>
@@ -59,12 +63,12 @@ export default function AdvancedSearch({ setPageOption, setFechData }) {
                         </select>
                     </div>
                     <button className=" hover:bg-primary/90 hover:shadow-md transition-all duration-200 border md:mt-auto lg:ml-auto lg:w-auto lg:px-7 md:w-[calc(50%-4px)] block bg-primary text-white  py-1 rounded-xl  w-full text-md">
-                        <Search  className="inline-block mr-2" />Apply Filters
+                        <Search className="inline-block mr-2" />Apply Filters
                     </button>
 
                 </div>
             </form>
         </div>
     );
-   
+
 }
