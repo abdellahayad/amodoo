@@ -12,6 +12,7 @@ function HalfTwoView(props) {
   const messagesEndRef = useRef(null);
   const { user } = useAuth();
   const [metadata, setMetaData] = useState(props.metadata);
+  const [hide, setHide] = useState(false);
 
 
 
@@ -82,6 +83,7 @@ function HalfTwoView(props) {
           onSubmit={async (e) => {
             e.preventDefault();
             if (!messageInput.trim()) return;
+            setHide(true);
             try {
               const { data } = await axios.post(
                 `/api/message`,
@@ -99,6 +101,9 @@ function HalfTwoView(props) {
             } catch (err) {
               toast.error(err.response?.data?.message || "Something Went Wrong");
             }
+            finally {
+              setHide(false);
+            }
           }}
           className="flex items-center gap-3 shadow-xl rounded-xl border border-border bg-card p-2"
         >
@@ -114,6 +119,7 @@ function HalfTwoView(props) {
           />
 
           <button
+            disabled = {hide}
             type="submit"
             className="shrink-0 rounded-lg shadow-md bg-primary px-5 py-2
                         text-sm font-medium text-primary-foreground
