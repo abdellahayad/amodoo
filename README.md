@@ -51,7 +51,8 @@ Useful commands from the repository root:
 | `make down` | Stop the stack while preserving database data |
 | `make fclean` | Remove containers, local certificates, named volumes, and locally built images; this deletes database data |
 
-The application consists of the `frontend`, `backend`, `db`, `nginx`, `queue`, `reverb`, and `phpmyadmin` services. phpMyAdmin is exposed on `http://localhost:8081` and is bound to the local machine. The API is served under `/api`.
+The application consists of the `frontend`, `backend`, `db`, `nginx`, `queue`, `reverb`. 
+The API is served under `/api`.
 
 ## Resources
 
