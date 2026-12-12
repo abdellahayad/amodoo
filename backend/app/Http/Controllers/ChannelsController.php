@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Channel;
+use App\Models\Channels;
 
 class ChannelsController extends Controller
 {
