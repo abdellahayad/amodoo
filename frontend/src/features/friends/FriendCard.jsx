@@ -5,6 +5,7 @@ import { NavLink } from "react-router-dom";
 import Echo from "../../services/Echo"
 import { useContext, useEffect, useState } from "react"
 import { UsersStatusContext } from "../../context/UsersStatusContext";
+import { toast } from "react-toastify";
 
 
 function buttonPendingFriends() {
@@ -35,10 +36,12 @@ export default function FriendCard({ friendData, pending = false, setFriends }) 
   }
 
   async function acceptFriend() {
-
-    await axios.post("api/friends", { user_id: user.id, friend_id: friendData.friend_id });
-    await axios.post("api/friends", { user_id: friendData.friend_id, friend_id: user.id });
-    removeFriend(pending);
+    try {
+      await axios.post("api/friends", { friend_id: friendData.friend_id });
+      setFriends((prev) => prev.filter((friend) => friend.friend_id !== friendData.friend_id));
+    } catch (e) {
+        toast.error(e.response?.data?.message || "Something Went Wrong");
+    }
   }
 
   async function removeFriend(isPending) {
