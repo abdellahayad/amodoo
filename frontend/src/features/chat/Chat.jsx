@@ -7,6 +7,8 @@ import { useAuth } from '../auth/AuthContext';
 import { Navigate } from 'react-router-dom';
 import Echo from "../../services/Echo"
 import { UsersStatusContext } from '../../context/UsersStatusContext';
+import { toast } from "react-toastify";
+
 function Chat() {
 
     const [channels, setChannels] = useState([]);
