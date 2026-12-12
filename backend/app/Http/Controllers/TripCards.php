@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Trip;
+use Exception;
 use Illuminate\Http\Request;
 
 class TripInfo
@@ -46,25 +47,25 @@ class TripInfo
         $this->avatar = $trip->owner->avatar ?? null;
         $member = $trip->members->firstWhere("user_id", auth()->id());
         $this->userStatus = ($member !== NULL) ? $member->status : "unjoined";
-
     }
-}
-;
+};
 
 class TripCards extends Controller
 {
 
-    private function getOnePageTrips($page, $total, $sortBy, $dest, $search)
+    private function getOnePageTrips($page, $total, $sortBy, $dest = "", $search = "")
     {
+
         $trips = Trip::orderBy('created_at', $sortBy)->skip(($page - 1) * $total)
             ->limit($total)
             ->where("owner_id", "!=", auth()->id());
 
         if (!empty($search))
-            $trips->where("title", "like", "%$search%");
+            $trips->where("title", "like", "%$search%" ?? "%%");
 
-        if ($dest != "all")
-            $trips->where("destination", $dest);
+        if ($dest != "all" && $dest)
+            $trips->where("destination", $dest ?? "");
+
         return $trips->get();
     }
 
@@ -74,17 +75,17 @@ class TripCards extends Controller
         $trips = array();
 
         $page = (int) $id;
-        $validated = $request->validate([
-            'search' => "nullable|string|min:1|max:255",
-            'dest' => 'nullable|string|min:3|max:255',
-            'sortBy' => 'string|in:asc,desc',
-            'total' => 'integer|in:10,20,30',
-        ]);
 
-        $totalCards = $request->query("total");
-        $dest = $request->query("dest");
-        $sortBy = $request->query("sortBy");
-        $search = (string) $request->query("search");
+        $validated = $request->validate([
+            'search' => "nullable|string|max:255",
+            'dest' => 'nullable|string|min:3|max:255',
+            'sortBy' => 'nullable|string|in:asc,desc',
+            'total' => 'nullable|integer|in:10,20,30',
+        ]);
+        $totalCards = $validated["total"] ?? 10;
+        $dest = $validated["dest"] ?? "all";
+        $sortBy = $validated["sortBy"] ?? "desc";
+        $search = $validated["search"] ?? "";
         $tripModel = $this->getOnePageTrips($page, $totalCards, $sortBy, $dest, $search);
         $length = $tripModel->count();
         if ($length == 0) {
