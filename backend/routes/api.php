@@ -36,9 +36,6 @@ Route::get('/me', [AuthController::class, 'me']);
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 Route::post('/login/verify-2fa', [TwoFactorController::class, 'verify'])->middleware('throttle:login');
 
-Route::get('/ping', function () {
-    return response()->json(['message' => 'Laravel is connected!']);
-});
 
 Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
 
@@ -127,7 +124,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
 
 
 
-Route::post('/forgot-password', [PasswordResetController::class, 'sendCode']);
+Route::post('/forgot-password', [PasswordResetController::class, 'sendCode'])->middleware('throttle:login');
 Route::post('/verify-reset-code', [PasswordResetController::class, 'verifyCode'])->middleware('throttle:login');
 Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])->middleware('throttle:login');
 
