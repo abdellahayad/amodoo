@@ -44,7 +44,7 @@ function Chat() {
             return;
         setChannelEcho(Echo.private(channel));
         return () => {
-            if (channelEcho !== null)
+            if (channelEcho !== null && Echo)
                 Echo.leave(channel);
             setChannelEcho(null)
         }
@@ -67,7 +67,8 @@ function Chat() {
         });
 
         return () => {
-            channelEcho.stopListening(event);
+            if (channelEcho !== null && Echo)
+                channelEcho.stopListening(event);
         }
     }, [target, Echo, websocketStatus, channelEcho])
 

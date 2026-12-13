@@ -53,7 +53,8 @@ function App() {
       setEcho(echoInstance);
     }
     else if (!user && Echo) {
-      echoInstance.disconnect();
+      Echo.leaveAllChannels();
+      Echo.disconnect();
       setEcho(null);
     }
   }, [user?.id])
@@ -106,11 +107,6 @@ function App() {
             return prev.filter((obj) => obj.userId !== leaver.userId)
           })
         })
-      return () => {
-        if (websocketStatus === true) {
-          Echo.leaveAllChannels();
-        }
-      }
     }, [user?.id, websocketStatus, Echo])
 
   if (loading) {
