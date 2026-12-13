@@ -2,7 +2,6 @@
 use App\Http\Controllers\Workspace\ItineraryItemController;
 use App\Http\Controllers\TripController;
 use App\Http\Controllers\Workspace\TripMemberController;
-use App\Http\Controllers\ChannelMembersController;
 use App\Http\Controllers\ChannelsController;
 use App\Http\Controllers\friendsController;
 use App\Http\Controllers\MessagesController;
@@ -50,14 +49,14 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
     //----
 
     Route::get('trip/cards/{id}', [TripCards::class, "show"]);
-    Route::apiResource('trip/invite', TripInvitaion::class)->except(['destroy']);
+    Route::apiResource('trip/invite', TripInvitaion::class)->only(['store', 'update']);
     Route::delete(
         'trip/invite/{tripId}/{userId}',
         [TripInvitaion::class, 'destroy']
     );
 
 
-    Route::apiResource('friends/requests', FriendsRequestController::class);
+    Route::apiResource('friends/requests', FriendsRequestController::class)->only(['index', 'store', 'destroy']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
 
@@ -74,7 +73,7 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
     // ****************** Trips
     Route::get('/trips/joined', [TripMemberController::class, 'joinedTrips']);
     Route::apiResource('trips', TripController::class);
-    // Route::get('trips/joined', [TripMemberController::class, 'joinedTrips']);
+
 
     // ****************** Trip workspace: itinerary and crew
     Route::get('/trips/{trip}/itinerary', [ItineraryItemController::class, 'index']);
@@ -92,13 +91,6 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
 
     // ****************** channels
     Route::get('/channels', [ChannelsController::class, 'index']);
-    Route::post('/channels', [ChannelsController::class, 'store']);
-    Route::delete('/channels/{id}', [ChannelsController::class, 'destroy']);
-
-    // ****************** channels
-    Route::get('/members/{channel_id}', [ChannelMembersController::class, 'index']);
-    Route::post('/members', [ChannelMembersController::class, 'store']);
-    Route::delete('/members/{id}', [ChannelMembersController::class, 'destroy']);
 
     // ****************** friends
     Route::get('/friends', [friendsController::class, 'index']);
@@ -110,15 +102,6 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
     Route::delete('/notifications/{id}', [NotificationsController::class, 'destroy']);
 
 
-
-
-    // ****************** Trip Members
-    Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
-
-    // // ****************** Trip Members
-    // Route::apiResource('trips.members', TripMemberController::class)->except(['show']);
-
-
     Route::get('/users/{id}', [ProfileController::class, 'publicProfile']);
 });
 
@@ -127,4 +110,3 @@ Route::middleware(['auth:sanctum', 'not.banned'])->group(function () {
 Route::post('/forgot-password', [PasswordResetController::class, 'sendCode'])->middleware('throttle:login');
 Route::post('/verify-reset-code', [PasswordResetController::class, 'verifyCode'])->middleware('throttle:login');
 Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])->middleware('throttle:login');
-
