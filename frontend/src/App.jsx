@@ -53,7 +53,6 @@ function App() {
       setEcho(echoInstance);
     }
     else if (!user && Echo) {
-      Echo.leaveAllChannels();
       Echo.disconnect();
       setEcho(null);
     }

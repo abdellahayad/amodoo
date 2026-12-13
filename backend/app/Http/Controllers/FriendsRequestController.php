@@ -57,7 +57,7 @@ class FriendsRequestController extends Controller
      * Remove the specified resource from storage.
      */
 
-    public function destroy(int $friend_id)
+    public function destroy( $friend_id)
     {
         FriendsRequest::where("friend_id", "=", auth()->id())
             ->where("user_id", "=", $friend_id)->delete();
